@@ -38,6 +38,64 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Xử lý nút Back gốc Android (quay về màn hình lịch, Back 2 lần mới thoát)
+        run: |
+          MAIN_JAVA="android/app/src/main/java/com/chudang/lichvannien/MainActivity.java"
+          cat << 'EOF' > "$MAIN_JAVA"
+          package com.chudang.lichvannien;
+
+          import android.os.Bundle;
+          import android.webkit.WebView;
+          import android.widget.Toast;
+          import androidx.activity.OnBackPressedCallback;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              private long lastBackTime = 0;
+
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+
+                  getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+                      @Override
+                      public void handleOnBackPressed() {
+                          WebView webView = getBridge().getWebView();
+                          if (webView == null) {
+                              handleExit();
+                              return;
+                          }
+                          String js = "(function(){"
+                              + "var vk=document.getElementById('vkModal');"
+                              + "if(vk&&vk.classList.contains('show')){vk.classList.remove('show');return 'handled';}"
+                              + "var zd=document.getElementById('zodiacEssayModal');"
+                              + "if(zd&&zd.classList.contains('show')){zd.classList.remove('show');return 'handled';}"
+                              + "var hs=document.getElementById('homeStage');"
+                              + "if(hs&&hs.classList.contains('hidden')){openView('home');return 'handled';}"
+                              + "return 'home';"
+                              + "})();";
+                          webView.evaluateJavascript(js, value -> {
+                              if ("\"handled\"".equals(value)) {
+                                  return;
+                              }
+                              handleExit();
+                          });
+                      }
+                  });
+              }
+
+              private void handleExit() {
+                  long now = System.currentTimeMillis();
+                  if (now - lastBackTime < 2000) {
+                      finish();
+                  } else {
+                      lastBackTime = now;
+                      Toast.makeText(this, "Nhấn Back thêm 1 lần nữa để thoát.", Toast.LENGTH_SHORT).show();
+                  }
+              }
+          }
+          EOF
+
       - name: Căn chỉnh tỷ lệ icon chuẩn Android (nền đen, không bị cắt chữ)
         run: |
           if [ -f icon.png ]; then
@@ -45,10 +103,8 @@ jobs:
             python3 - << 'EOF'
           from PIL import Image
           src = Image.open("icon.png").convert("RGBA")
-          # Tạo khung vuông nền đen đúng kích thước chuẩn Android Adaptive Icon
           size = 1024
           bg = Image.new("RGBA", (size, size), (0, 0, 0, 255))
-          # Thu nhỏ logo xuống 64% để nằm gọn trong vùng an toàn (không bị cắt mép)
           target = int(size * 0.64)
           src.thumbnail((target, target), Image.Resampling.LANCZOS)
           offset = ((size - src.width) // 2, (size - src.height) // 2)
@@ -61,7 +117,6 @@ jobs:
               cp icon.png android/app/src/main/res/$dir/ic_launcher_round.png
               cp icon_padded.png android/app/src/main/res/$dir/ic_launcher_foreground.png
             done
-            # Đổi màu nền Adaptive Icon sang đen (#000000) để hòa cùng icon
             sed -i 's|<color name="ic_launcher_background">.*</color>|<color name="ic_launcher_background">#000000</color>|g' android/app/src/main/res/values/ic_launcher_background.xml || true
           fi
 
