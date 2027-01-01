@@ -355,9 +355,9 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <path d="M17.5 19H7a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18.1 9.5a3.5 3.5 0 0 1-.6 9.5z" />
         </svg>
-        <span id="hdrTemp">19°C</span>
+        <span id="hdrTemp">28°C</span>
       </div>
-      <div class="city" id="hdrCity">Hà Nội</div>
+      <div class="city" id="hdrCity">Cần Thơ</div>
     </button>
   </header>
 
@@ -413,17 +413,10 @@
     <div class="view-header"><h2 class="view-title">THỜI TIẾT</h2><button class="back-btn" data-home="1" type="button">Trang chính</button></div>
     <div class="card">
       <div class="row-flex" style="margin-bottom:8px;">
-        <input class="inline" id="cityInput" value="Hà Nội" />
+        <input class="inline" id="cityInput" value="Cần Thơ" placeholder="Tìm 34 tỉnh, thành phố..." />
         <button class="btn" id="btnSearchWeather" type="button">Tìm</button>
       </div>
-      <select id="citySelect">
-        <option value="Hà Nội">Hà Nội</option>
-        <option value="Cần Thơ">Cần Thơ</option>
-        <option value="Hồ Chí Minh">TP. Hồ Chí Minh</option>
-        <option value="Đà Nẵng">Đà Nẵng</option>
-        <option value="Hải Phòng">Hải Phòng</option>
-        <option value="Huế">Huế</option>
-      </select>
+      <select id="citySelect"></select>
     </div>
     <div class="card" id="weatherResult"></div>
   </section>
@@ -537,7 +530,8 @@ const DEFAULT_PREFS = {
   doubleBackExit: false,
   noteReplacesQuote: true,
   showGioHoangDao: true,
-  flipStyle: "standard"
+  flipStyle: "standard",
+  weatherCity: "Cần Thơ"
 };
 const SOLAR_EVENTS = [[14,2,"Valentine"],[30,4,"Giải phóng miền Nam"],[8,3,"Quốc tế Phụ nữ"],[1,6,"Quốc tế Thiếu nhi"],[20,10,"Phụ nữ Việt Nam"],[20,11,"Nhà giáo Việt Nam"]];
 const FLIP_STYLES = [
@@ -546,6 +540,42 @@ const FLIP_STYLES = [
   { id: "standard", label: "Tiêu chuẩn (Standard)" },
   { id: "flip_vertical", label: "Gập dọc (FlipVertical)" },
   { id: "flip_horizontal", label: "Gập ngang (FlipHorizontal)" }
+];
+const VN_PROVINCES_34 = [
+  { name: "Hà Nội", lat: 21.0285, lon: 105.8542, temp: 19 },
+  { name: "TP. Hồ Chí Minh", lat: 10.8231, lon: 106.6297, temp: 29 },
+  { name: "Hải Phòng", lat: 20.8449, lon: 106.6881, temp: 20 },
+  { name: "Đà Nẵng", lat: 16.0544, lon: 108.2022, temp: 24 },
+  { name: "Huế", lat: 16.4637, lon: 107.5909, temp: 23 },
+  { name: "Cần Thơ", lat: 10.0452, lon: 105.7469, temp: 28 },
+  { name: "An Giang", lat: 10.3864, lon: 105.4352, temp: 29 },
+  { name: "Bắc Ninh", lat: 21.1861, lon: 106.0763, temp: 20 },
+  { name: "Cà Mau", lat: 9.1769, lon: 105.1524, temp: 29 },
+  { name: "Cao Bằng", lat: 22.6666, lon: 106.2522, temp: 16 },
+  { name: "Đắk Lắk", lat: 12.6667, lon: 108.05, temp: 23 },
+  { name: "Điện Biên", lat: 21.386, lon: 103.023, temp: 18 },
+  { name: "Đồng Nai", lat: 10.9574, lon: 106.8427, temp: 29 },
+  { name: "Đồng Tháp", lat: 10.4938, lon: 105.6882, temp: 29 },
+  { name: "Gia Lai", lat: 13.9833, lon: 108.0, temp: 22 },
+  { name: "Hà Tĩnh", lat: 18.3559, lon: 105.8877, temp: 21 },
+  { name: "Hưng Yên", lat: 20.6464, lon: 106.0511, temp: 20 },
+  { name: "Khánh Hòa", lat: 12.2388, lon: 109.1967, temp: 26 },
+  { name: "Lai Châu", lat: 22.3864, lon: 103.4703, temp: 17 },
+  { name: "Lâm Đồng", lat: 11.9404, lon: 108.4583, temp: 19 },
+  { name: "Lạng Sơn", lat: 21.8537, lon: 106.7615, temp: 17 },
+  { name: "Lào Cai", lat: 22.4856, lon: 103.9707, temp: 17 },
+  { name: "Nghệ An", lat: 18.6796, lon: 105.6813, temp: 21 },
+  { name: "Ninh Bình", lat: 20.2506, lon: 105.9745, temp: 20 },
+  { name: "Phú Thọ", lat: 21.3227, lon: 105.402, temp: 19 },
+  { name: "Quảng Ngãi", lat: 15.1214, lon: 108.8044, temp: 24 },
+  { name: "Quảng Ninh", lat: 20.9517, lon: 107.0748, temp: 19 },
+  { name: "Quảng Trị", lat: 16.7504, lon: 107.1855, temp: 23 },
+  { name: "Sơn La", lat: 21.3256, lon: 103.9188, temp: 18 },
+  { name: "Tây Ninh", lat: 11.31, lon: 106.0989, temp: 29 },
+  { name: "Thái Nguyên", lat: 21.5942, lon: 105.8482, temp: 19 },
+  { name: "Thanh Hóa", lat: 19.8067, lon: 105.7852, temp: 20 },
+  { name: "Tuyên Quang", lat: 21.8233, lon: 105.2142, temp: 18 },
+  { name: "Vĩnh Long", lat: 10.2537, lon: 105.9722, temp: 29 }
 ];
 
 function loadPrefs() {
@@ -725,9 +755,51 @@ function getCanChi(d, m, y) {
   };
 }
 
+function findProvince(name) {
+  const q = (name || "").trim().toLowerCase();
+  return (
+    VN_PROVINCES_34.find(p => p.name.toLowerCase() === q) ||
+    VN_PROVINCES_34.find(p => p.name.toLowerCase().includes(q)) ||
+    VN_PROVINCES_34.find(p => p.name === "Cần Thơ")
+  );
+}
+
+function populateWeatherSelect(filterText = "") {
+  const q = filterText.trim().toLowerCase();
+  const list = q ? VN_PROVINCES_34.filter(p => p.name.toLowerCase().includes(q)) : VN_PROVINCES_34;
+  const items = list.length ? list : VN_PROVINCES_34;
+  citySelect.innerHTML = items.map(p => `<option value="${p.name}" ${p.name===prefs.weatherCity?'selected':''}>${p.name}</option>`).join("");
+}
+
+async function selectWeatherCity(name, showMsg = false) {
+  const prov = findProvince(name);
+  prefs.weatherCity = prov.name;
+  localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
+  cityInput.value = prov.name;
+  hdrCity.textContent = prov.name;
+  hdrTemp.textContent = `${prov.temp}°C`;
+  weatherResult.innerHTML = `<strong>${prov.name}</strong>: ${prov.temp}°C, đang cập nhật...`;
+  try {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${prov.lat}&longitude=${prov.lon}&current=temperature_2m,relative_humidity_2m&timezone=Asia%2FBangkok`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("HTTP");
+    const data = await res.json();
+    const cur = data.current || {};
+    const t = Math.round(cur.temperature_2m ?? prov.temp);
+    const rh = cur.relative_humidity_2m ?? 75;
+    hdrTemp.textContent = `${t}°C`;
+    weatherResult.innerHTML = `<strong>${prov.name}</strong>: ${t}°C • Độ ẩm ${rh}%`;
+    if (showMsg) showToast(`Đã cập nhật thời tiết ${prov.name}`);
+  } catch {
+    weatherResult.innerHTML = `<strong>${prov.name}</strong>: ${prov.temp}°C (dữ liệu tham chiếu ngoại tuyến).`;
+    if (showMsg) showToast(`Đã chọn ${prov.name}`);
+  }
+}
+
 function applyPrefsToUI() {
   btnWeatherTop.classList.toggle("hidden", !prefs.showWeatherIcon);
   hdrCity.classList.toggle("hidden", !prefs.showWeatherCity);
+  hdrCity.textContent = prefs.weatherCity || "Cần Thơ";
   gioHoangDao.classList.toggle("hidden", !prefs.showGioHoangDao);
   renderHome();
 }
@@ -956,7 +1028,11 @@ function renderSettingsView() {
   lunarReminderTime.addEventListener("change", e => { prefs.lunarReminderTime = e.target.value; savePrefs(); });
   solarLeadDays.addEventListener("change", e => { prefs.solarLeadDays = +e.target.value; savePrefs(); });
   solarReminderTime.addEventListener("change", e => { prefs.solarReminderTime = e.target.value; savePrefs(); });
-  btnResetPrefs.addEventListener("click", () => { prefs = { ...DEFAULT_PREFS }; savePrefs(); renderSettingsView(); showToast("Đã khôi phục mặc định"); });
+  btnResetPrefs.addEventListener("click", () => {
+    const keepCity = prefs.weatherCity;
+    prefs = { ...DEFAULT_PREFS, weatherCity: keepCity };
+    savePrefs(); renderSettingsView(); showToast("Đã khôi phục mặc định");
+  });
   btnCheckRemindersNow.addEventListener("click", () => checkReminders(true));
 }
 
@@ -1012,8 +1088,11 @@ btnCancelExit.addEventListener("click", () => exitModal.classList.remove("show")
 btnPrevMonth.addEventListener("click", () => { monthCursor = new Date(monthCursor.getFullYear(), monthCursor.getMonth()-1, 1); renderMonth(); });
 btnNextMonth.addEventListener("click", () => { monthCursor = new Date(monthCursor.getFullYear(), monthCursor.getMonth()+1, 1); renderMonth(); });
 btnSaveNote.addEventListener("click", () => { const t = noteText.value.trim(); if(!t) return; const a = loadNotes(); a.unshift({ id:Date.now(), day:+noteDay.value||1, month:+noteMonth.value||1, text:t }); saveNotesArr(a); noteText.value=""; renderNotes(); renderHome(); });
-btnSearchWeather.addEventListener("click", () => { const c = cityInput.value.trim() || "Hà Nội"; hdrCity.textContent = c; weatherResult.innerHTML = `<strong>${c}</strong>: 19°C, trời quang mây.`; });
-citySelect.addEventListener("change", () => { cityInput.value = citySelect.value; hdrCity.textContent = citySelect.value; weatherResult.innerHTML = `<strong>${citySelect.value}</strong>: 19°C, trời quang mây.`; });
+
+cityInput.addEventListener("input", () => populateWeatherSelect(cityInput.value));
+btnSearchWeather.addEventListener("click", () => selectWeatherCity(cityInput.value, true));
+citySelect.addEventListener("change", () => selectWeatherCity(citySelect.value, true));
+
 btnToLunar.addEventListener("click", () => { const [ld,lm,ly] = convertSolar2Lunar(+convDay.value||1,+convMonth.value||1,+convYear.value||2027,7); convertResult.innerHTML = `Âm lịch: <strong>${ld}/${lm}/${ly}</strong>`; });
 btnToSolar.addEventListener("click", () => { const [d,m,y] = convertLunar2Solar(+convLDay.value||1,+convLMonth.value||1,+convLYear.value||2026,convLLeap.checked?1:0,7); convertResult.innerHTML = `Dương lịch: <strong>${d}/${m}/${y}</strong>`; });
 btnJumpToday.addEventListener("click", () => { const n = new Date(); convDay.value=n.getDate(); convMonth.value=n.getMonth()+1; convYear.value=n.getFullYear(); });
@@ -1034,7 +1113,9 @@ window.addEventListener("popstate", () => {
 });
 
 function tickClock() { const n = new Date(), p = x => String(x).padStart(2,"0"); liveClock.textContent = `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`; }
+populateWeatherSelect();
 applyPrefsToUI();
+selectWeatherCity(prefs.weatherCity, false);
 openView(prefs.openMonthOnStart ? "month" : "home");
 tickClock(); setInterval(tickClock, 1000);
 checkReminders(false);
