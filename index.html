@@ -14,7 +14,6 @@
     --text: #f3f6f4;
     --muted: #b4bfb8;
     --card: rgba(10, 14, 12, 0.84);
-    --drum-opacity: 0.65;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -36,11 +35,6 @@
     position: absolute; inset: 0; width: 100%; height: 100%;
     object-fit: cover; object-position: center; pointer-events: none;
     filter: grayscale(100%) brightness(1.75) contrast(1.45);
-  }
-  .drum-svg {
-    position: absolute; left: 50%; top: 49%; transform: translate(-50%, -50%);
-    width: 162vmax; height: 162vmax; opacity: var(--drum-opacity);
-    pointer-events: none; filter: grayscale(100%) contrast(1.4) brightness(0.95);
   }
   .app {
     position: relative; z-index: 2;
@@ -113,7 +107,7 @@
   .view-title { color: var(--green); font-size: 20px; font-weight: 700; margin: 0; }
   .back-btn {
     background: rgba(22,224,91,0.14); color: var(--green); border: none;
-    border-radius: 10px; padding: 7px 12px; font-size: 14px; font-weight: 600; cursor: pointer;
+    border-radius: 10px; padding: 7px 12px; font-size: 13.5px; font-weight: 600; cursor: pointer;
   }
   .card {
     background: var(--card); border-radius: 14px; padding: 13px 14px;
@@ -172,11 +166,11 @@
   .cal-cell .lunar-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
 
   .menu-item {
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
     background: var(--card); border-radius: 12px; padding: 13px 14px;
-    margin-bottom: 8px; cursor: pointer; font-size: 15.5px; font-weight: 600;
+    margin-bottom: 8px; cursor: pointer; font-size: 15px; font-weight: 600;
   }
-  .menu-item span.badge { color: var(--green); font-size: 12px; }
+  .menu-item span.badge { color: var(--green); font-size: 12px; flex-shrink: 0; }
   .logo-box { text-align: center; padding: 10px 0 14px; }
   .logo-box img { max-width: 170px; width: 52%; height: auto; border-radius: 8px; }
 
@@ -201,12 +195,7 @@
 </head>
 <body>
 <div class="drum-bg" aria-hidden="true">
-  <img id="drumPhoto" class="drum-photo" src="trong-dong.jpg" alt="" />
-  <svg class="drum-svg" viewBox="0 0 600 600">
-    <circle cx="300" cy="300" r="280" fill="none" stroke="#b8c4bc" stroke-width="3" />
-    <circle cx="300" cy="300" r="190" fill="none" stroke="#b8c4bc" stroke-width="2" />
-    <polygon points="300,222 319,274 375,274 330,307 347,361 300,328 253,361 270,307 225,274 281,274" fill="none" stroke="#b8c4bc" stroke-width="3" />
-  </svg>
+  <img id="drumPhoto" class="drum-photo" src="trong-dong.jpg" alt="" onerror="this.style.display='none'" />
 </div>
 
 <div class="app">
@@ -249,7 +238,7 @@
         <div class="sub" id="ccYear">Bính Ngọ</div>
       </div>
     </div>
-    <div class="gio-hd" id="gioHoangDao">★ Giờ Hoàng Đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi ★</div>
+    <div class="gio-hd" id="gioHoangDao">Giờ Hoàng Đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi</div>
   </main>
 
   <section class="sub-view" id="view-notes">
@@ -341,7 +330,8 @@
 
   <section class="sub-view" id="view-vankhan">
     <div class="view-header"><h2 class="view-title">VĂN KHẤN</h2><button class="back-btn" data-home="1" type="button">Trang chính</button></div>
-    <input id="vkSearch" placeholder="Tìm bài văn khấn..." style="margin-bottom:10px;" />
+    <input id="vkSearch" placeholder="Tìm bài văn khấn..." style="margin-bottom:8px;" />
+    <div id="vkGroups" class="row-flex" style="margin-bottom:10px;"></div>
     <div id="vkList"></div>
     <div class="card" id="vkDetail" style="display:none;"></div>
   </section>
@@ -447,11 +437,122 @@ const TU_LIST = [
   { name: "Giác Mộc Giao", rating: "Cát", doing: "Khai trương, xuất hành, cầu tài.", avoid: "An táng, sửa mộ.", ex: "Tốt tại Dần, Ngọ, Tuất.", poem: "Giác tinh tạo tác chủ hưng long,\nGia đạo bình an vượng tổ tông." },
   { name: "Phòng Nhật Thố", rating: "Cát", doing: "Cưới gả, nhận chức, mở hàng.", avoid: "Kiện tụng, phá dỡ.", ex: "Tốt tại Hợi, Mão, Mùi.", poem: "Phòng tinh cát khánh vượng điền viên,\nHôn nhân hòa hợp phúc miên miên." }
 ];
-const VAN_KHAN = [
-  { group: "Tết Nguyên Đán", title: "Văn khấn ông Táo lên chầu Trời", body: "Nam mô A di Đà Phật! (3 lần)\nKính lạy Táo quân, kính chúc gia đạo bình an." },
-  { group: "Mồng Một & Rằm", title: "Văn khấn Gia tiên", body: "Nam mô A di Đà Phật! (3 lần)\nKính lạy Tổ tiên nội ngoại, phù hộ độ trì." },
-  { group: "Nghi lễ", title: "Văn khấn khai trương cửa hàng", body: "Nam mô A di Đà Phật! (3 lần)\nKính lạy Hoàng Thiên Hậu Thổ, khai trương hồng phát." }
+
+function makePrayer(title, altar, wish) {
+  return `Nam mô A di Đà Phật! (3 lần)\nKính lạy chư Phật, chư vị Tôn thần, ${altar}.\nHôm nay tín chủ thành tâm dâng lễ: ${title}.\n${wish}\nNam mô A di Đà Phật! (3 lần)`;
+}
+
+const VAN_KHAN_GROUPS = [
+  { group: "Nguyên tắc cúng, khấn, vái, lạy", items: [{ title: "Nguyên tắc Cúng, Khấn, Vái, Lạy", body: "Ăn mặc chỉnh tề, giữ tâm thanh tịnh, bày lễ vừa đủ. Khi khấn đọc rõ họ tên, địa chỉ, đàn lễ và lời cầu." }] },
+  { group: "Văn khấn tết Nguyên Đán", items: [
+    { title: "Văn khấn ông Táo lên chầu Trời (23 tháng chạp)", body: makePrayer("Lễ tiễn Táo quân 23 tháng Chạp", "Đông Trù Tư Mệnh Táo Phủ Thần Quân", "Cầu gia đạo bình an.") },
+    { title: "Văn khấn lễ Chạp", body: makePrayer("Lễ Chạp cuối năm", "Cửu Huyền Thất Tổ, Gia tiên", "Kính mời tổ tiên về sum họp.") },
+    { title: "Văn khấn lễ Tất Niên", body: makePrayer("Lễ Tất Niên", "Thần linh và Gia tiên", "Tạ ơn một năm bình an.") },
+    { title: "Giao thừa ngoài trời", body: makePrayer("Giao thừa ngoài trời", "Đương Niên Hành Khiển", "Đón năm mới hanh thông.") },
+    { title: "Giao thừa trong nhà", body: makePrayer("Giao thừa trong nhà", "Thổ Công, Táo Quân, Gia tiên", "Cầu phúc lộc sung túc.") },
+    { title: "Thần linh trong nhà (ngày mồng Một Tết)", body: makePrayer("Lễ Thần linh mồng Một", "Thổ Công, Long Mạch, Tài Thần", "Cầu khai xuân thuận lợi.") },
+    { title: "Khấn Tổ Tiên (ngày mồng Một Tết)", body: makePrayer("Lễ Gia tiên mồng Một", "Tổ tiên nội ngoại", "Cầu con cháu mạnh khỏe.") },
+    { title: "Văn khấn tạ năm mới (hóa vàng)", body: makePrayer("Lễ hóa vàng", "Tôn thần và Gia tiên", "Cầu phù hộ suốt năm.") }
+  ]},
+  { group: "Văn khấn các tiết trong năm", items: [
+    { title: "Văn khấn tết Nguyên Tiêu (Lễ thượng nguyên)", body: makePrayer("Lễ Thượng Nguyên", "Tam Bảo, Thiên Quan Tứ Phúc", "Cầu tiêu tai giải ách.") },
+    { title: "Văn khấn cúng sao giải hạn (Rằm tháng giêng)", body: makePrayer("Dâng sao đầu năm", "Cửu Diệu Tinh Quân", "Cầu giảm hung tăng cát.") },
+    { title: "Tiết Thanh Minh (Long Mạch, Sơn Thần Thổ phủ)", body: makePrayer("Lễ tảo mộ", "Long Mạch, Sơn Thần, Thổ Phủ", "Giữ yên phần mộ.") },
+    { title: "Tiết Thanh Minh (Vong linh ngoài mộ)", body: makePrayer("Lễ vong linh", "Chư vị hương linh", "Cầu siêu thoát.") },
+    { title: "Văn khấn tết Hàn Thực (3/3)", body: makePrayer("Lễ Hàn Thực", "Gia tiên tiền tổ", "Cầu bình an.") },
+    { title: "Văn khấn tết Đoan Ngọ (5/5)", body: makePrayer("Lễ Đoan Ngọ", "Thần linh, Gia tiên", "Cầu sức khỏe.") },
+    { title: "Tiết Trung Nguyên 15/7 (Thần linh tại nhà)", body: makePrayer("Trung Nguyên - Thần linh", "Thổ Công, Táo Quân", "Cầu bình an.") },
+    { title: "Tiết Trung Nguyên 15/7 (Tổ tiên tại nhà)", body: makePrayer("Vu Lan - Gia tiên", "Cửu Huyền Thất Tổ", "Báo hiếu tổ tiên.") },
+    { title: "Tiết Trung Nguyên 15/7 (Chúng sinh ngoài trời)", body: makePrayer("Thí thực chúng sinh", "Mười phương hương linh", "Cầu an lành.") },
+    { title: "Tiết Trung Nguyên 15/7 (Cúng phóng sinh)", body: makePrayer("Lễ phóng sinh", "Chư Phật, Bồ Tát", "Hồi hướng công đức.") },
+    { title: "Tết Trung Thu 15/8 AL", body: makePrayer("Lễ Trung Thu", "Gia tiên tiền tổ", "Cầu đoàn viên.") },
+    { title: "Tết Hạ Nguyên (Tết cơm mới)", body: makePrayer("Lễ Hạ Nguyên", "Gia tiên, Thần Nông", "Cầu ấm no.") }
+  ]},
+  { group: "Văn khấn Mồng Một và Mười Rằm", items: [
+    { title: "Văn khấn Tổ công và các vị thần", body: makePrayer("Lễ sóc vọng - Thần linh", "Thổ Công, Táo Quân, Long Mạch", "Cầu làm ăn thuận lợi.") },
+    { title: "Văn Khấn Gia tiên", body: makePrayer("Lễ sóc vọng - Gia tiên", "Tổ tiên nội ngoại", "Cầu bình an.") }
+  ]},
+  { group: "Văn khấn nghi lễ của Lễ tục vòng đời", items: [
+    { title: "Lễ cúng mụ (Văn khấn cúng Mụ)", body: makePrayer("Lễ cúng Mụ", "Thập Nhị Mụ Bà", "Cầu bé bình an.") },
+    { title: "Lễ cúng mụ (Đầy năm)", body: makePrayer("Lễ đầy năm", "Đức Ông, Mụ Bà", "Cầu con khôn lớn.") },
+    { title: "Cưới gả (Yết cáo Gia thần, Gia Tiên)", body: makePrayer("Lễ yết cáo hôn sự", "Gia thần, Gia tiên", "Cầu vợ chồng hòa hợp.") },
+    { title: "Văn khấn lễ động thổ", body: makePrayer("Lễ động thổ", "Thổ Công, Long Mạch", "Cầu khởi công thuận lợi.") },
+    { title: "Lễ nhập trạch (Thần linh)", body: makePrayer("Nhập trạch - Thần linh", "Thổ Công, Táo Quân", "Cầu vượng khí.") },
+    { title: "Lễ nhập trạch (Gia Tiên)", body: makePrayer("Nhập trạch - Gia tiên", "Cửu Huyền Thất Tổ", "An vị linh vị.") },
+    { title: "Lễ tân gia (Táo quân Thổ thần)", body: makePrayer("Tân gia - Thổ thần", "Táo Quân, Thổ Công", "Cầu bếp ấm gia hòa.") },
+    { title: "Lễ tân gia (Gia tiên)", body: makePrayer("Tân gia - Gia tiên", "Gia tiên nội ngoại", "Cầu phúc lộc.") },
+    { title: "Văn khấn lễ khai trương cửa hàng", body: makePrayer("Lễ khai trương", "Thần linh, Tài Thần", "Cầu khai trương hồng phát.") },
+    { title: "Văn khấn Bồi hoàn địa mạch", body: makePrayer("Bồi hoàn địa mạch", "Long Mạch, Thổ Phủ", "Giữ yên mạch đất.") }
+  ]},
+  { group: "Văn khấn dâng sao giải hạn", items: [
+    { title: "Sao Thái Dương", body: makePrayer("Dâng sao Thái Dương", "Nhật Cung Thái Dương", "Cầu hanh thông.") },
+    { title: "Sao Thái Âm", body: makePrayer("Dâng sao Thái Âm", "Nguyệt Cung Thái Âm", "Cầu hòa thuận.") },
+    { title: "Sao Mộc Đức", body: makePrayer("Dâng sao Mộc Đức", "Mộc Đức Tinh Quân", "Cầu quý nhân.") },
+    { title: "Sao Vân Hán", body: makePrayer("Dâng sao Vân Hán", "Hỏa Đức Tinh Quân", "Giảm tranh chấp.") },
+    { title: "Sao Thổ Tú", body: makePrayer("Dâng sao Thổ Tú", "Thổ Đức Tinh Quân", "Giữ nền tảng.") },
+    { title: "Sao Thái Bạch", body: makePrayer("Dâng sao Thái Bạch", "Kim Đức Tinh Quân", "Tiết chế hao tài.") },
+    { title: "Sao Thủy Diệu", body: makePrayer("Dâng sao Thủy Diệu", "Thủy Đức Tinh Quân", "Cầu thuận lợi.") },
+    { title: "Sao La Hầu", body: makePrayer("Dâng sao La Hầu", "La Hầu Tinh Quân", "Tránh thị phi.") },
+    { title: "Sao Kế Đô", body: makePrayer("Dâng sao Kế Đô", "Kế Đô Tinh Quân", "Giữ sức khỏe.") }
+  ]},
+  { group: "Văn khấn trong tang lễ", items: [
+    { title: "Ý nghĩa các văn khấn", body: "Nghi thức tang lễ bày tỏ hiếu đạo và cầu an nghỉ cho hương linh." },
+    { title: "Lễ Thiết Linh", body: makePrayer("Lễ Thiết Linh", "Thần linh, Gia tiên", "An vị linh sàng.") },
+    { title: "Lễ Thành Phục", body: makePrayer("Lễ Thành Phục", "Tổ tiên, hương linh", "Kính báo tang phục.") },
+    { title: "Lễ Chúc Thực", body: makePrayer("Lễ Chúc Thực", "Hương linh", "Mời thụ hưởng lễ vật.") },
+    { title: "Lễ cáo Long Thần Thổ địa", body: makePrayer("Cáo Long Thần Thổ địa", "Long Thần, Thổ Địa", "Xin phép an táng.") },
+    { title: "Lễ Thành Phần", body: makePrayer("Lễ Thành Phần", "Thổ Công, hương linh", "Hoàn tất phần mộ.") },
+    { title: "Lễ Hồi Linh", body: makePrayer("Lễ Hồi Linh", "Gia tiên, hương linh", "Rước linh về thờ.") },
+    { title: "Lễ Chầu Tổ", body: makePrayer("Lễ Chầu Tổ", "Cửu Huyền Thất Tổ", "Trình báo tiên tổ.") },
+    { title: "Lễ Tế Ngu", body: makePrayer("Lễ Tế Ngu", "Hương linh", "Cầu an định thần thức.") },
+    { title: "Lễ Chung Thất và Tốt Khốc", body: makePrayer("Chung Thất / Tốt Khốc", "Chư Phật, hương linh", "Hồi hướng công đức.") },
+    { title: "Lễ Triệu tịch Điện văn", body: makePrayer("Lễ Triệu tịch", "Hương linh", "Tưởng niệm buổi chiều.") },
+    { title: "Lễ Tiều Tường, Đại Tường", body: makePrayer("Tiều Tường / Đại Tường", "Gia tiên, hương linh", "Cầu siêu sinh.") },
+    { title: "Lễ Đàm Tế", body: makePrayer("Lễ Đàm Tế", "Gia tiên", "Mãn tang.") },
+    { title: "Lễ rước linh vị vào chính điện", body: makePrayer("Rước linh vị", "Tiên Tổ, Gia tiên", "An vị trang nghiêm.") },
+    { title: "Lễ Cải Cát", body: makePrayer("Lễ Cải Cát", "Thổ Thần, Long Mạch", "Cầu thuận lợi sang cát.") },
+    { title: "Văn Khấn cách miền trần thế", body: makePrayer("Biệt ly trần thế", "Chư vị Phật, hương linh", "Tiễn bước thanh thản.") },
+    { title: "Lễ Long Mạch Sơn Thần và Thổ Thần", body: makePrayer("Lễ tạ mộ phần", "Long Mạch, Sơn Thần, Thổ Thần", "Cầu con cháu thịnh vượng.") }
+  ]},
+  { group: "Văn Khấn khi cúng giỗ", items: [
+    { title: "Ý nghĩa khi cúng giỗ", body: "Tưởng nhớ người đã khuất và gắn kết gia đình." },
+    { title: "Thần Linh trước giỗ đầu", body: makePrayer("Cáo Thần linh trước giỗ đầu", "Thổ Thần, Táo Quân", "Xin phép tổ chức.") },
+    { title: "Ngày giỗ đầu", body: makePrayer("Lễ giỗ đầu", "Hương linh, Gia tiên", "Tưởng niệm tròn năm.") },
+    { title: "Thần Linh trước Giỗ hết", body: makePrayer("Cáo Thần linh trước giỗ hết", "Thổ Thần, Táo Quân", "Xin phép Đại Tường.") },
+    { title: "Ngày Giỗ hết (Đại Tường)", body: makePrayer("Lễ Giỗ hết", "Hương linh, Gia tiên", "Cầu siêu thăng.") },
+    { title: "Thần Linh giỗ Tiên Thường", body: makePrayer("Cáo Thần linh giỗ Tiên Thường", "Thần linh bản gia", "Cầu thuận hòa.") },
+    { title: "Gia tiên giỗ Tiên Thường", body: makePrayer("Giỗ Tiên Thường", "Gia tiên tiền tổ", "Cầu phúc lộc.") },
+    { title: "Thần Linh giỗ Thường", body: makePrayer("Cáo Thần linh giỗ Thường", "Thần linh bản gia", "Chứng giám lòng thành.") },
+    { title: "Gia tiên giỗ Thường", body: makePrayer("Giỗ Thường", "Gia tiên nội ngoại", "Cầu bình an.") }
+  ]},
+  { group: "Văn khấn Thần Linh tại gia", items: [
+    { title: "Văn khấn Thổ công", body: makePrayer("Lễ Thổ Công", "Bản gia Thổ Công", "Cầu gia đạo hưng thịnh.") },
+    { title: "Văn khấn Thần Tài", body: makePrayer("Lễ Thần Tài", "Thần Tài vị tiền", "Cầu lộc bền.") },
+    { title: "Văn khấn Thánh Sư", body: makePrayer("Lễ Thánh Sư", "Tổ nghề", "Cầu tinh thông nghề.") },
+    { title: "Văn khấn Tiền Chủ", body: makePrayer("Lễ Tiền Chủ", "Hương linh Tiền Chủ", "Cầu an cư.") }
+  ]},
+  { group: "Văn khấn tại Chùa", items: [
+    { title: "Văn khấn tại chùa", body: makePrayer("Lễ Phật tại chùa", "Tam Bảo, Hộ Pháp", "Cầu tâm an.") },
+    { title: "Văn khấn lễ Phật", body: makePrayer("Lễ Chư Phật", "Mười phương Chư Phật", "Tăng trưởng thiện tâm.") },
+    { title: "Văn khấn lễ Đức Ông", body: makePrayer("Lễ Đức Ông", "Đức Ông", "Bình an cho đàn lễ.") },
+    { title: "Văn khấn Đức Thánh Hiền", body: makePrayer("Lễ Đức Thánh Hiền", "Chư vị Thánh Hiền", "Cầu học hành.") },
+    { title: "Cầu tài, cầu lộc, bình an ở Tam Bảo", body: makePrayer("Cầu an, cầu lộc", "Tam Bảo", "Cầu đủ đầy an vui.") },
+    { title: "Lễ Đức Địa Tạng Vương Bồ Tát", body: makePrayer("Lễ Địa Tạng", "Địa Tạng Vương Bồ Tát", "Cầu siêu độ.") },
+    { title: "Lễ Đức Quán Thế Âm Bồ Tát", body: makePrayer("Lễ Quán Thế Âm", "Quán Thế Âm Bồ Tát", "Cầu từ bi che chở.") },
+    { title: "Xin giải trừ bệnh tật", body: makePrayer("Cầu sức khỏe", "Dược Sư Lưu Ly Quang Phật", "Sớm bình phục.") }
+  ]},
+  { group: "Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ", items: [
+    { title: "Lễ Thành Hoàng", body: makePrayer("Lễ Thành Hoàng", "Đức Thành Hoàng", "Cầu quê hương yên bình.") },
+    { title: "Lễ Tam Tòa Thánh Mẫu", body: makePrayer("Lễ Tam Tòa Thánh Mẫu", "Thiên - Địa - Thoải Phủ", "Cầu phúc lộc.") },
+    { title: "Lễ Mẫu Thượng Ngàn", body: makePrayer("Lễ Mẫu Thượng Ngàn", "Đệ Nhị Thượng Ngàn", "Cầu sức khỏe.") },
+    { title: "Mẫu Thượng Thiên", body: makePrayer("Lễ Mẫu Thượng Thiên", "Đệ Nhất Thiên Tiên", "Cầu hanh thông.") },
+    { title: "Ban Công Đồng", body: makePrayer("Lễ Ban Công Đồng", "Chư vị Tôn thần", "Cầu bình an.") },
+    { title: "Lễ Đức Thánh Trần", body: makePrayer("Lễ Đức Thánh Trần", "Hưng Đạo Đại Vương", "Giữ yên gia đạo.") },
+    { title: "Đền Bà Chúa Kho", body: makePrayer("Lễ đền Bà Chúa Kho", "Bà Chúa Kho", "Cầu quản lý tài lộc.") },
+    { title: "Lễ Thánh Mẫu Liễu Hạnh", body: makePrayer("Lễ Mẫu Liễu Hạnh", "Đệ Nhất Thánh Mẫu", "Cầu phúc đức.") }
+  ]}
 ];
+
 const MENU_ITEMS = [
   { id: "tuvinam", title: "Tử vi Vận mệnh 2027", badge: "Mới", desc: "Tra cứu vận trình năm theo tuổi nạp âm." },
   { id: "xuathanh", title: "Lịch xuất hành", badge: "", desc: "Hướng Hỷ Thần, Tài Thần theo ngày." },
@@ -463,6 +564,7 @@ const QUOTES = [["Đừng dời công việc của ngày hôm nay sang ngày mai
 let currentDate = new Date(2027, 0, 1);
 let monthCursor = new Date(2027, 0, 1);
 let selectedCalDate = new Date(2027, 0, 1);
+let activeVkGroup = "Tất cả";
 
 function getCanChi(d, m, y) {
   const jd = jdFromDate(d, m, y);
@@ -506,7 +608,7 @@ function renderHome() {
   homeQuote.innerHTML = `“${q[0]}” <em>(${q[1]})</em>`;
   ccDay.textContent = info.dayCC; ccMonth.textContent = info.monthCC; ccYear.textContent = info.yearCC;
   lunarDay.textContent = info.ld; lunarMonth.textContent = info.lm;
-  gioHoangDao.textContent = `★ Giờ Hoàng Đạo: ${info.gioHD} ★`;
+  gioHoangDao.textContent = `Giờ Hoàng Đạo: ${info.gioHD}`;
 }
 
 function shiftDay(delta) {
@@ -522,8 +624,8 @@ function renderDetail() {
   const info = getCanChi(d, m, y), hdSet = new Set(info.hdIndices);
   const gioPairs = [[0,6],[2,7],[3,8],[4,9],[5,10],[1,11]];
   const gioHtml = gioPairs.map(([a,b]) => `
-    <div><span class="k">${CHI[a]} (${GIO_RANGE[a]})${hdSet.has(a)?" ★":""}</span><span class="v">${hdSet.has(a)?"Hoàng đạo":"Hắc đạo"}</span></div>
-    <div><span class="k">${CHI[b]} (${GIO_RANGE[b]})${hdSet.has(b)?" ★":""}</span><span class="v">${hdSet.has(b)?"Hoàng đạo":"Hắc đạo"}</span></div>
+    <div><span class="k">${CHI[a]} (${GIO_RANGE[a]})</span><span class="v">${hdSet.has(a)?"Hoàng đạo":"Hắc đạo"}</span></div>
+    <div><span class="k">${CHI[b]} (${GIO_RANGE[b]})</span><span class="v">${hdSet.has(b)?"Hoàng đạo":"Hắc đạo"}</span></div>
   `).join("");
   const [trucName, trucDesc] = TRUC_INFO[(info.chiDayIdx - ((info.lm + 1) % 12) + 12) % 12];
   const sIdx = info.jd % SAO_TOT_POOL.length;
@@ -534,7 +636,7 @@ function renderDetail() {
       <div class="detail-lunar-lbl">Lịch Âm${info.lunarLeap?" (Nhuận)":""}</div>
       <div class="detail-lunar-num">${info.ld} - ${info.lm} - ${info.ly}</div>
       <div class="detail-canchi">${info.dayCC} - ${info.monthCC} - ${info.yearCC}</div>
-      ${info.isHoangDao?'<div class="detail-hd-badge">★ Ngày Hoàng Đạo ★</div>':''}
+      ${info.isHoangDao?'<div class="detail-hd-badge">Ngày Hoàng Đạo</div>':''}
       <div class="logo-box"><img src="logo-chu-dang.jpg" alt="Logo Chú Đăng" onerror="this.style.display='none'" /></div>
     </div>
     <div class="card"><div class="detail-sec-title">Giờ Hoàng đạo</div><div class="gio-grid-2">${gioHtml}</div></div>
@@ -600,11 +702,24 @@ function syncConvertInputs() {
 }
 
 function renderVanKhan() {
-  const kw = (vkSearch.value || "").toLowerCase();
-  vkList.innerHTML = VAN_KHAN.filter(x => x.title.toLowerCase().includes(kw)).map((x,i) => `<div class="menu-item" data-vk="${i}"><span>${x.title}</span><span class="badge">${x.group}</span></div>`).join("");
+  const groups = ["Tất cả", ...VAN_KHAN_GROUPS.map(g => g.group)];
+  vkGroups.innerHTML = groups.map(g => `<button class="back-btn" type="button" data-vkg="${g}" style="${g===activeVkGroup?'background:var(--green);color:#000;':''}">${g}</button>`).join("");
+  vkGroups.querySelectorAll("[data-vkg]").forEach(btn => btn.addEventListener("click", () => { activeVkGroup = btn.dataset.vkg; renderVanKhan(); }));
+  const kw = (vkSearch.value || "").trim().toLowerCase();
+  const rows = [];
+  VAN_KHAN_GROUPS.forEach((grp, gi) => {
+    if (activeVkGroup !== "Tất cả" && grp.group !== activeVkGroup) return;
+    grp.items.forEach((it, ii) => {
+      if (!kw || it.title.toLowerCase().includes(kw) || grp.group.toLowerCase().includes(kw)) rows.push({ gi, ii, group: grp.group, title: it.title });
+    });
+  });
+  vkList.innerHTML = rows.length ? rows.map(r => `<div class="menu-item" data-vk="${r.gi}:${r.ii}"><span>${r.title}</span><span class="badge">${r.group}</span></div>`).join("") : `<div class="muted">Không tìm thấy bài văn khấn.</div>`;
   vkList.querySelectorAll("[data-vk]").forEach(el => el.addEventListener("click", () => {
-    const x = VAN_KHAN[+el.dataset.vk]; vkDetail.style.display = "block";
-    vkDetail.innerHTML = `<h3>${x.title}</h3><p style="white-space:pre-line">${x.body}</p>`;
+    const [gi, ii] = el.dataset.vk.split(":").map(Number);
+    const grp = VAN_KHAN_GROUPS[gi], it = grp.items[ii];
+    vkDetail.style.display = "block";
+    vkDetail.innerHTML = `<h3>${it.title}</h3><div class="muted" style="margin-bottom:8px;">${grp.group}</div><p style="white-space:pre-line;line-height:1.6">${it.body}</p>`;
+    vkDetail.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }));
 }
 
@@ -652,7 +767,7 @@ citySelect.addEventListener("change", () => searchWeather(citySelect.value));
 vkSearch.addEventListener("input", renderVanKhan);
 
 (function refreshDrumPhoto() {
-  const BG_VER = "18";
+  const BG_VER = "20";
   drumPhoto.src = `trong-dong.jpg?v=${BG_VER}`;
 })();
 
