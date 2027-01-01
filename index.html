@@ -57,7 +57,7 @@
     cursor: pointer;
     display: inline-flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
     line-height: 1.12;
     gap: 2px;
@@ -75,11 +75,28 @@
     border: 1px solid rgba(22,224,91,0.35); white-space: nowrap;
   }
   .weather-chip {
-    justify-self: end; text-align: right; background: transparent; border: none;
-    color: var(--green); cursor: pointer; line-height: 1.12; padding: 0;
+    justify-self: end;
+    text-align: center;
+    background: transparent;
+    border: none;
+    color: var(--green);
+    cursor: pointer;
+    line-height: 1.12;
+    padding: 0;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
   }
   .weather-chip.hidden { display: none; }
-  .weather-chip .row { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 18px; font-weight: 700; }
+  .weather-chip .row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 18px;
+    font-weight: 700;
+  }
   .weather-chip .city { font-size: 12px; color: #e2ebe5; font-weight: 500; }
   .weather-chip .city.hidden { display: none; }
 
@@ -1400,7 +1417,7 @@ function renderHome() {
   const info = getCanChi(d, m, y);
   const notes = loadNotes();
   const dayNote = prefs.noteReplacesQuote ? notes.find(n => +n.day === d && +n.month === m) : null;
-  const q = QUOTES[(info.jd * 7 + d * 13 + m * 29) % QUOTES.length];
+  const q = QUOTES[info.jd % QUOTES.length];
   if ($("monthPill")) $("monthPill").textContent = `${m}/${y}`;
   if ($("homeDay")) $("homeDay").textContent = d;
   if ($("homeWeekday")) $("homeWeekday").textContent = weekdays[currentDate.getDay()];
