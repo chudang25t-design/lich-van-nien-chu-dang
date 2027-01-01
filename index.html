@@ -202,10 +202,10 @@
   <img
     id="drumPhoto"
     class="drum-photo"
-    src="trong-dong.jpg?v=10"
+    src="trong-dong.jpg"
     alt=""
-    onload="document.querySelector('.drum-svg').style.display='none'"
-    onerror="this.style.display='none'"
+    onload="this.style.display='block'; document.querySelector('.drum-svg').style.display='none';"
+    onerror="this.style.display='none'; document.querySelector('.drum-svg').style.display='block';"
   />
   <svg class="drum-svg" viewBox="0 0 600 600">
     <defs>
@@ -589,6 +589,13 @@ function showVanKhan(i) { const x = VAN_KHAN[i]; vkDetail.style.display="block";
 function renderMenu() { menuList.innerHTML = MENU_ITEMS.map((m,i)=>`<div class="menu-item" onclick="openMenuItem(${i})"><span>${m.title}</span><span class="badge">${m.badge||"›"}</span></div>`).join(""); }
 function openMenuItem(i) { const m = MENU_ITEMS[i]; if (m.id==="weather") { openView("weather"); return; } const box = menuSubBox; box.style.display="block"; box.innerHTML = m.desc==="INFO_LOGO" ? `<div class="logo-box"><img src="logo-chu-dang.jpg" alt="Logo Chú Đăng" onerror="this.style.display='none'" /></div><p><strong>Phiên bản:</strong> V_1</p><p><strong>Email:</strong> wolfart.vn@gmail.com</p><p><strong>Liên hệ:</strong> 0939.680.685 (Chú Đăng)</p>` : `<h3>${m.title}</h3><p>${m.desc}</p>`; }
 function tickClock() { const n = new Date(), p = x => String(x).padStart(2,"0"); liveClock.textContent = `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`; }
+
+(function refreshDrumPhoto() {
+  const img = document.getElementById("drumPhoto");
+  if (!img) return;
+  const BG_VER = "11"; // đổi số này mỗi lần thay file trong-dong.jpg mới
+  img.src = `trong-dong.jpg?v=${BG_VER}`;
+})();
 
 renderHome(); openView("home"); tickClock(); setInterval(tickClock, 1000); searchWeather("Hà Nội");
 </script>
