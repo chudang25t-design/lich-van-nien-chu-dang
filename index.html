@@ -268,7 +268,6 @@
   .tv-section h4 { margin: 0 0 6px; color: var(--green); font-size: 16px; font-weight: 800; }
   .tv-section p { margin: 0; font-size: 15px; line-height: 1.58; color: #eef3f0; }
 
-  /* ===== MODAL VĂN KHẤN NÂNG CẤP (1. Ý NGHĨA, 2. SẮM LỄ, 3. VĂN KHẤN) ===== */
   .vk-modal {
     position: fixed; inset: 0; z-index: 90; background: #000000;
     display: none; flex-direction: column; padding: 12px; overflow: hidden;
@@ -844,7 +843,6 @@ const VK_DATA = [
   }
 ];
 
-/* ===== TỰ ĐỘNG BỔ SUNG Ý NGHĨA, LỄ VẬT, NGHI THỨC CHO TOÀN BỘ VĂN KHẤN ===== */
 function getVanKhanMeta(item) {
   let yNghia = (item.yNghia || "").trim();
   let leVat = (item.leVat || "").trim();
@@ -1451,7 +1449,15 @@ function renderTuVi2027View() {
 function renderMenu() {
   const list = $("menuList"), box = $("menuSubBox");
   if (!list) return;
+  const infoHtml = `<div class="logo-box"><img src="logo-chu-dang.jpg" alt="Logo Chú Đăng" onerror="this.style.display='none'" /></div><p style="text-align:center;margin:4px 0 6px;"><a href="tel:0939680685" style="display:inline-flex;align-items:center;gap:8px;color:#f3f6f4;text-decoration:none;font-size:17px;font-weight:700;"><span>0939.680.685 (Chú Đăng)</span></a></p>`;
+
   list.innerHTML = MENU_ITEMS.map((m,i)=>`<div class="menu-item" data-mi="${i}"><span>${m.title}</span><span class="badge">${m.badge||"›"}</span></div>`).join("");
+
+  if (box) {
+    box.style.display = "block";
+    box.innerHTML = infoHtml;
+  }
+
   list.querySelectorAll("[data-mi]").forEach(el => el.addEventListener("click", () => {
     const m = MENU_ITEMS[+el.dataset.mi];
     if (m.id === "weather") { openView("weather"); return; }
@@ -1462,7 +1468,7 @@ function renderMenu() {
     if (m.id === "settings") { renderSettingsView(); return; }
     if (m.id === "tuvinam") { renderTuVi2027View(); return; }
     if (m.id === "xuathanh") { const i = getCanChi(currentDate.getDate(), currentDate.getMonth()+1, currentDate.getFullYear()); box.innerHTML = `<h3>Lịch xuất hành</h3><p>Giờ Hoàng Đạo: <strong>${i.gioHD}</strong></p>`; return; }
-    box.innerHTML = `<div class="logo-box"><img src="logo-chu-dang.jpg" alt="Logo Chú Đăng" onerror="this.style.display='none'" /></div><p style="text-align:center;margin:4px 0 6px;"><a href="tel:0939680685" style="display:inline-flex;align-items:center;gap:8px;color:#f3f6f4;text-decoration:none;font-size:17px;font-weight:700;"><span>0939.680.685 (Chú Đăng)</span></a></p>`;
+    box.innerHTML = infoHtml;
   }));
 }
 
