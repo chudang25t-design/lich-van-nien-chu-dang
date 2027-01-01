@@ -259,27 +259,34 @@
   .zodiac-center-callout .z-name { font-size: 19px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; color: #fff; }
   .zodiac-center-callout .z-name svg { width: 24px; height: 24px; stroke: #48d6ff; fill: none; stroke-width: 2.3; }
   .zodiac-center-callout .z-date { font-size: 13px; font-weight: 700; color: #7ce4ff; margin-top: 2px; }
+  .zodiac-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .zodiac-action-btn {
+    background: rgba(12, 28, 36, 0.92); color: #fff; border: 1.5px solid rgba(72, 214, 255, 0.55);
+    border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .zodiac-action-btn.primary { background: var(--green); color: #000; border-color: var(--green); }
   .zodiac-trait-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
   .zodiac-pill { background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 8px 10px; font-size: 13px; }
   .zodiac-pill strong { color: var(--cyan); display: block; font-size: 11.5px; margin-bottom: 2px; }
 
   .zodiac-essay-modal {
     position: fixed; inset: 0; z-index: 90;
-    background: rgba(0, 0, 0, 0.85);
+    background: rgba(0, 0, 0, 0.62);
     display: none; flex-direction: column; padding: 12px;
   }
   .zodiac-essay-modal.show { display: flex; }
   .zodiac-essay-sheet {
     flex: 1; overflow-y: auto; max-width: 460px; width: 100%; margin: 0 auto;
-    background: linear-gradient(180deg, #f7f4e6 0%, #efe9d2 100%);
-    color: #1f2421; border-radius: 14px; padding: 22px 20px 28px;
-    border: 6px double #8fb878; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+    background: rgba(6, 12, 9, 0.72);
+    backdrop-filter: blur(2px);
+    color: #f3f6f4; border-radius: 14px; padding: 22px 20px 28px;
+    border: 3px solid rgba(22, 224, 91, 0.7); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
   }
   .zodiac-essay-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
   .zodiac-essay-top button { border: none; border-radius: 8px; padding: 7px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
-  .zodiac-essay-title { text-align: center; color: #1b36b8; font-size: 30px; font-weight: 800; margin: 4px 0 6px; }
-  .zodiac-essay-sub { text-align: center; color: #262c28; font-size: 19px; font-weight: 700; margin-bottom: 16px; }
-  .zodiac-essay-body p { margin: 0 0 14px; font-size: 17px; line-height: 1.58; text-align: left; }
+  .zodiac-essay-title { text-align: center; color: var(--cyan); font-size: 30px; font-weight: 800; margin: 4px 0 6px; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
+  .zodiac-essay-sub { text-align: center; color: var(--gold); font-size: 19px; font-weight: 700; margin-bottom: 16px; }
+  .zodiac-essay-body p { margin: 0 0 14px; font-size: 17px; line-height: 1.58; text-align: left; color: #f4f7f5; }
 
   /* Toast & Exit Modal */
   .toast {
@@ -725,7 +732,7 @@ const MENU_ITEMS = [
   { id:"zodiac", title:"12 Cung Hoàng Đạo", badge:"" },
   { id:"weather", title:"Thời tiết", badge:"" },
   { id:"settings", title:"Tùy chỉnh", badge:"Lưu" },
-  { id:"flip", title:"Chọn kiểu lật trang", badge:"" },
+  { id: "flip", title:"Chọn kiểu lật trang", badge:"" },
   { id:"info", title:"Thông tin", badge:"V_1" }
 ];
 
@@ -1091,16 +1098,23 @@ function renderZodiacView() {
         </select>
         <span class="zodiac-mode-arrow" aria-hidden="true">▼</span>
       </div>
-      <div class="zodiac-sub">Theo 12 Cung Hoàng Đạo</div>
+      <div class="zodiac-sub">Chạm từng cung để xem trước • Bấm ô giữa để mở</div>
     </div>
     <div class="zodiac-wheel">${nodesHtml}<button class="zodiac-center-callout" id="btnCenterZodiacMenu" type="button"><div class="z-name">${ZODIAC_SVG[z.id]} ${z.name}</div><div class="z-date">(${z.dates})</div></button></div>
+    <div class="zodiac-action-row">
+      <button class="zodiac-action-btn ${zodiacEssayMode==='traits'?'primary':''}" id="btnOpenTraits" type="button">Xem tính cách</button>
+      <button class="zodiac-action-btn ${zodiacEssayMode==='love'?'primary':''}" id="btnOpenLove" type="button">Xem tình yêu</button>
+    </div>
     <div class="zodiac-trait-grid"><div class="zodiac-pill"><strong>Nguyên tố</strong>${z.element}</div><div class="zodiac-pill"><strong>Sao chiếu</strong>${z.ruler}</div></div>`;
   const modeSelect = document.getElementById("zodiacModeSelect");
-  modeSelect.addEventListener("change", () => { zodiacEssayMode = modeSelect.value; });
+  modeSelect.addEventListener("change", () => { zodiacEssayMode = modeSelect.value; renderZodiacView(); });
   menuSubBox.querySelectorAll("[data-zid]").forEach(btn => btn.addEventListener("click", () => {
-    openZodiacEssay(btn.dataset.zid, zodiacEssayMode);
+    selectedZodiacId = btn.dataset.zid;
+    renderZodiacView();
   }));
   btnCenterZodiacMenu.addEventListener("click", () => openZodiacEssay(z.id, zodiacEssayMode));
+  btnOpenTraits.addEventListener("click", () => openZodiacEssay(z.id, "traits"));
+  btnOpenLove.addEventListener("click", () => openZodiacEssay(z.id, "love"));
 }
 
 function renderFlipPickerView() {
@@ -1194,60 +1208,4 @@ function renderMenu() {
     if (m.id === "settings") { renderSettingsView(); return; }
     if (m.id === "zodiac") { renderZodiacView(); return; }
     if (m.id === "tuvinam") { menuSubBox.innerHTML = `<h3>Tử vi Vận mệnh 2027</h3><p class="muted">Đinh Mùi (Thiên Hà Thủy) — Ưu tiên an toàn vốn, tránh mở rộng nóng.</p>`; return; }
-    if (m.id === "xuathanh") { const i = getCanChi(currentDate.getDate(), currentDate.getMonth()+1, currentDate.getFullYear()); menuSubBox.innerHTML = `<h3>Lịch xuất hành</h3><p>Giờ Hoàng Đạo: <strong>${i.gioHD}</strong></p>`; return; }
-    menuSubBox.innerHTML = `<div class="logo-box"><img src="logo-chu-dang.jpg" alt="Logo Chú Đăng" onerror="this.style.display='none'" /></div><p><strong>Phiên bản:</strong> V_1 • 0939.680.685</p>`;
-  }));
-}
-
-let touchStartX = 0, touchStartY = 0;
-homeStage.addEventListener("touchstart", e => {
-  const t = e.changedTouches[0]; touchStartX = t.clientX; touchStartY = t.clientY;
-}, { passive: true });
-homeStage.addEventListener("touchend", e => {
-  const t = e.changedTouches[0];
-  const dx = t.clientX - touchStartX, dy = t.clientY - touchStartY;
-  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) stepDayWithEffect(dx < 0 ? 1 : -1);
-}, { passive: true });
-
-document.querySelectorAll("[data-home]").forEach(b => b.addEventListener("click", () => openView("home")));
-document.querySelectorAll("#bottomNav .nav-btn").forEach(b => b.addEventListener("click", () => openView(b.dataset.view)));
-btnNotesTop.addEventListener("click", () => openView("notes"));
-monthPill.addEventListener("click", () => openView("month"));
-btnWeatherTop.addEventListener("click", () => openView("weather"));
-btnPrevDay.addEventListener("click", () => stepDayWithEffect(-1));
-btnNextDay.addEventListener("click", () => stepDayWithEffect(1));
-btnCancelExit.addEventListener("click", () => exitModal.classList.remove("show"));
-btnPrevMonth.addEventListener("click", () => { monthCursor = new Date(monthCursor.getFullYear(), monthCursor.getMonth()-1, 1); renderMonth(); });
-btnNextMonth.addEventListener("click", () => { monthCursor = new Date(monthCursor.getFullYear(), monthCursor.getMonth()+1, 1); renderMonth(); });
-btnSaveNote.addEventListener("click", () => { const t = noteText.value.trim(); if(!t) return; const a = loadNotes(); a.unshift({ id:Date.now(), day:+noteDay.value||1, month:+noteMonth.value||1, text:t }); saveNotesArr(a); noteText.value=""; renderNotes(); renderHome(); });
-
-cityInput.addEventListener("input", () => populateWeatherSelect(cityInput.value));
-btnSearchWeather.addEventListener("click", () => selectWeatherCity(cityInput.value, true));
-citySelect.addEventListener("change", () => selectWeatherCity(citySelect.value, true));
-
-btnToLunar.addEventListener("click", () => { const [ld,lm,ly] = convertSolar2Lunar(+convDay.value||1,+convMonth.value||1,+convYear.value||2027,7); convertResult.innerHTML = `Âm lịch: <strong>${ld}/${lm}/${ly}</strong>`; });
-btnToSolar.addEventListener("click", () => { const [d,m,y] = convertLunar2Solar(+convLDay.value||1,+convLMonth.value||1,+convLYear.value||2026,convLLeap.checked?1:0,7); convertResult.innerHTML = `Dương lịch: <strong>${d}/${m}/${y}</strong>`; });
-btnJumpToday.addEventListener("click", () => { const n = new Date(); convDay.value=n.getDate(); convMonth.value=n.getMonth()+1; convYear.value=n.getFullYear(); });
-vkSearch.addEventListener("input", () => { vkDetail.style.display = "none"; renderVanKhan(); });
-
-btnEssayBack.addEventListener("click", () => zodiacEssayModal.classList.remove("show"));
-btnEssaySwitch.addEventListener("click", () => openZodiacEssay(selectedZodiacId, zodiacEssayMode === "love" ? "traits" : "love"));
-
-history.pushState({ app: "lich" }, "");
-window.addEventListener("popstate", () => {
-  if (!prefs.doubleBackExit) return;
-  const now = Date.now();
-  if (now - lastBackPress < 1800) { exitModal.classList.add("show"); }
-  else { lastBackPress = now; history.pushState({ app: "lich" }, ""); showToast("Nhấn 'back' thêm 1 lần nữa để thoát."); }
-});
-
-function tickClock() { const n = new Date(), p = x => String(x).padStart(2,"0"); liveClock.textContent = `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`; }
-populateWeatherSelect();
-applyPrefsToUI();
-selectWeatherCity(prefs.weatherCity, false);
-openView(prefs.openMonthOnStart ? "month" : "home");
-tickClock(); setInterval(tickClock, 1000);
-checkReminders(false);
-</script>
-</body>
-</html>
+    if (m.id === "xuathanh") { const i = getCanChi(currentDate.getDate(), currentDate
