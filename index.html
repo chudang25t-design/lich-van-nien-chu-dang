@@ -300,7 +300,9 @@
   .cal-dow { text-align: center; font-size: 12.5px; font-weight: 700; color: var(--green); padding: 6px 0; }
   .cal-dow.sun { color: #ff7b7b; }
   .cal-cell { background: rgba(8,12,10,0.88); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; min-height: 58px; padding: 6px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; }
-  .cal-cell.other { background: rgba(0,0,0,0.92); border-color: rgba(255,255,255,0.03); opacity: 0.34; filter: brightness(0.45) saturate(0.55); }
+  .cal-cell.other { background: rgba(0,0,0,0.92); border-color: rgba(255,255,255,0.03); opacity: 0.34; filter: brightness(0.45) saturate(0.55); box-shadow: inset 0 0 10px rgba(0,0,0,0.9); }
+  .cal-cell.other .top { font-weight: 500; }
+  .cal-cell.other .lunar-row { opacity: 0.72; }
   .cal-cell.selected { background: rgba(22,224,91,0.16); border-color: var(--green); }
   .cal-cell .top { font-size: 16px; font-weight: 700; }
   .cal-cell .sun-num { color: #ff8080; }
@@ -540,23 +542,40 @@ const FLIP_STYLES = [
   { id: "flip_horizontal", label: "Gập ngang (FlipHorizontal)" }
 ];
 const VN_PROVINCES_34 = [
-  { name:"Hà Nội",lat:21.0285,lon:105.8542,temp:19 },{ name:"TP. Hồ Chí Minh",lat:10.8231,lon:106.6297,temp:29 },
-  { name:"Hải Phòng",lat:20.8449,lon:106.6881,temp:20 },{ name:"Đà Nẵng",lat:16.0544,lon:108.2022,temp:24 },
-  { name:"Huế",lat:16.4637,lon:107.5909,temp:23 },{ name:"Cần Thơ",lat:10.0452,lon:105.7469,temp:28 },
-  { name:"An Giang",lat:10.3864,lon:105.4352,temp:29 },{ name:"Bắc Ninh",lat:21.1861,lon:106.0763,temp:20 },
-  { name:"Cà Mau",lat:9.1769,lon:105.1524,temp:29 },{ name:"Cao Bằng",lat:22.6666,lon:106.2522,temp:16 },
-  { name:"Đắk Lắk",lat:12.6667,lon:108.05,temp:23 },{ name:"Điện Biên",lat:21.386,lon:103.023,temp:18 },
-  { name:"Đồng Nai",lat:10.9574,lon:106.8427,temp:29 },{ name:"Đồng Tháp",lat:10.4938,lon:105.6882,temp:29 },
-  { name:"Gia Lai",lat:13.9833,lon:108.0,temp:22 },{ name:"Hà Tĩnh",lat:18.3559,lon:105.8877,temp:21 },
-  { name:"Hưng Yên",lat:20.6464,lon:106.0511,temp:20 },{ name:"Khánh Hòa",lat:12.2388,lon:109.1967,temp:26 },
-  { name:"Lai Châu",lat:22.3864,lon:103.4703,temp:17 },{ name:"Lâm Đồng",lat:11.9404,lon:108.4583,temp:19 },
-  { name:"Lạng Sơn",lat: 21.8537,lon:106.7615,temp:17 },{ name:"Lào Cai",lat:22.4856,lon:103.9707,temp:17 },
-  { name:"Nghệ An",lat:18.6796,lon:105.6813,temp:21 },{ name:"Ninh Bình",lat:20.2506,lon:105.9745,temp:20 },
-  { name:"Phú Thọ",lat:21.3227,lon:105.402,temp:19 },{ name:"Quảng Ngãi",lat:15.1214,lon:108.8044,temp:24 },
-  { name:"Quảng Ninh",lat:20.9517,lon:107.0748,temp:19 },{ name:"Quảng Trị",lat:16.7504,lon:107.1855,temp:23 },
-  { name:"Sơn La",lat:21.3256,lon:103.9188,temp:18 },{ name:"Tây Ninh",lat:11.31,lon:106.0989,temp:29 },
-  { name:"Thái Nguyên",lat:21.5942,lon:105.8482,temp:19 },{ name:"Thanh Hóa",lat:19.8067,lon:105.7852,temp:20 },
-  { name:"Tuyên Quang",lat:21.8233,lon:105.2142,temp:18 },{ name:"Vĩnh Long",lat:10.2537,lon:105.9722,temp:29 }
+  { name: "Hà Nội", lat: 21.0285, lon: 105.8542, temp: 19 },
+  { name: "TP. Hồ Chí Minh", lat: 10.8231, lon: 106.6297, temp: 29 },
+  { name: "Hải Phòng", lat: 20.8449, lon: 106.6881, temp: 20 },
+  { name: "Đà Nẵng", lat: 16.0544, lon: 108.2022, temp: 24 },
+  { name: "Huế", lat: 16.4637, lon: 107.5909, temp: 23 },
+  { name: "Cần Thơ", lat: 10.0452, lon: 105.7469, temp: 28 },
+  { name: "An Giang", lat: 10.3864, lon: 105.4352, temp: 29 },
+  { name: "Bắc Ninh", lat: 21.1861, lon: 106.0763, temp: 20 },
+  { name: "Cà Mau", lat: 9.1769, lon: 105.1524, temp: 29 },
+  { name: "Cao Bằng", lat: 22.6666, lon: 106.2522, temp: 16 },
+  { name: "Đắk Lắk", lat: 12.6667, lon: 108.05, temp: 23 },
+  { name: "Điện Biên", lat: 21.386, lon: 103.023, temp: 18 },
+  { name: "Đồng Nai", lat: 10.9574, lon: 106.8427, temp: 29 },
+  { name: "Đồng Tháp", lat: 10.4938, lon: 105.6882, temp: 29 },
+  { name: "Gia Lai", lat: 13.9833, lon: 108.0, temp: 22 },
+  { name: "Hà Tĩnh", lat: 18.3559, lon: 105.8877, temp: 21 },
+  { name: "Hưng Yên", lat: 20.6464, lon: 106.0511, temp: 20 },
+  { name: "Khánh Hòa", lat: 12.2388, lon: 109.1967, temp: 26 },
+  { name: "Lai Châu", lat: 22.3864, lon: 103.4703, temp: 17 },
+  { name: "Lâm Đồng", lat: 11.9404, lon: 108.4583, temp: 19 },
+  { name: "Lạng Sơn", lat: 21.8537, lon: 106.7615, temp: 17 },
+  { name: "Lào Cai", lat: 22.4856, lon: 103.9707, temp: 17 },
+  { name: "Nghệ An", lat: 18.6796, lon: 105.6813, temp: 21 },
+  { name: "Ninh Bình", lat: 20.2506, lon: 105.9745, temp: 20 },
+  { name: "Phú Thọ", lat: 21.3227, lon: 105.402, temp: 19 },
+  { name: "Quảng Ngãi", lat: 15.1214, lon: 108.8044, temp: 24 },
+  { name: "Quảng Ninh", lat: 20.9517, lon: 107.0748, temp: 19 },
+  { name: "Quảng Trị", lat: 16.7504, lon: 107.1855, temp: 23 },
+  { name: "Sơn La", lat: 21.3256, lon: 103.9188, temp: 18 },
+  { name: "Tây Ninh", lat: 11.31, lon: 106.0989, temp: 29 },
+  { name: "Thái Nguyên", lat: 21.5942, lon: 105.8482, temp: 19 },
+  { name: "Thanh Hóa", lat: 19.8067, lon: 105.7852, temp: 20 },
+  { name: "Tuyên Quang", lat: 21.8233, lon: 105.2142, temp: 18 },
+  { name: "Vĩnh Long", lat: 10.2537, lon: 105.9722, temp: 29 }
 ];
 
 function loadPrefs() {
@@ -673,40 +692,136 @@ const ZODIAC_SVG = {
   pisces:`<svg viewBox="0 0 24 24"><path d="M6 4c4 5 4 11 0 16M18 4c-4 5-4 11 0 16M4 12h16"/></svg>`
 };
 const ZODIAC_12 = [
-  { id:"cancer",name:"Cự Giải",dates:"23/6 - 23/7",abbr:"CG",element:"Nước",ruler:"Mặt Trăng",traits:"Nhạy cảm, đặt gia đình lên hàng đầu, trực giác mạnh." },
-  { id:"leo",name:"Sư Tử",dates:"24/7 - 22/8",abbr:"ST",element:"Lửa",ruler:"Mặt Trời",traits:"Tự tin, hào phóng, có tố chất lãnh đạo." },
-  { id:"virgo",name:"Xử Nữ",dates:"23/8 - 22/9",abbr:"XN",element:"Đất",ruler:"Sao Thủy",traits:"Tỉ mỉ, thực tế, tư duy phân tích tốt." },
-  { id:"libra",name:"Thiên Bình",dates:"23/9 - 23/10",abbr:"TB",element:"Khí",ruler:"Sao Kim",traits:"Ưa hài hòa, tinh tế, có gu thẩm mỹ." },
-  { id:"scorpio",name:"Bọ Cạp",dates:"24/10 - 22/11",abbr:"BC",element:"Nước",ruler:"Sao Diêm Vương",traits:"Sâu sắc, quyết liệt, ý chí mạnh." },
-  { id:"sagittarius",name:"Nhân Mã",dates:"23/11 - 21/12",abbr:"NM",element:"Lửa",ruler:"Sao Mộc",traits:"Lạc quan, ham học hỏi, yêu tự do." },
-  { id:"capricorn",name:"Ma Kết",dates:"22/12 - 19/1",abbr:"MK",element:"Đất",ruler:"Sao Thổ",traits:"Chín chắn, bền bỉ, có trách nhiệm cao." },
-  { id:"aquarius",name:"Bảo Bình",dates:"20/1 - 18/2",abbr:"BB",element:"Khí",ruler:"Sao Thiên Vương",traits:"Độc lập, giàu ý tưởng mới, khách quan." },
-  { id:"pisces",name:"Song Ngư",dates:"19/2 - 20/3",abbr:"SN",element:"Nước",ruler:"Sao Hải Vương",traits:"Giàu tưởng tượng, đồng cảm sâu." },
-  { id:"aries",name:"Bạch Dương",dates:"21/3 - 19/4",abbr:"BD",element:"Lửa",ruler:"Sao Hỏa",traits:"Tiên phong, mạnh mẽ, phản xạ nhanh." },
-  { id:"taurus",name:"Kim Ngưu",dates:"20/4 - 20/5",abbr:"KN",element:"Đất",ruler:"Sao Kim",traits:"Điềm đạm, thực tế, trân trọng ổn định." },
-  { id:"gemini",name:"Song Tử",dates:"21/5 - 22/6",abbr:"ST",element:"Khí",ruler:"Sao Thủy",traits:"Hoạt ngôn, nhanh nhạy, kết nối giỏi." }
+  { id:"cancer", name:"Cự Giải", dates:"23/6 - 23/7", abbr:"CG", element:"Nước", ruler:"Mặt Trăng", traits:"Nhạy cảm, đặt gia đình lên hàng đầu, trực giác mạnh." },
+  { id:"leo", name:"Sư Tử", dates:"24/7 - 22/8", abbr:"ST", element:"Lửa", ruler:"Mặt Trời", traits:"Tự tin, hào phóng, có tố chất lãnh đạo." },
+  { id:"virgo", name:"Xử Nữ", dates:"23/8 - 22/9", abbr:"XN", element:"Đất", ruler:"Sao Thủy", traits:"Tỉ mỉ, thực tế, tư duy phân tích tốt." },
+  { id:"libra", name:"Thiên Bình", dates:"23/9 - 23/10", abbr:"TB", element:"Khí", ruler:"Sao Kim", traits:"Ưa hài hòa, tinh tế, có gu thẩm mỹ." },
+  { id:"scorpio", name:"Bọ Cạp", dates:"24/10 - 22/11", abbr:"BC", element:"Nước", ruler:"Sao Diêm Vương", traits:"Sâu sắc, quyết liệt, ý chí mạnh." },
+  { id:"sagittarius", name:"Nhân Mã", dates:"23/11 - 21/12", abbr:"NM", element:"Lửa", ruler:"Sao Mộc", traits:"Lạc quan, ham học hỏi, yêu tự do." },
+  { id:"capricorn", name:"Ma Kết", dates:"22/12 - 19/1", abbr:"MK", element:"Đất", ruler:"Sao Thổ", traits:"Chín chắn, bền bỉ, có trách nhiệm cao." },
+  { id:"aquarius", name:"Bảo Bình", dates:"20/1 - 18/2", abbr:"BB", element:"Khí", ruler:"Sao Thiên Vương", traits:"Độc lập, giàu ý tưởng mới, khách quan." },
+  { id:"pisces", name:"Song Ngư", dates:"19/2 - 20/3", abbr:"SN", element:"Nước", ruler:"Sao Hải Vương", traits:"Giàu tưởng tượng, đồng cảm sâu." },
+  { id:"aries", name:"Bạch Dương", dates:"21/3 - 19/4", abbr:"BD", element:"Lửa", ruler:"Sao Hỏa", traits:"Tiên phong, mạnh mẽ, phản xạ nhanh." },
+  { id:"taurus", name:"Kim Ngưu", dates:"20/4 - 20/5", abbr:"KN", element:"Đất", ruler:"Sao Kim", traits:"Điềm đạm, thực tế, trân trọng ổn định." },
+  { id:"gemini", name:"Song Tử", dates:"21/5 - 22/6", abbr:"ST", element:"Khí", ruler:"Sao Thủy", traits:"Hoạt ngôn, nhanh nhạy, kết nối giỏi." }
 ];
+const ZODIAC_ESSAYS = {
+  cancer: {
+    en: "Cancer",
+    traits: [
+      "Người thuộc cung Cự Giải giỏi nắm bắt ý người khác, tính tình ôn hòa, bảo thủ, kín đáo, hay quan tâm đến người khác, tạo cho người xung quanh cảm giác ấm áp, an toàn. Tuy vậy, họ không giỏi biểu đạt tình cảm trong lòng mình, dễ dẫn đến bi quan. Họ khá mẫn cảm và có tình cảm yếu đuối nhất trong các chòm sao. Họ yêu gia đình, trân trọng quan hệ hôn nhân.",
+      "Người thuộc cung Cự Giải dễ có biểu hiện tinh thần cực đoan, tình cảm nắng mưa thất thường, không ổn định, hay cáu kỉnh vô cớ. Khi vui vẻ, họ biết lắng nghe, chu đáo, nhưng cảm xúc dễ giao động giữa hai thái cực."
+    ],
+    love: [
+      "Trong tình yêu, Cự Giải sâu sắc, đặt sự gắn bó và mái ấm lên hàng đầu. Khi đã mở lòng, họ chăm sóc đối phương rất tỉ mỉ và ghét sự hời hợt.",
+      "Điểm cần lưu ý là tính ghen tuông ngầm và sợ bị bỏ rơi. Khi được trấn an rõ ràng, Cự Giải trở thành người bạn đời thủy chung."
+    ]
+  }
+};
 const MENU_ITEMS = [
-  { id:"tuvinam",title:"Tử vi Vận mệnh 2027",badge:"" },
-  { id:"xuathanh",title:"Lịch xuất hành",badge:"" },
-  { id:"zodiac",title:"12 Cung Hoàng Đạo",badge:"" },
-  { id:"weather",title:"Thời tiết",badge:"" },
-  { id:"settings",title:"Tùy chỉnh",badge:"Lưu" },
-  { id:"flip",title:"Chọn kiểu lật trang",badge:"" },
-  { id:"info",title:"Thông tin",badge:"V_1" }
+  { id:"tuvinam", title:"Tử vi Vận mệnh 2027", badge:"" },
+  { id:"xuathanh", title:"Lịch xuất hành", badge:"" },
+  { id:"zodiac", title:"12 Cung Hoàng Đạo", badge:"" },
+  { id:"weather", title:"Thời tiết", badge:"" },
+  { id:"settings", title:"Tùy chỉnh", badge:"Lưu" },
+  { id:"flip", title:"Chọn kiểu lật trang", badge:"" },
+  { id:"info", title:"Thông tin", badge:"V_1" }
 ];
 const VK_DATA = [
-  { g:"Nguyên tắc cúng, khấn, vái, lạy",t:"Nguyên tắc Cúng, Khấn, Vái, Lạy",b:"Trang phục chỉnh tề, tâm thanh tịnh; lễ vật tùy tâm, đặt ngay ngắn. Khi khấn đọc rõ ràng, không cầu xin điều phi pháp." },
-  { g:"Văn khấn tết Nguyên Đán",t:"Văn khấn lễ Tất Niên",b:"Kính lạy chư vị Tôn thần và Tổ tiên. Năm cũ sắp qua, gia đình dâng cỗ Tất Niên tạ ơn trời đất, tổ tiên đã che chở." },
-  { g:"Văn khấn Mồng Một và Mười Rằm",t:"Văn Khấn Gia tiên",b:"Kính lạy Gia tiên nội ngoại. Ngày sóc vọng, con cháu dâng lễ kính cáo, cầu trên thuận dưới hòa, công việc hanh thông." },
-  { g:"Văn khấn Thần Linh tại gia",t:"Văn khấn Thổ công",b:"Kính lạy Đông Trù Tư Mệnh Táo Phủ Thần Quân - Thổ Công bản gia. Cầu đất đai yên ổn, gia đạo bình an." },
-  { g:"Văn khấn tại Chùa",t:"Văn khấn tại chùa",b:"Nam mô A Di Đà Phật! Con cúi đầu đảnh lễ Tam Bảo, cầu quốc thái dân an, gia đình tiêu tai tăng phước." }
+  { g: "Nguyên tắc cúng, khấn, vái, lạy", t: "Nguyên tắc Cúng, Khấn, Vái, Lạy", b: "Trang phục chỉnh tề, tâm thanh tịnh; lễ vật tùy tâm, đặt ngay ngắn. Khi khấn đọc rõ ràng, không cầu xin điều phi pháp; vái/lạy đúng nghi thức gia tiên hoặc Phật - Thánh." },
+  { g: "Văn khấn tết Nguyên Đán", t: "Văn khấn ông Táo lên chầu Trời (23 tháng chạp)", b: "Nam mô A Di Đà Phật! Kính lạy ngài Đông Trù Tư Mệnh Táo Phủ Thần Quân. Hôm nay ngày 23 tháng Chạp, tín chủ dâng lễ tiễn ngài chầu Trời, tâu báo việc lành, cầu ban phước lộc cho gia đạo." },
+  { g: "Văn khấn tết Nguyên Đán", t: "Văn khấn lễ Chạp", b: "Kính lạy Tiên tổ nội ngoại cùng chư vị hương linh. Nhân dịp cuối năm, con cháu dâng lễ tạ ơn, sửa sang phần mộ và kính mời gia tiên về sum họp." },
+  { g: "Văn khấn tết Nguyên Đán", t: "Văn khấn lễ Tất Niên", b: "Kính lạy chư vị Tôn thần và Tổ tiên. Năm cũ sắp qua, gia đình dâng cỗ Tất Niên tạ ơn trời đất, tổ tiên đã che chở, cầu năm mới bình an." },
+  { g: "Văn khấn tết Nguyên Đán", t: "Giao thừa ngoài trời", b: "Kính lạy Đức Đương niên Hành khiển, chư vị Tôn thần. Giờ khắc giao thừa, tín chủ dâng hương cầu mưa thuận gió hòa, quốc thái dân an, gia đình an khang." },
+  { g: "Văn khấn tết Nguyên Đán", t: "Giao thừa trong nhà", b: "Kính lạy chư vị Thần linh bản gia và Tổ tiên. Thời khắc chuyển giao năm mới, con cháu dâng lễ cầu phúc lộc, sức khỏe, gia đạo hòa thuận." },
+  { g: "Văn khấn tết Nguyên Đán", t: "Thần linh trong nhà (ngày mồng Một Tết)", b: "Kính lạy Hoàng Thiên Hậu Thổ, chư vị Thần linh cai quản gia cư. Sáng mồng Một đầu năm, tín chủ dâng lễ cầu tân niên hanh thông." },
+  { g: "Văn khấn tết Nguyên Đán", t: "Khấn Tổ Tiên (ngày mồng Một Tết)", b: "Kính lạy Tổ tiên nội ngoại. Đầu xuân năm mới, con cháu kính dâng lễ vật, nguyện giữ gia phong, cầu tổ tiên phù hộ độ trì." },
+  { g: "Văn khấn tết Nguyên Đán", t: "Văn khấn tạ năm mới (hóa vàng)", b: "Kính lạy chư vị Thần linh và Gia tiên. Sau những ngày xuân, gia đình làm lễ hóa vàng tạ lễ, cầu suốt năm làm ăn thuận lợi." },
+  { g: "Văn khấn các tiết trong năm", t: "Văn khấn tết Nguyên Tiêu (Lễ thượng nguyên)", b: "Nam mô A Di Đà Phật! Nhân rằm tháng Giêng tiết Nguyên Tiêu, tín chủ dâng hương đăng cầu tiêu tai giải ách, gia đạo bình an." },
+  { g: "Văn khấn các tiết trong năm", t: "Văn khấn cúng sao giải hạn (Rằm tháng giêng)", b: "Cung thỉnh chư vị tinh tú, Nam Tào Bắc Đẩu. Tín chủ thành tâm dâng sớ cầu sao chiếu mệnh điều hòa, tăng phúc thọ." },
+  { g: "Văn khấn các tiết trong năm", t: "Tiết Thanh Minh (Văn khấn lễ âm phần Long Mạch, Sơn Thần Thổ phủ nơi mộ)", b: "Kính lạy Long Mạch, Sơn Thần, Thổ Phủ nơi phần mộ. Tiết Thanh Minh, gia đình dâng lễ tảo mộ, cầu âm phần yên ổn." },
+  { g: "Văn khấn các tiết trong năm", t: "Tiết Thanh Minh (Văn khấn lễ vong linh ngoài mộ)", b: "Kính lạy chư vị hương linh, cô hồn quanh khu vực. Gia đình dâng lễ chia sẻ phước lành, cầu mọi bề thanh tịnh." },
+  { g: "Văn khấn các tiết trong năm", t: "Văn khấn tết Hàn Thực (ngày 3 tháng 3)", b: "Kính lạy Gia tiên. Nhân ngày 3 tháng 3 tiết Hàn Thực, con cháu dâng lễ tưởng nhớ cội nguồn, cầu gia đạo ấm êm." },
+  { g: "Văn khấn các tiết trong năm", t: "Văn khấn tết Đoan Ngọ (ngày 5 tháng 5)", b: "Kính lạy chư vị Thần linh và Tổ tiên. Tiết Đoan Ngọ mùng 5 tháng 5, tín chủ dâng lễ trừ tà khí, cầu sức khỏe dồi dào." },
+  { g: "Văn khấn các tiết trong năm", t: "Tiết Trung Nguyên 15 tháng 7 (Khấn Thần linh tại nhà)", b: "Kính lạy chư vị Thần linh bản gia. Nhân rằm tháng Bảy Vu Lan - Trung Nguyên, tín chủ dâng lễ tạ ơn và cầu bình an." },
+  { g: "Văn khấn các tiết trong năm", t: "Tiết Trung Nguyên 15 tháng 7 (Khấn tổ tiên tại nhà)", b: "Kính lạy Tổ tiên nội ngoại. Mùa Vu Lan báo hiếu, con cháu dâng lễ cầu siêu độ, phúc lộc viên mãn." },
+  { g: "Văn khấn các tiết trong năm", t: "Tiết Trung Nguyên 15 tháng 7 (Khấn chúng sinh ngoài trời)", b: "Nam mô A Di Đà Phật! Lễ thí thực tháng Bảy, gia đình dâng cháo, gạo, muối, hương hoa cầu cho mười phương chúng sinh siêu thoát." },
+  { g: "Văn khấn các tiết trong năm", t: "Tiết Trung Nguyên 15 tháng 7 (cúng phóng sinh)", b: "Nguyện đem công đức phóng sinh hồi hướng cho cửu huyền thất tổ, cha mẹ hiện tiền và pháp giới chúng sinh an lạc." },
+  { g: "Văn khấn các tiết trong năm", t: "Tết Trung Thu 15 tháng 8 AL (Cúng tổ tiên tết Trung Thu)", b: "Kính lạy Tổ tiên. Nhân đêm rằm Trung Thu, con cháu dâng bánh trái, đèn hoa cầu gia đình đoàn viên, con cháu học hành tấn tới." },
+  { g: "Văn khấn các tiết trong năm", t: "Tết Hạ Nguyên (Văn khấn tổ tiên - Tết cơm mới)", b: "Kính lạy Tổ tiên nội ngoại. Tiết Hạ Nguyên cơm mới, gia đình dâng lễ tạ ơn mùa màng, cầu sang năm sung túc." },
+  { g: "Văn khấn Mồng Một và Mười Rằm", t: "Văn khấn Tổ công và các vị thần", b: "Kính lạy Tổ công, Thổ Địa, Táo Quân và các vị thần linh. Ngày mùng Một/Rằm, tín chủ dâng hương cầu bình an, tài lộc." },
+  { g: "Văn khấn Mồng Một và Mười Rằm", t: "Văn Khấn Gia tiên", b: "Kính lạy Gia tiên nội ngoại. Ngày sóc vọng, con cháu dâng lễ kính cáo, cầu trên thuận dưới hòa, công việc hanh thông." },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Lễ cúng mụ (Văn khấn cúng Mụ)", b: "Kính lạy Đệ nhất Thiên tỷ Đại tiên chúa cùng 12 Bà Mụ, 3 Đức Thầy. Cầu cho cháu bé hay ăn chóng lớn, mạnh khỏe, bình an." },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Lễ cúng mụ (Đầy năm)", b: "Kính lạy chư vị Bà Mụ và Gia tiên. Nhân lễ đầy năm của cháu, gia đình dâng lễ tạ ơn và cầu tương lai sáng lạn." },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Cưới gả (Văn khấn yết cáo Gia thần, Gia Tiên)", b: "Kính lạy Gia thần và Gia tiên. Hôm nay ngày lành tháng tốt, gia đình làm lễ yết cáo hôn sự, cầu đôi trẻ trăm năm hạnh phúc." },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Văn khấn lễ động thổ", b: "Kính lạy Thổ Công, Long Mạch, chư vị Tôn thần. Hôm nay khởi công động thổ, cầu thi công an toàn, công trình vững bền." },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Lễ nhập trạch (Văn khấn thần linh)", b: "Kính lạy chư vị Thần linh cai quản khu vực. Gia đình về nhà mới, dâng lễ cầu an cư lạc nghiệp, vượng khí dồi dào." },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Lễ nhập trạch (Văn khấn cáo yết Gia Tiên)", b: "Kính lạy Tổ tiên. Hôm nay an vị bàn thờ tại nơi ở mới, kính mời gia tiên về ngự, phù hộ con cháu." },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Lễ tân gia (VK Yết cáo Táo quân Thổ thần)", b: "Kính lạy Táo quân và Thổ thần. Lễ tân gia, tín chủ cầu bếp lửa ấm no, gia đạo hưng thịnh." },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Lễ tân gia (Văn cúng Gia tiên)", b: "Kính lạy Gia tiên nội ngoại. Nhân lễ tân gia, con cháu dâng lễ báo cáo, cầu phúc đức dài lâu." },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Văn khấn lễ khai trương cửa hàng", b: "Kính lạy Thổ Địa, Thần Tài, chư vị Tôn thần. Khai trương mở hàng, cầu buôn may bán đắt, khách tới nườm nượp." },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Văn khấn Bồi hoàn địa mạch", b: "Kính lạy Long Mạch, Thổ Công. Sau sửa chữa/xây dựng, tín chủ dâng lễ bồi hoàn địa mạch, cầu đất đai yên hòa." },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Thái Dương", b: "Cung thỉnh Nhật Cung Thái Dương Thiên Tử Tinh Quân. Cầu chiếu sáng trí tuệ, công danh hanh thông, tiêu trừ bất an." },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Thái Âm", b: "Cung thỉnh Nguyệt Cung Thái Âm Hoàng Hậu Tinh Quân. Cầu gia đạo êm ấm, tài lộc nhẹ nhàng, sức khỏe ổn định." },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Mộc Đức", b: "Cung thỉnh Đông Phương Giáp Ất Mộc Đức Tinh Quân. Cầu quý nhân phù trợ, hóa giải thị phi, vạn sự thuận lợi." },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Vân Hán", b: "Cung thỉnh Nam Phương Bính Đinh Hỏa Đức Tinh Quân. Cầu giữ tâm bình hòa, tránh tranh chấp, bảo trọng sức khỏe." },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Thổ Tú", b: "Cung thỉnh Trung Ương Mậu Kỷ Thổ Đức Tinh Quân. Cầu đi lại bình an, giữ vững nền tảng, bớt ưu tư." },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Thái Bạch", b: "Cung thỉnh Tây Phương Canh Tân Kim Đức Tinh Quân. Cầu giữ tài chính chặt chẽ, tránh hao hụt, mọi việc hanh thông." },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Thủy Diệu", b: "Cung thỉnh Bắc Phương Nhâm Quý Thủy Đức Tinh Quân. Cầu tài lộc mở mang, đi xa thuận lợi, đề phòng thủy nạn." },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao La Hầu", b: "Cung thỉnh Khẩu Thiệt La Hầu Tinh Quân. Cầu lời nói hòa nhã, tránh kiện tụng, giữ bình an cho gia quyến." },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Kế Đô", b: "Cung thỉnh Thiên Cung Kế Đô Tinh Quân. Cầu tâm an trí sáng, vượt qua trở ngại, gia đạo bình yên." },
+  { g: "Văn khấn trong tang lễ", t: "Ý nghĩa các văn khấn", b: "Văn khấn trong tang lễ nhằm bày tỏ lòng hiếu kính, tiễn đưa người mất về cõi an lành và cầu nguyện cho gia quyến vững tâm." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Thiết Linh", b: "Kính cáo chư vị Thần linh và hương linh. Làm lễ thiết linh vị để con cháu hiếu kính phụng thờ." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Thành Phục", b: "Kính cáo linh sàng. Gia quyến thọ tang phục, nguyện giữ trọn đạo hiếu, cầu hương linh siêu thoát." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Chúc Thực", b: "Kính dâng cơm canh hiếu lễ, cầu hương linh an tâm thọ thực." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ cáo Long Thần Thổ địa", b: "Kính cáo Long Thần Thổ Địa nơi an táng, cầu đất lành che chở cho phần mộ." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Thành Phần", b: "Lễ an táng hoàn tất, gia đình dâng hương tạ ơn trời đất và cầu hương linh yên nghỉ." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Hồi Linh", b: "Rước linh vị về nhà thờ tự, kính cáo gia tiên đón nhận hương linh." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Chầu Tổ (Triều Tổ lễ cáo)", b: "Kính cáo Tiên tổ nội ngoại chứng giám cho hương linh mới quy tiên." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Tế Ngu", b: "Lễ Sơ Ngu, Tái Ngu, Tam Ngu cầu cho hương linh sớm siêu sinh tịnh độ." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Chung Thất và Tốt Khốc", b: "Mãn 49 ngày, gia đình làm lễ tạ ơn, bớt thương tiếc, hướng tâm thiện lành." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Triệu tịch Điện văn", b: "Lễ dâng đèn hương buổi chiều tối, gửi gắm tâm nguyện hiếu thảo." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Tiểu Tường, Đại Tường (Giỗ đầu, giỗ hai)", b: "Kỷ niệm 1 năm và 2 năm ngày mất, con cháu dâng lễ tưởng niệm và cầu phúc đức." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Đàm Tế", b: "Lễ xả tang (hết tang), gia đình tạ lễ, cầu gia đạo bình an." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ rước linh vị vào chính điện yết cáo Tiên Tổ", b: "Kính cáo Tổ tiên cho phép hương linh nhập tự cùng dòng họ." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Cải Cát", b: "Kính cáo Thần linh, Long Mạch khi sang cát/hỏa táng, cầu mọi việc trang nghiêm, viên mãn." },
+  { g: "Văn khấn trong tang lễ", t: "Văn Khấn cách miền trần thế", b: "Lời tiễn biệt thành kính, nguyện cầu hương linh nhẹ bước về miền cực lạc." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Long Mạch Sơn Thần và Thổ Thần", b: "Tạ lễ đất đai sau khi hoàn tất nghi thức mộ phần." },
+  { g: "Văn Khấn khi cúng giỗ", t: "Ý nghĩa khi cúng giỗ", b: "Cúng giỗ là dịp tri ân công đức tiền nhân, gắn kết con cháu và nhắc nhở đạo lý uống nước nhớ nguồn." },
+  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn Thổ Thần, Táo Quân, Long Mạch, và các vị Thần Linh trước khi giỗ đầu", b: "Kính cáo chư vị Thần linh bản gia trước giờ làm lễ giỗ đầu, cầu nghi thức trang nghiêm." },
+  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn ngày giỗ đầu", b: "Kính dâng lễ vật ngày giỗ đầu (Tiểu Tường), tưởng nhớ người đã khuất." },
+  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn Thổ Thần, Táo Quân, Long Mạch, và các vị Thần Linh trước khi Giỗ hết", b: "Kính cáo chư vị Thần linh trước giờ cúng Đại Tường." },
+  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn ngày Giỗ hết (Đại Tường)", b: "Kính dâng lễ ngày giỗ hết, cầu hương linh siêu thoát, gia đình hưng thịnh." },
+  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn Thổ Thần, Táo Quân, Long Mạch, và các vị Thần Linh vào ngày giỗ Tiên Thường (Cát Kỵ)", b: "Kính cáo chư vị Thần linh trước lễ giỗ Tiên Thường." },
+  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn Gia tiên ngày giỗ Tiên Thường (Cát Kỵ)", b: "Kính dâng lễ giỗ Tiên Thường, tưởng nhớ tiền nhân khai sáng." },
+  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn Thổ Thần, Táo Quân, Long Mạch, và các vị Thần Linh vào ngày giỗ Thường (Cát Kỵ)", b: "Kính cáo Thần linh bản gia trước ngày giỗ thường niên." },
+  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn Gia tiên ngày giỗ Thường (Cát Kỵ)", b: "Kính dâng hương hoa ngày giỗ thường niên, cầu tổ tiên phù hộ con cháu." },
+  { g: "Văn khấn Thần Linh tại gia", t: "Văn khấn Thổ công", b: "Kính lạy Đông Trù Tư Mệnh Táo Phủ Thần Quân - Thổ Công bản gia. Cầu đất đai yên ổn, gia đạo bình an." },
+  { g: "Văn khấn Thần Linh tại gia", t: "Văn khấn Thần Tài", b: "Kính lạy ngài Bản gia Tài Thần. Cầu tài lộc hanh thông, làm ăn phát đạt, giữ lộc bền lâu." },
+  { g: "Văn khấn Thần Linh tại gia", t: "Văn khấn Thánh Sư", b: "Kính lạy Tiên sư, Thánh sư các ngành nghề. Cầu tinh thông nghề nghiệp, chữ tín vững bền." },
+  { g: "Văn khấn Thần Linh tại gia", t: "Văn khấn Tiền Chủ", b: "Kính lạy chư vị Tiền Chủ, Hậu Chủ. Cầu gia cư hòa thuận, không còn vướng bận." },
+  { g: "Văn khấn tại Chùa", t: "Văn khấn tại chùa", b: "Nam mô A Di Đà Phật! Con cúi đầu đảnh lễ Tam Bảo, cầu quốc thái dân an, gia đình tiêu tai tăng phước." },
+  { g: "Văn khấn tại Chùa", t: "Văn khấn lễ Phật", b: "Thành tâm đảnh lễ Đức Phật Thích Ca Mâu Ni, nguyện tu tâm dưỡng tính, sống hiền thiện." },
+  { g: "Văn khấn tại Chùa", t: "Văn khấn lễ Đức Ông", b: "Kính lạy Hộ Pháp Chư Thiên, Đức Ông Thiện - Ác. Cầu hộ trì đạo tràng và gia đạo bình an." },
+  { g: "Văn khấn tại Chùa", t: "Văn khấn Đức Thánh Hiền", b: "Kính lạy chư vị Thánh Hiền tăng, cầu trí tuệ sáng suốt, hành xử đúng đạo." },
+  { g: "Văn khấn tại Chùa", t: "Văn khấn cầu tài, cầu lộc, cầu bình an ở Tam Bảo", b: "Cầu Tam Bảo gia hộ cho công việc thuận lợi, tài lộc chân chính, thân tâm an lạc." },
+  { g: "Văn khấn tại Chùa", t: "Văn khấn lễ Đức địa Tạng Vương Bồ tát (U Minh giáo chủ)", b: "Nam mô Đại Nguyện Địa Tạng Vương Bồ Tát, cầu siêu độ cửu huyền thất tổ và chư hương linh." },
+  { g: "Văn khấn tại Chùa", t: "Văn khấn lễ Đức Quán Thế Âm Bồ Tát (Phật bà Quan Âm)", b: "Nam mô Đại Từ Đại Bi Quán Thế Âm Bồ Tát, cầu từ bi che chở, hóa giải tai ương." },
+  { g: "Văn khấn tại Chùa", t: "Văn khấn xin giải trừ bệnh tật", b: "Kính lạy chư Phật, Bồ Tát, cầu bệnh mau thuyên giảm, thân thể khang kiện, tâm an định." },
+  { g: "Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ", t: "Văn khấn lễ Thành Hoàng ở Đình, Đền, Miếu", b: "Kính lạy Bản cảnh Thành Hoàng Đại Vương. Tín chủ dâng lễ cầu mưa thuận gió hòa, làng xóm bình yên." },
+  { g: "Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ", t: "Văn khấn lễ Tam Tòa Thánh Mẫu", b: "Kính lạy Tam Tòa Thánh Mẫu (Thiên - Địa - Thoải). Cầu phúc lộc song toàn, gia đạo hưng thịnh." },
+  { g: "Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ", t: "Văn khấn lễ Mẫu Thượng Ngàn (Ban Sơn Trang - chùa Hương)", b: "Kính lạy Đệ Nhị Thượng Ngàn Công Chúa, cầu sơn lâm phù hộ, sức khỏe dồi dào." },
+  { g: "Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ", t: "Văn khấn Mẫu Thượng Thiên", b: "Kính lạy Đệ Nhất Thiên Tiên Thánh Mẫu, cầu trí tuệ, bình an, vạn sự cát tường." },
+  { g: "Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ", t: "Văn khấn ban Công Đồng", b: "Kính lạy Tứ Phủ Công Đồng, chư vị Quan Lớn, Chầu Bà, Cô Cậu. Cầu soi xét công minh, ban lộc bình an." },
+  { g: "Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ", t: "Văn khấn lễ Đức Thánh Trần", b: "Kính lạy Hưng Đạo Đại Vương Trần Quốc Tuấn, cầu chính khí vững vàng, trừ tà hộ quốc." },
+  { g: "Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ", t: "Văn khấn tại đền Bà Chúa Kho", b: "Kính lạy Thánh Mẫu Chúa Kho, cầu công danh tài lộc hanh thông, biết giữ gìn và làm phúc." },
+  { g: "Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ", t: "Văn khấn lễ Thánh Mẫu Liễu Hạnh", b: "Kính lạy Đệ Nhất Thánh Mẫu Liễu Hạnh, cầu gia đạo êm ấm, phúc thọ viên mãn." }
 ];
 
 let currentDate = new Date(2027, 0, 1);
 let monthCursor = new Date(2027, 0, 1);
 let selectedCalDate = new Date(2027, 0, 1);
-let selectedZodiacId = "scorpio";
+let selectedZodiacId = "cancer";
 let zodiacEssayMode = "traits";
 let isFlippingDay = false;
 let lastBackPress = 0;
@@ -900,27 +1015,60 @@ function renderVanKhan() {
   }
   const q = ($("vkSearch")?.value || "").trim().toLowerCase();
   const filtered = VK_DATA.filter(x => (vkGroup==="Tất cả" || x.g===vkGroup) && (!q || x.t.toLowerCase().includes(q) || x.b.toLowerCase().includes(q)));
-  if ($("vkList")) {
-    $("vkList").innerHTML = filtered.map((item, idx) => `<div class="card vk-item" data-vk="${idx}"><strong>${item.t}</strong><span class="muted">${item.g}</span></div>`).join("");
-    $("vkList").querySelectorAll("[data-vk]").forEach(el => el.addEventListener("click", () => {
-      const item = filtered[+el.dataset.vk];
-      const det = $("vkDetail");
-      if (!det) return;
-      det.style.display = "block";
-      det.innerHTML = `<h3>${item.t}</h3><p style="line-height:1.65;white-space:pre-line;">${item.b}</p>`;
-    }));
+  if (!$("vkList")) return;
+  if (!filtered.length) {
+    $("vkList").innerHTML = `<div class="card muted">Không tìm thấy bài văn khấn phù hợp.</div>`;
+    return;
   }
+  let html = "";
+  if (vkGroup === "Tất cả" && !q) {
+    const grouped = new Map();
+    filtered.forEach((item, idx) => {
+      if (!grouped.has(item.g)) grouped.set(item.g, []);
+      grouped.get(item.g).push({ item, idx });
+    });
+    grouped.forEach((arr, gName) => {
+      html += `<div class="vk-group-title"><span>${gName}</span><span>${arr.length}</span></div>`;
+      html += arr.map(({ item, idx }) => `<div class="card vk-item" data-vk="${idx}"><strong>${item.t}</strong><span class="muted">${item.g}</span></div>`).join("");
+    });
+  } else {
+    html = filtered.map((item, idx) => `<div class="card vk-item" data-vk="${idx}"><strong>${item.t}</strong><span class="muted">${item.g}</span></div>`).join("");
+  }
+  $("vkList").innerHTML = html;
+  $("vkList").querySelectorAll("[data-vk]").forEach(el => el.addEventListener("click", () => {
+    const item = filtered[+el.dataset.vk];
+    const det = $("vkDetail");
+    if (!det) return;
+    det.style.display = "block";
+    det.innerHTML = `<h3>${item.t}</h3><p class="muted" style="margin-top:-4px;margin-bottom:8px;">Nhóm: ${item.g}</p><p style="line-height:1.65;white-space:pre-line;">${item.b}</p><div class="row-flex" style="margin-top:10px;"><button class="btn" type="button" id="btnCopyVk">Sao chép</button><button class="btn secondary" type="button" id="btnCloseVk">Đóng</button></div>`;
+    $("btnCopyVk")?.addEventListener("click", () => { navigator.clipboard?.writeText(`${item.t}\n\n${item.b}`).catch(() => {}); showToast("Đã sao chép bài văn khấn"); });
+    $("btnCloseVk")?.addEventListener("click", () => { det.style.display = "none"; });
+    det.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }));
+}
+
+function getZodiacEssayData(item) {
+  return ZODIAC_ESSAYS[item.id] || {
+    en: item.id[0].toUpperCase() + item.id.slice(1),
+    traits: [
+      `Người thuộc cung ${item.name} mang nguyên tố ${item.element} và được sao ${item.ruler} chiếu mệnh. ${item.traits}`,
+      `Khi chịu áp lực, cung ${item.name} nên tiết chế nhịp sống và trao đổi thẳng thắn để giữ cân bằng.`
+    ],
+    love: [
+      `Trong tình cảm, ${item.name} đề cao sự chân thành và ổn định gắn với nguyên tố ${item.element}.`,
+      `Chủ động chia sẻ cảm xúc thật sẽ giúp mối quan hệ của ${item.name} bền chặt hơn.`
+    ]
+  };
 }
 
 function openZodiacEssay(id, mode) {
   const item = ZODIAC_12.find(x => x.id === id) || ZODIAC_12[0];
   selectedZodiacId = item.id; zodiacEssayMode = mode;
+  const data = getZodiacEssayData(item);
   const heading = mode === "love" ? `Tình yêu Cung ${item.name}` : `Cung ${item.name}`;
-  const body = mode === "love"
-    ? `<p>Trong tình cảm, ${item.name} đề cao sự chân thành và ổn định gắn với nguyên tố ${item.element}.</p><p>Chủ động chia sẻ cảm xúc thật sẽ giúp mối quan hệ của ${item.name} bền chặt hơn.</p>`
-    : `<p>Người thuộc cung ${item.name} mang nguyên tố ${item.element} và được sao ${item.ruler} chiếu mệnh. ${item.traits}</p>`;
+  const paras = (mode === "love" ? data.love : data.traits).map(t => `<p>${t}</p>`).join("");
   if ($("zodiacEssayContent")) {
-    $("zodiacEssayContent").innerHTML = `<div class="zodiac-essay-title">${heading}</div><div class="zodiac-essay-sub">(${item.dates})</div><div class="zodiac-essay-body">${body}</div>`;
+    $("zodiacEssayContent").innerHTML = `<div class="zodiac-essay-title">${heading}</div><div class="zodiac-essay-sub">(${data.en} - ${item.dates})</div><div class="zodiac-essay-body">${paras}</div>`;
   }
   if ($("btnEssaySwitch")) $("btnEssaySwitch").textContent = mode === "love" ? "Xem tính cách" : "Xem tình yêu";
   $("zodiacEssayModal")?.classList.add("show");
@@ -948,7 +1096,7 @@ function renderZodiacView() {
         </select>
         <span class="zodiac-mode-arrow">▼</span>
       </div>
-      <div class="zodiac-sub">Lướt chọn từng cung • Bấm ô giữa để mở bài</div>
+      <div class="zodiac-sub">Chạm từng cung để xem trước • Bấm ô giữa để mở</div>
     </div>
     <div class="zodiac-wheel">${nodesHtml}<button class="zodiac-center-callout" id="btnCenterZodiacMenu" type="button"><div class="z-name">${ZODIAC_SVG[z.id]} ${z.name}</div><div class="z-date">(${z.dates})</div></button></div>
     <div class="zodiac-action-row">
@@ -970,10 +1118,11 @@ function renderFlipPickerView() {
     <div class="flip-picker-title">HIỆU ỨNG LẬT</div>
     <div class="flip-list">
       ${FLIP_STYLES.map(s => `<button type="button" class="flip-option ${prefs.flipStyle===s.id?'active':''}" data-flip="${s.id}">${s.label}</button>`).join("")}
-    </div>`;
+    </div>
+    <div class="flip-preview-frame"><div class="flip-preview-card" id="flipPreviewCard"><span style="color:#1b36b8;">Page 1</span><span style="color:#e53935;">Page 1</span><span style="color:#16e05b;">Page 1</span><span style="color:#222;">Page 1</span></div></div>`;
   box.querySelectorAll("[data-flip]").forEach(btn => btn.addEventListener("click", () => {
     prefs.flipStyle = btn.dataset.flip; savePrefs(); renderFlipPickerView();
-    showToast("Đã chọn kiểu lật");
+    showToast("Đã chọn kiểu lật: " + (FLIP_STYLES.find(x => x.id === prefs.flipStyle)?.label || ""));
   }));
 }
 
@@ -982,16 +1131,56 @@ function renderSettingsView() {
   if (!box) return;
   box.innerHTML = `
     <div class="pref-title">TÙY CHỈNH</div>
-    <div class="pref-card"><div class="pref-row"><div class="pref-label">Mở lịch tháng ngay khi khởi động.</div><button class="switch-btn ${prefs.openMonthOnStart?'on':''}" type="button" data-sw="openMonthOnStart"></button></div></div>
-    <div class="pref-card"><div class="pref-row"><div class="pref-label">Hiển thị icon thời tiết ở màn hình chính.</div><button class="check-btn ${prefs.showWeatherIcon?'on':''}" type="button" data-ck="showWeatherIcon">✓</button></div></div>
-    <div class="pref-card"><div class="pref-row"><div class="pref-label">Có tên địa danh dưới icon thời tiết.</div><button class="check-btn ${prefs.showWeatherCity?'on':''}" type="button" data-ck="showWeatherCity">✓</button></div></div>
+    <div class="pref-card"><div class="pref-row"><div class="pref-label">Mở lịch tháng ngay khi khởi động ứng dụng.</div><button class="switch-btn ${prefs.openMonthOnStart?'on':''}" type="button" data-sw="openMonthOnStart"></button></div></div>
+    <div class="pref-card">
+      <div class="pref-row"><div class="pref-label">Nhắc ngày 01 và 15 âm lịch.</div><button class="check-btn ${prefs.lunarReminderEnabled?'on':''}" type="button" data-ck="lunarReminderEnabled">✓</button></div>
+      <div class="pref-controls">
+        <select id="lunarLeadDays">${[0,1,2,3].map(n=>`<option value="${n}" ${prefs.lunarLeadDays===n?'selected':''}>${n===0?'Đúng ngày':'Trước '+n+' ngày'}</option>`).join("")}</select>
+        <input id="lunarReminderTime" type="time" value="${prefs.lunarReminderTime}" />
+      </div>
+    </div>
+    <div class="pref-card">
+      <div class="pref-row"><div class="pref-label">Nhắc sự kiện dương lịch (14/2, 30/4, 08/3, 01/6, 20/10, 20/11)</div><button class="check-btn ${prefs.solarReminderEnabled?'on':''}" type="button" data-ck="solarReminderEnabled">✓</button></div>
+      <div class="pref-controls">
+        <select id="solarLeadDays">${[0,1,2,3].map(n=>`<option value="${n}" ${prefs.solarLeadDays===n?'selected':''}>${n===0?'Đúng ngày':'Trước '+n+' ngày'}</option>`).join("")}</select>
+        <input id="solarReminderTime" type="time" value="${prefs.solarReminderTime}" />
+      </div>
+    </div>
+    <div class="pref-card">
+      <div class="pref-row" style="margin-bottom:10px;"><div class="pref-label">Hiển thị icon thời tiết ở màn hình chính.</div><button class="check-btn ${prefs.showWeatherIcon?'on':''}" type="button" data-ck="showWeatherIcon">✓</button></div>
+      <div class="pref-row"><div class="pref-label">Có tên địa danh dưới icon thời tiết.</div><button class="check-btn ${prefs.showWeatherCity?'on':''}" type="button" data-ck="showWeatherCity">✓</button></div>
+    </div>
+    <div class="pref-card"><div class="pref-row"><div class="pref-label">Thoát ứng dụng bằng nhấn 'back' 2 lần.</div><button class="switch-btn ${prefs.doubleBackExit?'on':''}" type="button" data-sw="doubleBackExit"></button></div></div>
+    <div class="pref-card"><div class="pref-row"><div class="pref-label">Hiển thị ghi chú thay cho danh ngôn (nếu là ngày có ghi chú).</div><button class="check-btn ${prefs.noteReplacesQuote?'on':''}" type="button" data-ck="noteReplacesQuote">✓</button></div></div>
     <div class="pref-card"><div class="pref-row"><div class="pref-label">Hiển thị giờ hoàng đạo ở màn hình chính.</div><button class="check-btn ${prefs.showGioHoangDao?'on':''}" type="button" data-ck="showGioHoangDao">✓</button></div></div>
+    <div class="row-flex" style="margin-bottom:8px;"><button class="btn" id="btnCheckRemindersNow" type="button" style="flex:1;">Kiểm tra nhắc lịch ngay</button></div>
     <button class="pref-reset-btn" id="btnResetPrefs" type="button">Trạng thái mặc định</button>`;
   box.querySelectorAll("[data-sw],[data-ck]").forEach(btn => btn.addEventListener("click", () => {
     const key = btn.dataset.sw || btn.dataset.ck;
     prefs[key] = !prefs[key]; savePrefs(); renderSettingsView(); showToast("Đã lưu tùy chỉnh");
   }));
-  $("btnResetPrefs")?.addEventListener("click", () => { prefs = { ...DEFAULT_PREFS }; savePrefs(); renderSettingsView(); showToast("Đã khôi phục mặc định"); });
+  $("lunarLeadDays")?.addEventListener("change", e => { prefs.lunarLeadDays = +e.target.value; savePrefs(); });
+  $("lunarReminderTime")?.addEventListener("change", e => { prefs.lunarReminderTime = e.target.value; savePrefs(); });
+  $("solarLeadDays")?.addEventListener("change", e => { prefs.solarLeadDays = +e.target.value; savePrefs(); });
+  $("solarReminderTime")?.addEventListener("change", e => { prefs.solarReminderTime = e.target.value; savePrefs(); });
+  $("btnResetPrefs")?.addEventListener("click", () => { const keepCity = prefs.weatherCity; prefs = { ...DEFAULT_PREFS, weatherCity: keepCity }; savePrefs(); renderSettingsView(); showToast("Đã khôi phục mặc định"); });
+  $("btnCheckRemindersNow")?.addEventListener("click", () => checkReminders(true));
+}
+
+function checkReminders(showIfNone = false) {
+  const now = new Date(), alerts = [];
+  if (prefs.lunarReminderEnabled) {
+    const check = new Date(now.getFullYear(), now.getMonth(), now.getDate() + prefs.lunarLeadDays);
+    const [ld, lm] = convertSolar2Lunar(check.getDate(), check.getMonth() + 1, check.getFullYear(), 7);
+    if (ld === 1 || ld === 15) alerts.push(`Nhắc mùng/rằm Âm lịch (${ld}/${lm}) lúc ${prefs.lunarReminderTime}`);
+  }
+  if (prefs.solarReminderEnabled) {
+    const check = new Date(now.getFullYear(), now.getMonth(), now.getDate() + prefs.solarLeadDays);
+    const ev = SOLAR_EVENTS.find(([d,m]) => d === check.getDate() && m === check.getMonth() + 1);
+    if (ev) alerts.push(`Nhắc sự kiện ${ev[2]} (${ev[0]}/${ev[1]}) lúc ${prefs.solarReminderTime}`);
+  }
+  if (alerts.length) showToast(alerts.join(" • "));
+  else if (showIfNone) showToast("Không có nhắc lịch nào trong ngưỡng đã chọn.");
 }
 
 function renderMenu() {
@@ -1006,7 +1195,7 @@ function renderMenu() {
     if (m.id === "zodiac") { renderZodiacView(); return; }
     if (m.id === "flip") { renderFlipPickerView(); return; }
     if (m.id === "settings") { renderSettingsView(); return; }
-    if (m.id === "tuvinam") { box.innerHTML = `<h3>Tử vi Vận mệnh 2027</h3><p class="muted">Đinh Mùi (Thiên Hà Thủy) — Ưu tiên an toàn vốn.</p>`; return; }
+    if (m.id === "tuvinam") { box.innerHTML = `<h3>Tử vi Vận mệnh 2027</h3><p class="muted">Đinh Mùi (Thiên Hà Thủy) — Ưu tiên an toàn vốn, tránh mở rộng nóng.</p>`; return; }
     if (m.id === "xuathanh") { const i = getCanChi(currentDate.getDate(), currentDate.getMonth()+1, currentDate.getFullYear()); box.innerHTML = `<h3>Lịch xuất hành</h3><p>Giờ Hoàng Đạo: <strong>${i.gioHD}</strong></p>`; return; }
     box.innerHTML = `<div class="logo-box"><img src="logo-chu-dang.jpg" alt="Logo Chú Đăng" onerror="this.style.display='none'" /></div><p><strong>Phiên bản:</strong> V_1 • 0939.680.685</p>`;
   }));
@@ -1045,6 +1234,15 @@ $("btnSaveNote")?.addEventListener("click", () => {
   if ($("noteText")) $("noteText").value = "";
   renderNotes(); renderHome();
 });
+$("btnExportNotes")?.addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(loadNotes(), null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "ghi-chu-lich.json"; a.click();
+});
+$("btnImportTrigger")?.addEventListener("click", () => $("importFile")?.click());
+$("importFile")?.addEventListener("change", async e => {
+  const f = e.target.files?.[0]; if (!f) return;
+  try { const arr = JSON.parse(await f.text()); if (Array.isArray(arr)) { saveNotesArr(arr); renderNotes(); renderHome(); showToast("Đã khôi phục ghi chú"); } } catch { showToast("File JSON không hợp lệ"); }
+});
 $("cityInput")?.addEventListener("input", e => populateWeatherSelect(e.target.value));
 $("btnSearchWeather")?.addEventListener("click", () => selectWeatherCity($("cityInput")?.value || "", true));
 $("citySelect")?.addEventListener("change", e => selectWeatherCity(e.target.value, true));
@@ -1079,6 +1277,7 @@ populateWeatherSelect();
 applyPrefsToUI();
 selectWeatherCity(prefs.weatherCity, false);
 openView(prefs.openMonthOnStart ? "month" : "home");
+checkReminders(false);
 </script>
 </body>
 </html>
