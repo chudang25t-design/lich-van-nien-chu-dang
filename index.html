@@ -723,9 +723,66 @@ const MENU_ITEMS = [
   { id:"info", title:"Thông tin", badge:"V_1" }
 ];
 const VK_DATA = [
-  { g:"Gia tiên", t:"Văn khấn Gia tiên ngày Mùng 1, Rằm", b:"Nam mô A Di Đà Phật! Hôm nay ngày ... âm lịch, tín chủ thành tâm dâng hương hoa lễ vật kính cáo chư vị Gia tiên..." },
-  { g:"Xuất hành", t:"Văn khấn Xuất hành đầu năm", b:"Kính lạy chư vị Tôn thần, Thái Tuế, Bản cảnh Thành hoàng... cầu xin lộ trình bình an, vạn sự hanh thông." },
-  { g:"Cúng sao", t:"Văn khấn Dâng sao giải hạn", b:"Cung thỉnh chư vị tinh tú, cầu tiêu trừ tai ách, tăng phúc thọ cho gia quyến." }
+  {
+    g: "Gia tiên",
+    t: "Văn khấn Gia tiên ngày Mùng 1, Rằm",
+    b: "Nam mô A Di Đà Phật! Hôm nay ngày Mùng 1 (hoặc Rằm) tháng ... năm ... âm lịch, tín chủ chúng con thành tâm sắm sửa hương hoa lễ vật, kính dâng chư vị Tôn thần và Tổ tiên nội ngoại. Cúi xin gia tiên chứng giám, phù hộ độ trì cho gia đạo bình an, mạnh khỏe, công việc hanh thông."
+  },
+  {
+    g: "Gia tiên",
+    t: "Văn khấn Cúng Tất niên (30 Tết)",
+    b: "Kính lạy Tiên tổ nội ngoại cùng chư vị hương linh. Năm cũ sắp qua, năm mới sắp đến, con cháu tề tựu dâng lễ tạ ơn tổ tiên đã che chở suốt một năm qua, kính mời ông bà về ăn Tết cùng con cháu."
+  },
+  {
+    g: "Gia tiên",
+    t: "Văn khấn Giỗ thường niên",
+    b: "Hôm nay là ngày giỗ của ..., con cháu kính dâng lễ bạc tâm thành, tưởng nhớ công đức sinh thành dưỡng dục, nguyện giữ nề nếp gia phong."
+  },
+  {
+    g: "Xuất hành",
+    t: "Văn khấn Xuất hành đầu năm",
+    b: "Nam mô A Di Đà Phật! Hôm nay đầu xuân năm mới, tín chủ xuất hành đi xa, kính cáo chư vị Tôn thần, Bản cảnh Thành hoàng, cầu xin lộ trình bình an, gặp quý nhân phù trợ, vạn sự cát tường."
+  },
+  {
+    g: "Xuất hành",
+    t: "Văn khấn Khai trương cửa hàng đầu năm",
+    b: "Kính lạy Thổ Công, Thần Tài, chư vị Tôn thần cai quản khu vực. Hôm nay ngày lành tháng tốt, tín chủ khai trương mở hàng, cầu buôn may bán đắt, tài lộc dồi dào."
+  },
+  {
+    g: "Cúng sao",
+    t: "Văn khấn Dâng sao giải hạn đầu năm",
+    b: "Cung thỉnh chư vị tinh tú, Bắc Đẩu Cửu Trùng, Nam Tào Lục Ty. Tín chủ thành tâm dâng sớ cầu sao chiếu mệnh điều hòa, tiêu trừ vận hạn, tăng phúc thọ cho gia quyến."
+  },
+  {
+    g: "Cúng sao",
+    t: "Văn khấn Rằm tháng Giêng (Tết Nguyên tiêu)",
+    b: "Nam mô A Di Đà Phật! Nhân tiết Rằm tháng Giêng, tín chủ dâng hương hoa đăng lễ, cầu quốc thái dân an, gia đình hòa thuận, sức khỏe dồi dào."
+  },
+  {
+    g: "Thần Tài",
+    t: "Văn khấn Thần Tài - Thổ Địa hằng ngày",
+    b: "Kính lạy ngài Hoàng Thiên Hậu Thổ, ngài Bản gia Thổ Địa, ngài Bản gia Tài Thần. Cầu cho cửa hàng, gia đình luôn ấm no, khách tới đông vui, giữ lộc bền lâu."
+  },
+  {
+    g: "Thần Tài",
+    t: "Văn khấn Vía Thần Tài (Mùng 10 tháng Giêng)",
+    b: "Hôm nay ngày Mùng 10 tháng Giêng, vía Thần Tài, tín chủ sửa soạn lễ vật kính dâng, cầu tài lộc hanh thông, làm ăn phát đạt suốt cả năm."
+  },
+  {
+    g: "Động thổ - Nhập trạch",
+    t: "Văn khấn Nhập trạch (về nhà mới)",
+    b: "Kính cáo chư vị Tôn thần, Long mạch, Táo quân. Hôm nay gia đình chuyển về nơi ở mới, cầu an cư lạc nghiệp, trong ấm ngoài êm."
+  },
+  {
+    g: "Động thổ - Nhập trạch",
+    t: "Văn khấn Động thổ - Khởi công",
+    b: "Kính lạy Thổ Công, Thổ Địa, Long thần bản xứ. Hôm nay khởi công xây dựng, cầu thi công thuận lợi, an toàn, công trình vững bền."
+  },
+  {
+    g: "Lễ Tết",
+    t: "Văn khấn Giao thừa (ngoài trời)",
+    b: "Kính lạy Đức Đương niên Hành khiển, chư vị Tôn thần. Giờ khắc giao thoa năm cũ và năm mới, nguyện cầu mưa thuận gió hòa, nhà nhà an vui."
+  }
 ];
 
 let currentDate = new Date(2027, 0, 1);
@@ -908,14 +965,31 @@ function renderMonth() {
 function renderVanKhan() {
   const groups = ["Tất cả", ...new Set(VK_DATA.map(x => x.g))];
   vkGroups.innerHTML = groups.map(g => `<button class="vk-chip ${vkGroup===g?'active':''}" type="button" data-g="${g}">${g}</button>`).join("");
-  vkGroups.querySelectorAll("[data-g]").forEach(b => b.addEventListener("click", () => { vkGroup = b.dataset.g; renderVanKhan(); }));
+  vkGroups.querySelectorAll("[data-g]").forEach(b => b.addEventListener("click", () => {
+    vkGroup = b.dataset.g; vkDetail.style.display = "none"; renderVanKhan();
+  }));
   const q = (vkSearch.value || "").trim().toLowerCase();
-  const list = VK_DATA.filter(x => (vkGroup==="Tất cả" || x.g===vkGroup) && (!q || x.t.toLowerCase().includes(q)));
-  vkList.innerHTML = list.map((x,i) => `<div class="card vk-item" data-vk="${i}"><strong>${x.t}</strong><span class="muted">${x.g}</span></div>`).join("");
+  const list = VK_DATA.filter(x => (vkGroup==="Tất cả" || x.g===vkGroup) && (!q || x.t.toLowerCase().includes(q) || x.b.toLowerCase().includes(q)));
+  vkList.innerHTML = list.length
+    ? list.map((x,i) => `<div class="card vk-item" data-vk="${i}"><strong>${x.t}</strong><span class="muted">${x.g}</span></div>`).join("")
+    : `<div class="card muted">Không tìm thấy bài văn khấn phù hợp.</div>`;
   vkList.querySelectorAll("[data-vk]").forEach(el => el.addEventListener("click", () => {
     const item = list[+el.dataset.vk];
     vkDetail.style.display = "block";
-    vkDetail.innerHTML = `<h3>${item.t}</h3><p style="line-height:1.6">${item.b}</p>`;
+    vkDetail.innerHTML = `
+      <h3>${item.t}</h3>
+      <p class="muted" style="margin-top:-4px;margin-bottom:8px;">Nhóm: ${item.g}</p>
+      <p style="line-height:1.65;white-space:pre-line;">${item.b}</p>
+      <div class="row-flex" style="margin-top:10px;">
+        <button class="btn" type="button" id="btnCopyVk">Sao chép</button>
+        <button class="btn secondary" type="button" id="btnCloseVk">Đóng</button>
+      </div>`;
+    document.getElementById("btnCopyVk").addEventListener("click", () => {
+      navigator.clipboard?.writeText(`${item.t}\n\n${item.b}`).catch(() => {});
+      showToast("Đã sao chép bài văn khấn");
+    });
+    document.getElementById("btnCloseVk").addEventListener("click", () => { vkDetail.style.display = "none"; });
+    vkDetail.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }));
 }
 
