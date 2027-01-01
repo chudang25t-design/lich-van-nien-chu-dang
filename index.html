@@ -330,10 +330,17 @@
   .muted { color: var(--muted); font-size: 13px; }
   .note-item { border-bottom: 1px solid rgba(255,255,255,0.08); padding: 9px 0; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
   .note-item:last-child { border-bottom: none; }
+  .vk-group-title {
+    margin: 12px 0 6px; padding: 7px 11px; border-radius: 10px;
+    background: rgba(154, 178, 118, 0.22); border-left: 4px solid var(--green);
+    color: var(--gold); font-size: 14px; font-weight: 800;
+    display: flex; justify-content: space-between; align-items: center;
+  }
   .vk-item { cursor: pointer; }
   .vk-item strong { color: var(--green); display: block; margin-bottom: 2px; }
   .vk-chip { background: rgba(255,255,255,0.1); color: #eef3f0; border: none; border-radius: 999px; padding: 5px 11px; font-size: 12px; cursor: pointer; }
   .vk-chip.active { background: var(--green); color: #000; font-weight: 700; }
+  #vkDetail { max-height: 55vh; overflow-y: auto; }
 </style>
 </head>
 <body>
@@ -467,8 +474,8 @@
     <div class="view-header"><h2 class="view-title">VĂN KHẤN</h2><button class="back-btn" data-home="1" type="button">Trang chính</button></div>
     <input id="vkSearch" placeholder="Tìm bài văn khấn..." style="margin-bottom:8px;" />
     <div id="vkGroups" class="row-flex" style="margin-bottom:10px;"></div>
-    <div id="vkList"></div>
     <div class="card" id="vkDetail" style="display:none;"></div>
+    <div id="vkList"></div>
   </section>
 
   <section class="sub-view" id="view-menu">
@@ -713,76 +720,129 @@ const ZODIAC_ESSAYS = {
     ]
   }
 };
+
+/* Đưa "Chọn kiểu lật trang" xuống ngay dưới "Tùy chỉnh" */
 const MENU_ITEMS = [
   { id:"tuvinam", title:"Tử vi Vận mệnh 2027", badge:"Mới" },
-  { id:"flip", title:"Chọn kiểu lật trang", badge:"Mới" },
   { id:"xuathanh", title:"Lịch xuất hành", badge:"" },
   { id:"zodiac", title:"12 Cung Hoàng Đạo", badge:"Mới" },
   { id:"weather", title:"Thời tiết", badge:"" },
   { id:"settings", title:"Tùy chỉnh", badge:"Lưu" },
+  { id:"flip", title:"Chọn kiểu lật trang", badge:"Mới" },
   { id:"info", title:"Thông tin", badge:"V_1" }
 ];
+
+/* Bộ Văn khấn đầy đủ 11 nhóm theo ảnh mẫu */
 const VK_DATA = [
-  {
-    g: "Gia tiên",
-    t: "Văn khấn Gia tiên ngày Mùng 1, Rằm",
-    b: "Nam mô A Di Đà Phật! Hôm nay ngày Mùng 1 (hoặc Rằm) tháng ... năm ... âm lịch, tín chủ chúng con thành tâm sắm sửa hương hoa lễ vật, kính dâng chư vị Tôn thần và Tổ tiên nội ngoại. Cúi xin gia tiên chứng giám, phù hộ độ trì cho gia đạo bình an, mạnh khỏe, công việc hanh thông."
-  },
-  {
-    g: "Gia tiên",
-    t: "Văn khấn Cúng Tất niên (30 Tết)",
-    b: "Kính lạy Tiên tổ nội ngoại cùng chư vị hương linh. Năm cũ sắp qua, năm mới sắp đến, con cháu tề tựu dâng lễ tạ ơn tổ tiên đã che chở suốt một năm qua, kính mời ông bà về ăn Tết cùng con cháu."
-  },
-  {
-    g: "Gia tiên",
-    t: "Văn khấn Giỗ thường niên",
-    b: "Hôm nay là ngày giỗ của ..., con cháu kính dâng lễ bạc tâm thành, tưởng nhớ công đức sinh thành dưỡng dục, nguyện giữ nề nếp gia phong."
-  },
-  {
-    g: "Xuất hành",
-    t: "Văn khấn Xuất hành đầu năm",
-    b: "Nam mô A Di Đà Phật! Hôm nay đầu xuân năm mới, tín chủ xuất hành đi xa, kính cáo chư vị Tôn thần, Bản cảnh Thành hoàng, cầu xin lộ trình bình an, gặp quý nhân phù trợ, vạn sự cát tường."
-  },
-  {
-    g: "Xuất hành",
-    t: "Văn khấn Khai trương cửa hàng đầu năm",
-    b: "Kính lạy Thổ Công, Thần Tài, chư vị Tôn thần cai quản khu vực. Hôm nay ngày lành tháng tốt, tín chủ khai trương mở hàng, cầu buôn may bán đắt, tài lộc dồi dào."
-  },
-  {
-    g: "Cúng sao",
-    t: "Văn khấn Dâng sao giải hạn đầu năm",
-    b: "Cung thỉnh chư vị tinh tú, Bắc Đẩu Cửu Trùng, Nam Tào Lục Ty. Tín chủ thành tâm dâng sớ cầu sao chiếu mệnh điều hòa, tiêu trừ vận hạn, tăng phúc thọ cho gia quyến."
-  },
-  {
-    g: "Cúng sao",
-    t: "Văn khấn Rằm tháng Giêng (Tết Nguyên tiêu)",
-    b: "Nam mô A Di Đà Phật! Nhân tiết Rằm tháng Giêng, tín chủ dâng hương hoa đăng lễ, cầu quốc thái dân an, gia đình hòa thuận, sức khỏe dồi dào."
-  },
-  {
-    g: "Thần Tài",
-    t: "Văn khấn Thần Tài - Thổ Địa hằng ngày",
-    b: "Kính lạy ngài Hoàng Thiên Hậu Thổ, ngài Bản gia Thổ Địa, ngài Bản gia Tài Thần. Cầu cho cửa hàng, gia đình luôn ấm no, khách tới đông vui, giữ lộc bền lâu."
-  },
-  {
-    g: "Thần Tài",
-    t: "Văn khấn Vía Thần Tài (Mùng 10 tháng Giêng)",
-    b: "Hôm nay ngày Mùng 10 tháng Giêng, vía Thần Tài, tín chủ sửa soạn lễ vật kính dâng, cầu tài lộc hanh thông, làm ăn phát đạt suốt cả năm."
-  },
-  {
-    g: "Động thổ - Nhập trạch",
-    t: "Văn khấn Nhập trạch (về nhà mới)",
-    b: "Kính cáo chư vị Tôn thần, Long mạch, Táo quân. Hôm nay gia đình chuyển về nơi ở mới, cầu an cư lạc nghiệp, trong ấm ngoài êm."
-  },
-  {
-    g: "Động thổ - Nhập trạch",
-    t: "Văn khấn Động thổ - Khởi công",
-    b: "Kính lạy Thổ Công, Thổ Địa, Long thần bản xứ. Hôm nay khởi công xây dựng, cầu thi công thuận lợi, an toàn, công trình vững bền."
-  },
-  {
-    g: "Lễ Tết",
-    t: "Văn khấn Giao thừa (ngoài trời)",
-    b: "Kính lạy Đức Đương niên Hành khiển, chư vị Tôn thần. Giờ khắc giao thoa năm cũ và năm mới, nguyện cầu mưa thuận gió hòa, nhà nhà an vui."
-  }
+  // 1. Nguyên tắc cúng, khấn, vái, lạy
+  { g: "Nguyên tắc cúng, khấn, vái, lạy", t: "Nguyên tắc Cúng, Khấn, Vái, Lạy", b: "Trang phục chỉnh tề, tâm thanh tịnh; lễ vật tùy tâm, đặt ngay ngắn. Khi khấn đọc rõ ràng, không cầu xin điều phi pháp; vái/lạy đúng nghi thức gia tiên hoặc Phật - Thánh." },
+
+  // 2. Văn khấn tết Nguyên Đán
+  { g: "Văn khấn tết Nguyên Đán", t: "Văn khấn ông Táo lên chầu Trời (23 tháng chạp)", b: "Nam mô A Di Đà Phật! Kính lạy ngài Đông Trù Tư Mệnh Táo Phủ Thần Quân. Hôm nay ngày 23 tháng Chạp, tín chủ dâng lễ tiễn ngài chầu Trời, tâu báo việc lành, cầu ban phước lộc cho gia đạo." },
+  { g: "Văn khấn tết Nguyên Đán", t: "Văn khấn lễ Chạp", b: "Kính lạy Tiên tổ nội ngoại cùng chư vị hương linh. Nhân dịp cuối năm, con cháu dâng lễ tạ ơn, sửa sang phần mộ và kính mời gia tiên về sum họp." },
+  { g: "Văn khấn tết Nguyên Đán", t: "Văn khấn lễ Tất Niên", b: "Kính lạy chư vị Tôn thần và Tổ tiên. Năm cũ sắp qua, gia đình dâng cỗ Tất Niên tạ ơn trời đất, tổ tiên đã che chở, cầu năm mới bình an." },
+  { g: "Văn khấn tết Nguyên Đán", t: "Giao thừa ngoài trời", b: "Kính lạy Đức Đương niên Hành khiển, chư vị Tôn thần. Giờ khắc giao thừa, tín chủ dâng hương cầu mưa thuận gió hòa, quốc thái dân an, gia đình an khang." },
+  { g: "Văn khấn tết Nguyên Đán", t: "Giao thừa trong nhà", b: "Kính lạy chư vị Thần linh bản gia và Tổ tiên. Thời khắc chuyển giao năm mới, con cháu dâng lễ cầu phúc lộc, sức khỏe, gia đạo hòa thuận." },
+  { g: "Văn khấn tết Nguyên Đán", t: "Thần linh trong nhà (ngày mồng Một Tết)", b: "Kính lạy Hoàng Thiên Hậu Thổ, chư vị Thần linh cai quản gia cư. Sáng mồng Một đầu năm, tín chủ dâng lễ cầu tân niên hanh thông." },
+  { g: "Văn khấn tết Nguyên Đán", t: "Khấn Tổ Tiên (ngày mồng Một Tết)", b: "Kính lạy Tổ tiên nội ngoại. Đầu xuân năm mới, con cháu kính dâng lễ vật, nguyện giữ gia phong, cầu tổ tiên phù hộ độ trì." },
+  { g: "Văn khấn tết Nguyên Đán", t: "Văn khấn tạ năm mới (hóa vàng)", b: "Kính lạy chư vị Thần linh và Gia tiên. Sau những ngày xuân, gia đình làm lễ hóa vàng tạ lễ, cầu suốt năm làm ăn thuận lợi." },
+
+  // 3. Văn khấn các tiết trong năm
+  { g: "Văn khấn các tiết trong năm", t: "Văn khấn tết Nguyên Tiêu (Lễ thượng nguyên)", b: "Nam mô A Di Đà Phật! Nhân rằm tháng Giêng tiết Nguyên Tiêu, tín chủ dâng hương đăng cầu tiêu tai giải ách, gia đạo bình an." },
+  { g: "Văn khấn các tiết trong năm", t: "Văn khấn cúng sao giải hạn (Rằm tháng giêng)", b: "Cung thỉnh chư vị tinh tú, Nam Tào Bắc Đẩu. Tín chủ thành tâm dâng sớ cầu sao chiếu mệnh điều hòa, tăng phúc thọ." },
+  { g: "Văn khấn các tiết trong năm", t: "Tiết Thanh Minh (Văn khấn lễ âm phần Long Mạch, Sơn Thần Thổ phủ nơi mộ)", b: "Kính lạy Long Mạch, Sơn Thần, Thổ Phủ nơi phần mộ. Tiết Thanh Minh, gia đình dâng lễ tảo mộ, cầu âm phần yên ổn." },
+  { g: "Văn khấn các tiết trong năm", t: "Tiết Thanh Minh (Văn khấn lễ vong linh ngoài mộ)", b: "Kính lạy chư vị hương linh, cô hồn quanh khu vực. Gia đình dâng lễ chia sẻ phước lành, cầu mọi bề thanh tịnh." },
+  { g: "Văn khấn các tiết trong năm", t: "Văn khấn tết Hàn Thực (ngày 3 tháng 3)", b: "Kính lạy Gia tiên. Nhân ngày 3 tháng 3 tiết Hàn Thực, con cháu dâng lễ tưởng nhớ cội nguồn, cầu gia đạo ấm êm." },
+  { g: "Văn khấn các tiết trong năm", t: "Văn khấn tết Đoan Ngọ (ngày 5 tháng 5)", b: "Kính lạy chư vị Thần linh và Tổ tiên. Tiết Đoan Ngọ mùng 5 tháng 5, tín chủ dâng lễ trừ tà khí, cầu sức khỏe dồi dào." },
+  { g: "Văn khấn các tiết trong năm", t: "Tiết Trung Nguyên 15 tháng 7 (Khấn Thần linh tại nhà)", b: "Kính lạy chư vị Thần linh bản gia. Nhân rằm tháng Bảy Vu Lan - Trung Nguyên, tín chủ dâng lễ tạ ơn và cầu bình an." },
+  { g: "Văn khấn các tiết trong năm", t: "Tiết Trung Nguyên 15 tháng 7 (Khấn tổ tiên tại nhà)", b: "Kính lạy Tổ tiên nội ngoại. Mùa Vu Lan báo hiếu, con cháu dâng lễ cầu siêu độ, phúc lộc viên mãn." },
+  { g: "Văn khấn các tiết trong năm", t: "Tiết Trung Nguyên 15 tháng 7 (Khấn chúng sinh ngoài trời)", b: "Nam mô A Di Đà Phật! Lễ thí thực tháng Bảy, gia đình dâng cháo, gạo, muối, hương hoa cầu cho mười phương chúng sinh siêu thoát." },
+  { g: "Văn khấn các tiết trong năm", t: "Tiết Trung Nguyên 15 tháng 7 (cúng phóng sinh)", b: "Nguyện đem công đức phóng sinh hồi hướng cho cửu huyền thất tổ, cha mẹ hiện tiền và pháp giới chúng sinh an lạc." },
+  { g: "Văn khấn các tiết trong năm", t: "Tết Trung Thu 15 tháng 8 AL (Cúng tổ tiên tết Trung Thu)", b: "Kính lạy Tổ tiên. Nhân đêm rằm Trung Thu, con cháu dâng bánh trái, đèn hoa cầu gia đình đoàn viên, con cháu học hành tấn tới." },
+  { g: "Văn khấn các tiết trong năm", t: "Tết Hạ Nguyên (Văn khấn tổ tiên - Tết cơm mới)", b: "Kính lạy Tổ tiên nội ngoại. Tiết Hạ Nguyên cơm mới, gia đình dâng lễ tạ ơn mùa màng, cầu sang năm sung túc." },
+
+  // 4. Văn khấn Mồng Một và Mười Rằm
+  { g: "Văn khấn Mồng Một và Mười Rằm", t: "Văn khấn Tổ công và các vị thần", b: "Kính lạy Tổ công, Thổ Địa, Táo Quân và các vị thần linh. Ngày mùng Một/Rằm, tín chủ dâng hương cầu bình an, tài lộc." },
+  { g: "Văn khấn Mồng Một và Mười Rằm", t: "Văn Khấn Gia tiên", b: "Kính lạy Gia tiên nội ngoại. Ngày sóc vọng, con cháu dâng lễ kính cáo, cầu trên thuận dưới hòa, công việc hanh thông." },
+
+  // 5. Văn khấn nghi lễ của Lễ tục vòng đời
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Lễ cúng mụ (Văn khấn cúng Mụ)", b: "Kính lạy Đệ nhất Thiên tỷ Đại tiên chúa cùng 12 Bà Mụ, 3 Đức Thầy. Cầu cho cháu bé hay ăn chóng lớn, mạnh khỏe, bình an." },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Lễ cúng mụ (Đầy năm)", b: "Kính lạy chư vị Bà Mụ và Gia tiên. Nhân lễ đầy năm của cháu, gia đình dâng lễ tạ ơn và cầu tương lai sáng lạn." },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Cưới gả (Văn khấn yết cáo Gia thần, Gia Tiên)", b: "Kính lạy Gia thần và Gia tiên. Hôm nay ngày lành tháng tốt, gia đình làm lễ yết cáo hôn sự, cầu đôi trẻ trăm năm hạnh phúc." },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Văn khấn lễ động thổ", b: "Kính lạy Thổ Công, Long Mạch, chư vị Tôn thần. Hôm nay khởi công động thổ, cầu thi công an toàn, công trình vững bền." },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Lễ nhập trạch (Văn khấn thần linh)", b: "Kính lạy chư vị Thần linh cai quản khu vực. Gia đình về nhà mới, dâng lễ cầu an cư lạc nghiệp, vượng khí dồi dào." },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Lễ nhập trạch (Văn khấn cáo yết Gia Tiên)", b: "Kính lạy Tổ tiên. Hôm nay an vị bàn thờ tại nơi ở mới, kính mời gia tiên về ngự, phù hộ con cháu." },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Lễ tân gia (VK Yết cáo Táo quân Thổ thần)", b: "Kính lạy Táo quân và Thổ thần. Lễ tân gia, tín chủ cầu bếp lửa ấm no, gia đạo hưng thịnh." },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Lễ tân gia (Văn cúng Gia tiên)", b: "Kính lạy Gia tiên nội ngoại. Nhân lễ tân gia, con cháu dâng lễ báo cáo, cầu phúc đức dài lâu." },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Văn khấn lễ khai trương cửa hàng", b: "Kính lạy Thổ Địa, Thần Tài, chư vị Tôn thần. Khai trương mở hàng, cầu buôn may bán đắt, khách tới nườm nượp." },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Văn khấn Bồi hoàn địa mạch", b: "Kính lạy Long Mạch, Thổ Công. Sau sửa chữa/xây dựng, tín chủ dâng lễ bồi hoàn địa mạch, cầu đất đai yên hòa." },
+
+  // 6. Văn khấn dâng sao giải hạn
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Thái Dương", b: "Cung thỉnh Nhật Cung Thái Dương Thiên Tử Tinh Quân. Cầu chiếu sáng trí tuệ, công danh hanh thông, tiêu trừ bất an." },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Thái Âm", b: "Cung thỉnh Nguyệt Cung Thái Âm Hoàng Hậu Tinh Quân. Cầu gia đạo êm ấm, tài lộc nhẹ nhàng, sức khỏe ổn định." },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Mộc Đức", b: "Cung thỉnh Đông Phương Giáp Ất Mộc Đức Tinh Quân. Cầu quý nhân phù trợ, hóa giải thị phi, vạn sự thuận lợi." },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Vân Hán", b: "Cung thỉnh Nam Phương Bính Đinh Hỏa Đức Tinh Quân. Cầu giữ tâm bình hòa, tránh tranh chấp, bảo trọng sức khỏe." },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Thổ Tú", b: "Cung thỉnh Trung Ương Mậu Kỷ Thổ Đức Tinh Quân. Cầu đi lại bình an, giữ vững nền tảng, bớt ưu tư." },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Thái Bạch", b: "Cung thỉnh Tây Phương Canh Tân Kim Đức Tinh Quân. Cầu giữ tài chính chặt chẽ, tránh hao hụt, mọi việc hanh thông." },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Thủy Diệu", b: "Cung thỉnh Bắc Phương Nhâm Quý Thủy Đức Tinh Quân. Cầu tài lộc mở mang, đi xa thuận lợi, đề phòng thủy nạn." },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao La Hầu", b: "Cung thỉnh Khẩu Thiệt La Hầu Tinh Quân. Cầu lời nói hòa nhã, tránh kiện tụng, giữ bình an cho gia quyến." },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Kế Đô", b: "Cung thỉnh Thiên Cung Kế Đô Tinh Quân. Cầu tâm an trí sáng, vượt qua trở ngại, gia đạo bình yên." },
+
+  // 7. Văn khấn trong tang lễ
+  { g: "Văn khấn trong tang lễ", t: "Ý nghĩa các văn khấn", b: "Văn khấn trong tang lễ nhằm bày tỏ lòng hiếu kính, tiễn đưa người mất về cõi an lành và cầu nguyện cho gia quyến vững tâm." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Thiết Linh", b: "Kính cáo chư vị Thần linh và hương linh. Làm lễ thiết linh vị để con cháu hiếu kính phụng thờ." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Thành Phục", b: "Kính cáo linh sàng. Gia quyến thọ tang phục, nguyện giữ trọn đạo hiếu, cầu hương linh siêu thoát." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Chúc Thực", b: "Kính dâng cơm canh hiếu lễ, cầu hương linh an tâm thọ thực." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ cáo Long Thần Thổ địa", b: "Kính cáo Long Thần Thổ Địa nơi an táng, cầu đất lành che chở cho phần mộ." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Thành Phần", b: "Lễ an táng hoàn tất, gia đình dâng hương tạ ơn trời đất và cầu hương linh yên nghỉ." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Hồi Linh", b: "Rước linh vị về nhà thờ tự, kính cáo gia tiên đón nhận hương linh." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Chầu Tổ (Triều Tổ lễ cáo)", b: "Kính cáo Tiên tổ nội ngoại chứng giám cho hương linh mới quy tiên." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Tế Ngu", b: "Lễ Sơ Ngu, Tái Ngu, Tam Ngu cầu cho hương linh sớm siêu sinh tịnh độ." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Chung Thất và Tốt Khốc", b: "Mãn 49 ngày, gia đình làm lễ tạ ơn, bớt thương tiếc, hướng tâm thiện lành." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Triệu tịch Điện văn", b: "Lễ dâng đèn hương buổi chiều tối, gửi gắm tâm nguyện hiếu thảo." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Tiểu Tường, Đại Tường (Giỗ đầu, giỗ hai)", b: "Kỷ niệm 1 năm và 2 năm ngày mất, con cháu dâng lễ tưởng niệm và cầu phúc đức." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Đàm Tế", b: "Lễ xả tang (hết tang), gia đình tạ lễ, cầu gia đạo bình an." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ rước linh vị vào chính điện yết cáo Tiên Tổ", b: "Kính cáo Tổ tiên cho phép hương linh nhập tự cùng dòng họ." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Cải Cát", b: "Kính cáo Thần linh, Long Mạch khi sang cát/hỏa táng, cầu mọi việc trang nghiêm, viên mãn." },
+  { g: "Văn khấn trong tang lễ", t: "Văn Khấn cách miền trần thế", b: "Lời tiễn biệt thành kính, nguyện cầu hương linh nhẹ bước về miền cực lạc." },
+  { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Long Mạch Sơn Thần và Thổ Thần", b: "Tạ lễ đất đai sau khi hoàn tất nghi thức mộ phần." },
+
+  // 8. Văn Khấn khi cúng giỗ
+  { g: "Văn Khấn khi cúng giỗ", t: "Ý nghĩa khi cúng giỗ", b: "Cúng giỗ là dịp tri ân công đức tiền nhân, gắn kết con cháu và nhắc nhở đạo lý uống nước nhớ nguồn." },
+  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn Thổ Thần, Táo Quân, Long Mạch, và các vị Thần Linh trước khi giỗ đầu", b: "Kính cáo chư vị Thần linh bản gia trước giờ làm lễ giỗ đầu, cầu nghi thức trang nghiêm." },
+  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn ngày giỗ đầu", b: "Kính dâng lễ vật ngày giỗ đầu (Tiểu Tường), tưởng nhớ người đã khuất." },
+  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn Thổ Thần, Táo Quân, Long Mạch, và các vị Thần Linh trước khi Giỗ hết", b: "Kính cáo chư vị Thần linh trước giờ cúng Đại Tường." },
+  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn ngày Giỗ hết (Đại Tường)", b: "Kính dâng lễ ngày giỗ hết, cầu hương linh siêu thoát, gia đình hưng thịnh." },
+  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn Thổ Thần, Táo Quân, Long Mạch, và các vị Thần Linh vào ngày giỗ Tiên Thường (Cát Kỵ)", b: "Kính cáo chư vị Thần linh trước lễ giỗ Tiên Thường." },
+  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn Gia tiên ngày giỗ Tiên Thường (Cát Kỵ)", b: "Kính dâng lễ giỗ Tiên Thường, tưởng nhớ tiền nhân khai sáng." },
+  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn Thổ Thần, Táo Quân, Long Mạch, và các vị Thần Linh vào ngày giỗ Thường (Cát Kỵ)", b: "Kính cáo Thần linh bản gia trước ngày giỗ thường niên." },
+  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn Gia tiên ngày giỗ Thường (Cát Kỵ)", b: "Kính dâng hương hoa ngày giỗ thường niên, cầu tổ tiên phù hộ con cháu." },
+
+  // 9. Văn khấn Thần Linh tại gia
+  { g: "Văn khấn Thần Linh tại gia", t: "Văn khấn Thổ công", b: "Kính lạy Đông Trù Tư Mệnh Táo Phủ Thần Quân - Thổ Công bản gia. Cầu đất đai yên ổn, gia đạo bình an." },
+  { g: "Văn khấn Thần Linh tại gia", t: "Văn khấn Thần Tài", b: "Kính lạy ngài Bản gia Tài Thần. Cầu tài lộc hanh thông, làm ăn phát đạt, giữ lộc bền lâu." },
+  { g: "Văn khấn Thần Linh tại gia", t: "Văn khấn Thánh Sư", b: "Kính lạy Tiên sư, Thánh sư các ngành nghề. Cầu tinh thông nghề nghiệp, chữ tín vững bền." },
+  { g: "Văn khấn Thần Linh tại gia", t: "Văn khấn Tiền Chủ", b: "Kính lạy chư vị Tiền Chủ, Hậu Chủ. Cầu gia cư hòa thuận, không còn vướng bận." },
+
+  // 10. Văn khấn tại Chùa
+  { g: "Văn khấn tại Chùa", t: "Văn khấn tại chùa", b: "Nam mô A Di Đà Phật! Con cúi đầu đảnh lễ Tam Bảo, cầu quốc thái dân an, gia đình tiêu tai tăng phước." },
+  { g: "Văn khấn tại Chùa", t: "Văn khấn lễ Phật", b: "Thành tâm đảnh lễ Đức Phật Thích Ca Mâu Ni, nguyện tu tâm dưỡng tính, sống hiền thiện." },
+  { g: "Văn khấn tại Chùa", t: "Văn khấn lễ Đức Ông", b: "Kính lạy Hộ Pháp Chư Thiên, Đức Ông Thiện - Ác. Cầu hộ trì đạo tràng và gia đạo bình an." },
+  { g: "Văn khấn tại Chùa", t: "Văn khấn Đức Thánh Hiền", b: "Kính lạy chư vị Thánh Hiền tăng, cầu trí tuệ sáng suốt, hành xử đúng đạo." },
+  { g: "Văn khấn tại Chùa", t: "Văn khấn cầu tài, cầu lộc, cầu bình an ở Tam Bảo", b: "Cầu Tam Bảo gia hộ cho công việc thuận lợi, tài lộc chân chính, thân tâm an lạc." },
+  { g: "Văn khấn tại Chùa", t: "Văn khấn lễ Đức địa Tạng Vương Bồ tát (U Minh giáo chủ)", b: "Nam mô Đại Nguyện Địa Tạng Vương Bồ Tát, cầu siêu độ cửu huyền thất tổ và chư hương linh." },
+  { g: "Văn khấn tại Chùa", t: "Văn khấn lễ Đức Quán Thế Âm Bồ Tát (Phật bà Quan Âm)", b: "Nam mô Đại Từ Đại Bi Quán Thế Âm Bồ Tát, cầu từ bi che chở, hóa giải tai ương." },
+  { g: "Văn khấn tại Chùa", t: "Văn khấn xin giải trừ bệnh tật", b: "Kính lạy chư Phật, Bồ Tát, cầu bệnh mau thuyên giảm, thân thể khang kiện, tâm an định." },
+
+  // 11. Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ
+  { g: "Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ", t: "Văn khấn lễ Thành Hoàng ở Đình, Đền, Miếu", b: "Kính lạy Bản cảnh Thành Hoàng Đại Vương. Tín chủ dâng lễ cầu mưa thuận gió hòa, làng xóm bình yên." },
+  { g: "Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ", t: "Văn khấn lễ Tam Tòa Thánh Mẫu", b: "Kính lạy Tam Tòa Thánh Mẫu (Thiên - Địa - Thoải). Cầu phúc lộc song toàn, gia đạo hưng thịnh." },
+  { g: "Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ", t: "Văn khấn lễ Mẫu Thượng Ngàn (Ban Sơn Trang - chùa Hương)", b: "Kính lạy Đệ Nhị Thượng Ngàn Công Chúa, cầu sơn lâm phù hộ, sức khỏe dồi dào." },
+  { g: "Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ", t: "Văn khấn Mẫu Thượng Thiên", b: "Kính lạy Đệ Nhất Thiên Tiên Thánh Mẫu, cầu trí tuệ, bình an, vạn sự cát tường." },
+  { g: "Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ", t: "Văn khấn ban Công Đồng", b: "Kính lạy Tứ Phủ Công Đồng, chư vị Quan Lớn, Chầu Bà, Cô Cậu. Cầu soi xét công minh, ban lộc bình an." },
+  { g: "Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ", t: "Văn khấn lễ Đức Thánh Trần", b: "Kính lạy Hưng Đạo Đại Vương Trần Quốc Tuấn, cầu chính khí vững vàng, trừ tà hộ quốc." },
+  { g: "Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ", t: "Văn khấn tại đền Bà Chúa Kho", b: "Kính lạy Thánh Mẫu Chúa Kho, cầu công danh tài lộc hanh thông, biết giữ gìn và làm phúc." },
+  { g: "Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ", t: "Văn khấn lễ Thánh Mẫu Liễu Hạnh", b: "Kính lạy Đệ Nhất Thánh Mẫu Liễu Hạnh, cầu gia đạo êm ấm, phúc thọ viên mãn." }
 ];
 
 let currentDate = new Date(2027, 0, 1);
@@ -969,12 +1029,31 @@ function renderVanKhan() {
     vkGroup = b.dataset.g; vkDetail.style.display = "none"; renderVanKhan();
   }));
   const q = (vkSearch.value || "").trim().toLowerCase();
-  const list = VK_DATA.filter(x => (vkGroup==="Tất cả" || x.g===vkGroup) && (!q || x.t.toLowerCase().includes(q) || x.b.toLowerCase().includes(q)));
-  vkList.innerHTML = list.length
-    ? list.map((x,i) => `<div class="card vk-item" data-vk="${i}"><strong>${x.t}</strong><span class="muted">${x.g}</span></div>`).join("")
-    : `<div class="card muted">Không tìm thấy bài văn khấn phù hợp.</div>`;
+  const filtered = VK_DATA.filter(x => (vkGroup==="Tất cả" || x.g===vkGroup) && (!q || x.t.toLowerCase().includes(q) || x.b.toLowerCase().includes(q)));
+
+  if (!filtered.length) {
+    vkList.innerHTML = `<div class="card muted">Không tìm thấy bài văn khấn phù hợp.</div>`;
+    return;
+  }
+
+  let html = "";
+  if (vkGroup === "Tất cả" && !q) {
+    const grouped = new Map();
+    filtered.forEach((item, idx) => {
+      if (!grouped.has(item.g)) grouped.set(item.g, []);
+      grouped.get(item.g).push({ item, idx });
+    });
+    grouped.forEach((arr, gName) => {
+      html += `<div class="vk-group-title"><span>${gName}</span><span>${arr.length}</span></div>`;
+      html += arr.map(({ item, idx }) => `<div class="card vk-item" data-vk="${idx}"><strong>${item.t}</strong><span class="muted">${item.g}</span></div>`).join("");
+    });
+  } else {
+    html = filtered.map((item, idx) => `<div class="card vk-item" data-vk="${idx}"><strong>${item.t}</strong><span class="muted">${item.g}</span></div>`).join("");
+  }
+  vkList.innerHTML = html;
+
   vkList.querySelectorAll("[data-vk]").forEach(el => el.addEventListener("click", () => {
-    const item = list[+el.dataset.vk];
+    const item = filtered[+el.dataset.vk];
     vkDetail.style.display = "block";
     vkDetail.innerHTML = `
       <h3>${item.t}</h3>
@@ -1170,7 +1249,7 @@ citySelect.addEventListener("change", () => selectWeatherCity(citySelect.value, 
 btnToLunar.addEventListener("click", () => { const [ld,lm,ly] = convertSolar2Lunar(+convDay.value||1,+convMonth.value||1,+convYear.value||2027,7); convertResult.innerHTML = `Âm lịch: <strong>${ld}/${lm}/${ly}</strong>`; });
 btnToSolar.addEventListener("click", () => { const [d,m,y] = convertLunar2Solar(+convLDay.value||1,+convLMonth.value||1,+convLYear.value||2026,convLLeap.checked?1:0,7); convertResult.innerHTML = `Dương lịch: <strong>${d}/${m}/${y}</strong>`; });
 btnJumpToday.addEventListener("click", () => { const n = new Date(); convDay.value=n.getDate(); convMonth.value=n.getMonth()+1; convYear.value=n.getFullYear(); });
-vkSearch.addEventListener("input", renderVanKhan);
+vkSearch.addEventListener("input", () => { vkDetail.style.display = "none"; renderVanKhan(); });
 
 zodiacActionPop.addEventListener("click", e => { if (e.target === zodiacActionPop) zodiacActionPop.classList.remove("show"); });
 btnZodiacOpenTraits.addEventListener("click", () => { zodiacActionPop.classList.remove("show"); openZodiacEssay(zodiacPendingId, "traits"); });
