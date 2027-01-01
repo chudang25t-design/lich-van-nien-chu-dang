@@ -327,8 +327,15 @@
   .vk-item strong { color: var(--green); display: block; margin-bottom: 2px; }
   .vk-chip { background: rgba(255,255,255,0.1); color: #eef3f0; border: none; border-radius: 999px; padding: 5px 11px; font-size: 12px; cursor: pointer; }
   .vk-chip.active { background: var(--green); color: #000; font-weight: 700; }
-  #vkDetail { max-height: 55vh; overflow-y: auto; }
+  #vkDetail { max-height: 62vh; overflow-y: auto; }
+  .vk-meta-box {
+    background: rgba(22, 224, 91, 0.08);
+    border: 1px solid rgba(22, 224, 91, 0.25);
+    border-radius: 10px; padding: 9px 11px; margin-bottom: 10px; font-size: 13.5px; line-height: 1.5;
+  }
+  .vk-meta-box strong { color: var(--gold); }
 </style>
+<script src="van-khan-data.js"></script>
 </head>
 <body>
 <div class="drum-bg" aria-hidden="true">
@@ -776,14 +783,14 @@ const VK_DATA = [
   { g: "Văn khấn trong tang lễ", t: "Văn Khấn cách miền trần thế", b: "Lời tiễn biệt thành kính, nguyện cầu hương linh nhẹ bước về miền cực lạc." },
   { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Long Mạch Sơn Thần và Thổ Thần", b: "Tạ lễ đất đai sau khi hoàn tất nghi thức mộ phần." },
   { g: "Văn Khấn khi cúng giỗ", t: "Ý nghĩa khi cúng giỗ", b: "Cúng giỗ là dịp tri ân công đức tiền nhân, gắn kết con cháu và nhắc nhở đạo lý uống nước nhớ nguồn." },
-  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn Thổ Thần, Táo Quân, Long Mạch, và các vị Thần Linh trước khi giỗ đầu", b: "Kính cáo chư vị Thần linh bản gia trước giờ làm lễ giỗ đầu, cầu nghi thức trang nghiêm." },
-  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn ngày giỗ đầu", b: "Kính dâng lễ vật ngày giỗ đầu (Tiểu Tường), tưởng nhớ người đã khuất." },
-  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn Thổ Thần, Táo Quân, Long Mạch, và các vị Thần Linh trước khi Giỗ hết", b: "Kính cáo chư vị Thần linh trước giờ cúng Đại Tường." },
-  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn ngày Giỗ hết (Đại Tường)", b: "Kính dâng lễ ngày giỗ hết, cầu hương linh siêu thoát, gia đình hưng thịnh." },
-  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn Thổ Thần, Táo Quân, Long Mạch, và các vị Thần Linh vào ngày giỗ Tiên Thường (Cát Kỵ)", b: "Kính cáo chư vị Thần linh trước lễ giỗ Tiên Thường." },
-  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn Gia tiên ngày giỗ Tiên Thường (Cát Kỵ)", b: "Kính dâng lễ giỗ Tiên Thường, tưởng nhớ tiền nhân khai sáng." },
-  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn Thổ Thần, Táo Quân, Long Mạch, và các vị Thần Linh vào ngày giỗ Thường (Cát Kỵ)", b: "Kính cáo Thần linh bản gia trước ngày giỗ thường niên." },
-  { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn Gia tiên ngày giỗ Thường (Cát Kỵ)", b: "Kính dâng hương hoa ngày giỗ thường niên, cầu tổ tiên phù hộ con cháu." },
+  { g: "Văn khấn khi cúng giỗ", t: "Văn khấn Thổ Thần, Táo Quân, Long Mạch, và các vị Thần Linh trước khi giỗ đầu", b: "Kính cáo chư vị Thần linh bản gia trước giờ làm lễ giỗ đầu, cầu nghi thức trang nghiêm." },
+  { g: "Văn khấn khi cúng giỗ", t: "Văn khấn ngày giỗ đầu", b: "Kính dâng lễ vật ngày giỗ đầu (Tiểu Tường), tưởng nhớ người đã khuất." },
+  { g: "Văn khấn khi cúng giỗ", t: "Văn khấn Thổ Thần, Táo Quân, Long Mạch, và các vị Thần Linh trước khi Giỗ hết", b: "Kính cáo chư vị Thần linh trước giờ cúng Đại Tường." },
+  { g: "Văn khấn khi cúng giỗ", t: "Văn khấn ngày Giỗ hết (Đại Tường)", b: "Kính dâng lễ ngày giỗ hết, cầu hương linh siêu thoát, gia đình hưng thịnh." },
+  { g: "Văn khấn khi cúng giỗ", t: "Văn khấn Thổ Thần, Táo Quân, Long Mạch, và các vị Thần Linh vào ngày giỗ Tiên Thường (Cát Kỵ)", b: "Kính cáo chư vị Thần linh trước lễ giỗ Tiên Thường." },
+  { g: "Văn khấn khi cúng giỗ", t: "Văn khấn Gia tiên ngày giỗ Tiên Thường (Cát Kỵ)", b: "Kính dâng lễ giỗ Tiên Thường, tưởng nhớ tiền nhân khai sáng." },
+  { g: "Văn khấn khi cúng giỗ", t: "Văn khấn Thổ Thần, Táo Quân, Long Mạch, và các vị Thần Linh vào ngày giỗ Thường (Cát Kỵ)", b: "Kính cáo Thần linh bản gia trước ngày giỗ thường niên." },
+  { g: "Văn khấn khi cúng giỗ", t: "Văn khấn Gia tiên ngày giỗ Thường (Cát Kỵ)", b: "Kính dâng hương hoa ngày giỗ thường niên, cầu tổ tiên phù hộ con cháu." },
   { g: "Văn khấn Thần Linh tại gia", t: "Văn khấn Thổ công", b: "Kính lạy Đông Trù Tư Mệnh Táo Phủ Thần Quân - Thổ Công bản gia. Cầu đất đai yên ổn, gia đạo bình an." },
   { g: "Văn khấn Thần Linh tại gia", t: "Văn khấn Thần Tài", b: "Kính lạy ngài Bản gia Tài Thần. Cầu tài lộc hanh thông, làm ăn phát đạt, giữ lộc bền lâu." },
   { g: "Văn khấn Thần Linh tại gia", t: "Văn khấn Thánh Sư", b: "Kính lạy Tiên sư, Thánh sư các ngành nghề. Cầu tinh thông nghề nghiệp, chữ tín vững bền." },
@@ -805,6 +812,13 @@ const VK_DATA = [
   { g: "Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ", t: "Văn khấn tại đền Bà Chúa Kho", b: "Kính lạy Thánh Mẫu Chúa Kho, cầu công danh tài lộc hanh thông, biết giữ gìn và làm phúc." },
   { g: "Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ", t: "Văn khấn lễ Thánh Mẫu Liễu Hạnh", b: "Kính lạy Đệ Nhất Thánh Mẫu Liễu Hạnh, cầu gia đạo êm ấm, phúc thọ viên mãn." }
 ];
+
+function getMergedVanKhanData() {
+  const full = Array.isArray(window.VK_DATA_FULL) ? window.VK_DATA_FULL : [];
+  if (!full.length) return VK_DATA;
+  const seen = new Set(full.map(x => `${x.g}::${x.t}`));
+  return full.concat(VK_DATA.filter(x => !seen.has(`${x.g}::${x.t}`)));
+}
 
 let currentDate = new Date(2027, 0, 1);
 let monthCursor = new Date(2027, 0, 1);
@@ -994,7 +1008,8 @@ function renderMonth() {
 }
 
 function renderVanKhan() {
-  const groups = ["Tất cả", ...new Set(VK_DATA.map(x => x.g))];
+  const source = getMergedVanKhanData();
+  const groups = ["Tất cả", ...new Set(source.map(x => x.g))];
   if ($("vkGroups")) {
     $("vkGroups").innerHTML = groups.map(g => `<button class="vk-chip ${vkGroup===g?'active':''}" type="button" data-g="${g}">${g}</button>`).join("");
     $("vkGroups").querySelectorAll("[data-g]").forEach(b => b.addEventListener("click", () => {
@@ -1002,7 +1017,7 @@ function renderVanKhan() {
     }));
   }
   const q = ($("vkSearch")?.value || "").trim().toLowerCase();
-  const filtered = VK_DATA.filter(x => (vkGroup==="Tất cả" || x.g===vkGroup) && (!q || x.t.toLowerCase().includes(q) || x.b.toLowerCase().includes(q)));
+  const filtered = source.filter(x => (vkGroup==="Tất cả" || x.g===vkGroup) && (!q || x.t.toLowerCase().includes(q) || x.b.toLowerCase().includes(q)));
   if (!$("vkList")) return;
   if (!filtered.length) {
     $("vkList").innerHTML = `<div class="card muted">Không tìm thấy bài văn khấn phù hợp.</div>`;
@@ -1028,8 +1043,16 @@ function renderVanKhan() {
     const det = $("vkDetail");
     if (!det) return;
     det.style.display = "block";
-    det.innerHTML = `<h3>${item.t}</h3><p class="muted" style="margin-top:-4px;margin-bottom:8px;">Nhóm: ${item.g}</p><p style="line-height:1.65;white-space:pre-line;">${item.b}</p><div class="row-flex" style="margin-top:10px;"><button class="btn" type="button" id="btnCopyVk">Sao chép</button><button class="btn secondary" type="button" id="btnCloseVk">Đóng</button></div>`;
-    $("btnCopyVk")?.addEventListener("click", () => { navigator.clipboard?.writeText(`${item.t}\n\n${item.b}`).catch(() => {}); showToast("Đã sao chép bài văn khấn"); });
+    const metaHtml = `
+      ${item.leVat ? `<div class="vk-meta-box"><strong>Lễ vật chuẩn bị:</strong> ${item.leVat}</div>` : ""}
+      ${item.nghiThuc ? `<div class="vk-meta-box"><strong>Nghi thức:</strong> ${item.nghiThuc}</div>` : ""}
+    `;
+    det.innerHTML = `<h3>${item.t}</h3><p class="muted" style="margin-top:-4px;margin-bottom:8px;">Nhóm: ${item.g}</p>${metaHtml}<p style="line-height:1.65;white-space:pre-line;">${item.b}</p><div class="row-flex" style="margin-top:10px;"><button class="btn" type="button" id="btnCopyVk">Sao chép</button><button class="btn secondary" type="button" id="btnCloseVk">Đóng</button></div>`;
+    $("btnCopyVk")?.addEventListener("click", () => {
+      const copyText = [item.t, item.leVat ? `Lễ vật: ${item.leVat}` : "", item.nghiThuc ? `Nghi thức: ${item.nghiThuc}` : "", item.b].filter(Boolean).join("\n\n");
+      navigator.clipboard?.writeText(copyText).catch(() => {});
+      showToast("Đã sao chép bài văn khấn");
+    });
     $("btnCloseVk")?.addEventListener("click", () => { det.style.display = "none"; });
     det.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }));
