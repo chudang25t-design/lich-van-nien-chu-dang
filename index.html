@@ -25,24 +25,18 @@
     font-family: "Segoe UI", Roboto, Arial, sans-serif;
     overflow-x: hidden;
   }
-  /* Nền đen + trống đồng (dùng SVG nội bộ khi chưa có trong-dong.jpg) */
+  /* Nền đen + ảnh trống đồng trong-dong.jpg */
   .drum-bg {
     position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background: #000000;
+    background: #000000 url("trong-dong.jpg?v=1") center center / cover no-repeat;
     overflow: hidden;
   }
   .drum-bg::after {
     content: "";
     position: absolute; inset: 0;
-    background: radial-gradient(circle at center, rgba(0,0,0,0.16) 0%, rgba(0,0,0,0.62) 100%);
+    background: radial-gradient(circle at center, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.52) 100%);
   }
-  .drum-svg {
-    position: absolute; left: 50%; top: 49%;
-    transform: translate(-50%, -50%);
-    width: 162vmax; height: 162vmax;
-    opacity: var(--drum-opacity);
-    filter: grayscale(100%) contrast(1.4) brightness(0.95);
-  }
+  .drum-svg { display: none; }
   .app {
     position: relative; z-index: 1;
     max-width: 480px; margin: 0 auto; min-height: 100dvh;
@@ -364,11 +358,12 @@
 </nav>
 
 <script>
-/* Vẽ tia mặt trời, răng cưa & chim Lạc cho trống đồng nền */
+/* Vẽ tia mặt trời, răng cưa & chim Lạc cho trống đồng dự phòng */
 (function buildDrum() {
   const rays = document.getElementById("drumRays");
   const teeth = document.getElementById("drumTeeth");
   const birds = document.getElementById("drumBirds");
+  if (!rays || !teeth || !birds) return;
   for (let i = 0; i < 14; i++) {
     const a = (i * 360 / 14) * Math.PI / 180;
     const x1 = 300 + 52 * Math.cos(a), y1 = 300 + 52 * Math.sin(a);
