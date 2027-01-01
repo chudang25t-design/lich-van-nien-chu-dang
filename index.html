@@ -96,7 +96,7 @@
   .big-day {
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(174px, 48vw, 240px);
-    line-height: 0.88; font-weight: 700; color: #ffffff;
+    line-height: 0.88; font-weight: 700; color: var(--green);
     margin-top: 2px; user-select: none;
     text-shadow: 0 4px 20px rgba(0,0,0,0.9);
   }
@@ -122,8 +122,8 @@
   .canchi-side .sub { font-size: 21px; font-weight: 700; color: #ffffff; margin-top: 2px; text-shadow: 0 2px 12px rgba(0,0,0,0.95); }
   .lunar-center .day {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 56px; font-weight: 700; color: var(--gold);
-    line-height: 1; border-bottom: 2.5px solid var(--gold);
+    font-size: 56px; font-weight: 700; color: var(--cyan);
+    line-height: 1; border-bottom: 2.5px solid var(--cyan);
     padding-bottom: 4px; display: inline-block; min-width: 76px;
     text-shadow: 0 2px 12px rgba(0,0,0,0.95);
   }
@@ -593,7 +593,7 @@ function tickClock() { const n = new Date(), p = x => String(x).padStart(2,"0");
 (function refreshDrumPhoto() {
   const img = document.getElementById("drumPhoto");
   if (!img) return;
-  const BG_VER = "12"; // đổi số này mỗi lần thay file trong-dong.jpg mới
+  const BG_VER = "14"; // đổi số này mỗi lần thay file trong-dong.jpg mới
   img.src = `trong-dong.jpg?v=${BG_VER}`;
 })();
 
