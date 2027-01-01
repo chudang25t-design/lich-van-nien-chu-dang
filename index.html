@@ -49,8 +49,24 @@
     align-items: center; gap: 6px; padding: 12px 14px 8px; min-height: 58px;
   }
   .icon-btn {
-    justify-self: start; background: transparent; border: none; color: var(--green);
-    padding: 4px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    justify-self: start;
+    background: transparent;
+    border: none;
+    color: var(--green);
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    line-height: 1.12;
+    gap: 2px;
+  }
+  .icon-btn .note-lbl {
+    font-size: 12px;
+    color: #e2ebe5;
+    font-weight: 500;
+    white-space: nowrap;
   }
   .month-pill {
     justify-self: center; background: rgba(0,0,0,0.82); color: #fff;
@@ -102,7 +118,7 @@
   }
   .quote {
     font-family: "Dancing Script", "Caveat", cursive;
-    font-size: clamp(22px, 6.2vw, 27px);
+    font-size: clamp(17.6px, 4.96vw, 21.6px);
     line-height: 1.32;
     letter-spacing: 0.2px;
     color: var(--green);
@@ -404,10 +420,11 @@
 <div class="app">
   <header class="top-bar">
     <button class="icon-btn" id="btnNotesTop" type="button" title="Ghi chú" aria-label="Ghi chú">
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
         <path d="M9 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
         <path d="M12 15l7-7 2 2-7 7-3 1 1-3z" />
       </svg>
+      <span class="note-lbl">Ghi Chú</span>
     </button>
     <button class="month-pill" id="monthPill" type="button">1/2027</button>
     <button class="weather-chip" id="btnWeatherTop" type="button" title="Thời tiết">
@@ -740,7 +757,61 @@ const QUOTES = [
   ["Biết đủ là đủ, người tự biết đủ thì luôn giàu có.", "Lão Tử"],
   ["Không phải sự việc làm ta khổ, mà là cách ta nhìn nhận sự việc.", "Seneca"],
   ["Hành trình vạn dặm nào cũng bắt đầu từ một bước chân.", "Lão Tử"],
-  ["Kiên nhẫn là chìa khóa mở mọi cánh cửa khó.", "Tục ngữ Việt"]
+  ["Kiên nhẫn là chìa khóa mở mọi cánh cửa khó.", "Tục ngữ Việt"],
+  ["Thắng người thì có sức, thắng mình mới là cường.", "Đạo Đức Kinh"],
+  ["Người biết mình sáng suốt, người thắng mình mạnh mẽ.", "Lão Tử"],
+  ["Giọt nước nhỏ giọt lâu ngày cũng làm thủng đá.", "Tục ngữ Việt"],
+  ["Bắt đầu luôn là phần khó nhất, nhưng cũng là phần quan trọng nhất.", "Ngạn ngữ"],
+  ["Đừng sợ đi chậm, chỉ sợ đứng yên.", "Ngạn ngữ Trung Hoa"],
+  ["Muốn đi nhanh hãy đi một mình, muốn đi xa hãy đi cùng nhau.", "Ngạn ngữ châu Phi"],
+  ["Mỗi ngày cố gắng thêm một chút, cả năm sẽ khác biệt.", "Danh ngôn"],
+  ["Kỷ luật là cầu nối giữa mục tiêu và thành tựu.", "Jim Rohn"],
+  ["Hạnh phúc không phải là điểm đến, mà là cách ta đi.", "Danh ngôn"],
+  ["Người gieo hạt kiên nhẫn sẽ gặt mùa vàng.", "Danh ngôn"],
+  ["Tri thức là sức mạnh, nhưng áp dụng mới là giá trị.", "Danh ngôn"],
+  ["Tâm an thì vạn sự an.", "Phật học"],
+  ["Giữ tâm trong sáng giữa chốn ồn ào là bản lĩnh.", "Danh ngôn"],
+  ["Đừng so sánh trang đầu của mình với trang giữa của người khác.", "Danh ngôn"],
+  ["Thất bại chỉ là bài học được viết bằng mực đậm.", "Danh ngôn"],
+  ["Cơ hội luôn mỉm cười với người đã chuẩn bị.", "Louis Pasteur"],
+  ["Lắng nghe nhiều hơn nói là khởi đầu của sự khôn ngoan.", "Danh ngôn"],
+  ["Sự tử tế nhỏ bé cũng đủ sưởi ấm một ngày dài.", "Danh ngôn"],
+  ["Đừng chờ gió thuận, hãy tự học cách căng buồm.", "Danh ngôn"],
+  ["Người sống có mục tiêu sẽ không lạc lối trong gió.", "Danh ngôn"],
+  ["Chậm mà chắc còn hơn vội vàng rồi bỏ dở.", "Tục ngữ Việt"],
+  ["Một lời nói đúng lúc bằng vạn lời giải thích.", "Danh ngôn"],
+  ["Càng khiêm tốn, con người càng có chỗ để lớn lên.", "Danh ngôn"],
+  ["Thời gian không chờ ai, nhưng luôn thưởng cho người biết quý.", "Danh ngôn"],
+  ["Tự tin không phải là không sợ, mà là bước tiếp dù đang sợ.", "Mark Twain"],
+  ["Hôm nay là món quà, vì thế ta gọi nó là hiện tại.", "Danh ngôn"],
+  ["Muốn thay đổi kết quả, trước hết hãy đổi thói quen.", "Danh ngôn"],
+  ["Đừng để cảm xúc nhất thời phá hỏng kế hoạch dài lâu.", "Danh ngôn"],
+  ["Người biết ơn những điều nhỏ sẽ thấy đời rộng mở.", "Danh ngôn"],
+  ["Sự tập trung biến những việc bình thường thành phi thường.", "Danh ngôn"],
+  ["Khó khăn là phép thử để lộ rõ giá trị thật.", "Danh ngôn"],
+  ["Im lặng đúng lúc là một nghệ thuật.", "Danh ngôn"],
+  ["Hãy làm việc như thể mọi thứ đều phụ thuộc vào bạn.", "Augustine"],
+  ["Đừng giải thích quá nhiều, hãy để kết quả lên tiếng.", "Danh ngôn"],
+  ["Sức khỏe là chiếc vương miện chỉ người bệnh mới thấy.", "Ngạn ngữ"],
+  ["Một ngày không học là một ngày tự tụt lại.", "Danh ngôn"],
+  ["Chọn đúng người đồng hành quan trọng hơn chọn đường tắt.", "Danh ngôn"],
+  ["Nghỉ ngơi cũng là một phần của hành trình.", "Danh ngôn"],
+  ["Lòng biết ơn giữ cho trái tim không cằn cỗi.", "Danh ngôn"],
+  ["Càng đơn giản, tâm trí càng nhẹ nhàng.", "Danh ngôn"],
+  ["Đừng đánh mất sự dịu dàng vì những tổn thương cũ.", "Danh ngôn"],
+  ["Mỗi vết xước đều dạy ta cách bảo vệ mình khôn ngoan hơn.", "Danh ngôn"],
+  ["Làm hết sức, buông bỏ đúng lúc.", "Danh ngôn"],
+  ["Sự kiên trì biến điều không thể thành có thể.", "Danh ngôn"],
+  ["Đừng sợ sai, chỉ sợ không dám thử lại.", "Danh ngôn"],
+  ["Người tử tế hiếm khi đi một mình.", "Danh ngôn"],
+  ["Ánh sáng luôn ở phía sau đám mây.", "Danh ngôn"],
+  ["Tôn trọng thời gian của người khác là tôn trọng chính mình.", "Danh ngôn"],
+  ["Một tâm thế bình tĩnh thắng mọi cơn giận.", "Danh ngôn"],
+  ["Gốc rễ càng sâu, tán lá càng xanh.", "Danh ngôn"],
+  ["Đừng đo giá trị bản thân qua lời đàm tiếu.", "Danh ngôn"],
+  ["Cảm ơn những ngày khó đã rèn ta cứng cáp.", "Danh ngôn"],
+  ["Ước mơ cần bản đồ, không chỉ là lời ước.", "Danh ngôn"],
+  ["Sống chân thật là cách tiết kiệm năng lượng nhất.", "Danh ngôn"]
 ];
 const ZODIAC_SVG = {
   aries:`<svg viewBox="0 0 24 24"><path d="M12 20V10c0-3-2-5-4.5-5S3 7 3 9.5M12 10c0-3 2-5 4.5-5S21 7 21 9.5"/></svg>`,
@@ -1329,7 +1400,7 @@ function renderHome() {
   const info = getCanChi(d, m, y);
   const notes = loadNotes();
   const dayNote = prefs.noteReplacesQuote ? notes.find(n => +n.day === d && +n.month === m) : null;
-  const q = QUOTES[(info.jd + d * 3) % QUOTES.length];
+  const q = QUOTES[(info.jd * 7 + d * 13 + m * 29) % QUOTES.length];
   if ($("monthPill")) $("monthPill").textContent = `${m}/${y}`;
   if ($("homeDay")) $("homeDay").textContent = d;
   if ($("homeWeekday")) $("homeWeekday").textContent = weekdays[currentDate.getDay()];
