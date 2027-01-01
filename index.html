@@ -149,7 +149,7 @@
     border: none; border-radius: 10px; padding: 7px 12px;
     font-size: 14px; font-weight: 600; cursor: pointer;
   }
-  .card { background: var(--card); border-radius: 14px; padding: 13px 14px; margin-bottom: 11px; border: 1px solid rgba(255,255,255,0.06); }
+  .card { background: var(--card); border-radius: 14px; padding: 13px 14px; margin-bottom: 11px; border: 1px solid rgba(255,255,255,0.08); }
   .card h3 { margin: 0 0 8px; color: var(--green); font-size: 16px; }
   .row-flex { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   input, select, textarea {
@@ -162,6 +162,26 @@
   .btn.secondary { background: rgba(255,255,255,0.14); color: #fff; }
   .btn.danger { background: #e5484d; color: #fff; }
 
+  /* Chi tiết ngày đầy đủ */
+  .detail-hero { text-align: center; padding-bottom: 8px; }
+  .detail-date { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .detail-lunar-lbl { color: var(--green); font-size: 16px; font-weight: 700; }
+  .detail-lunar-num { font-size: 26px; font-weight: 700; color: var(--gold); letter-spacing: 1px; margin: 2px 0; }
+  .detail-canchi { color: var(--cyan); font-size: 15.5px; font-weight: 600; }
+  .detail-hd-badge { color: var(--gold); font-size: 14px; font-weight: 700; margin-top: 6px; }
+  .detail-sec-title { text-align: center; color: var(--green); font-size: 16px; font-weight: 700; margin: 0 0 8px; }
+  .gio-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 14px; }
+  .gio-grid-2 div { display: flex; justify-content: space-between; gap: 6px; }
+  .gio-grid-2 span.k { color: #fff; font-weight: 600; }
+  .gio-grid-2 span.v { color: var(--muted); text-align: right; }
+  .detail-center { text-align: center; font-size: 14.5px; line-height: 1.5; }
+  .star-good { color: var(--cyan); font-weight: 700; margin: 8px 0 4px; }
+  .star-bad { color: #ff8a8a; font-weight: 700; margin: 10px 0 4px; }
+  .detail-list { margin: 0; padding-left: 16px; font-size: 14px; line-height: 1.55; }
+  .detail-list li { margin-bottom: 3px; }
+  .poem-sep { text-align: center; color: var(--green); font-size: 13px; margin: 10px 0 8px; letter-spacing: 1px; }
+  .poem-box { text-align: center; font-style: italic; color: var(--gold); font-size: 14px; line-height: 1.65; white-space: pre-line; }
+
   /* Lịch tháng gọn, rõ, không sao vàng */
   .cal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
   .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; font-variant-numeric: tabular-nums; }
@@ -172,23 +192,12 @@
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 10px; min-height: 58px; padding: 6px 6px 5px;
     cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
-    transition: border-color 0.15s ease, background 0.15s ease;
   }
   .cal-cell.other { opacity: 0.36; background: rgba(8, 12, 10, 0.6); }
-  .cal-cell.selected {
-    background: rgba(22, 224, 91, 0.16);
-    border-color: var(--green);
-    box-shadow: inset 0 0 0 1px var(--green);
-  }
-  .cal-cell .top {
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 16px; font-weight: 700; color: #f6faf8; line-height: 1.1;
-  }
+  .cal-cell.selected { background: rgba(22, 224, 91, 0.16); border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+  .cal-cell .top { display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 700; color: #f6faf8; line-height: 1.1; }
   .cal-cell .sun-num { color: #ff8080; }
-  .cal-cell .lunar-row {
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 11.5px; font-weight: 600; color: var(--cyan); line-height: 1.1;
-  }
+  .cal-cell .lunar-row { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 600; color: var(--cyan); line-height: 1.1; }
   .cal-cell .lunar-row.special { color: var(--gold); }
   .cal-cell .dots { display: inline-flex; gap: 3px; align-items: center; }
   .cal-cell .note-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); display: inline-block; }
@@ -197,7 +206,7 @@
   .menu-item { display: flex; align-items: center; justify-content: space-between; background: var(--card); border-radius: 12px; padding: 13px 14px; margin-bottom: 8px; cursor: pointer; font-size: 15.5px; font-weight: 600; }
   .menu-item span.badge { color: var(--green); font-size: 12px; }
   .logo-box { text-align: center; padding: 10px 0 14px; }
-  .logo-box img { max-width: 190px; width: 56%; height: auto; display: inline-block; border-radius: 8px; }
+  .logo-box img { max-width: 170px; width: 52%; height: auto; display: inline-block; border-radius: 8px; }
 
   .bottom-nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
@@ -340,7 +349,7 @@
       <h2 class="view-title">CHI TIẾT NGÀY</h2>
       <div class="row-flex"><button class="back-btn" onclick="shiftDay(-1)">&lt;</button><button class="back-btn" onclick="shiftDay(1)">&gt;</button></div>
     </div>
-    <div class="card" id="detailContent"></div>
+    <div id="detailContent"></div>
   </section>
 
   <section class="sub-view" id="view-month">
@@ -501,15 +510,91 @@ function convertLunar2Solar(lunarDay, lunarMonth, lunarYear, lunarLeap, timeZone
 
 const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
 const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
-const GIO_HD_TABLE = ["Tý, Sửu, Mão, Ngọ, Thân, Dậu", "Dần, Mão, Tỵ, Thân, Tuất, Hợi", "Tý, Dần, Mão, Ngọ, Mùi, Dậu", "Tý, Sửu, Mão, Ngọ, Thân, Dậu", "Dần, Thìn, Tỵ, Thân, Dậu, Hợi", "Sửu, Thìn, Ngọ, Mùi, Tuất, Hợi"];
+const GIO_RANGE = ["23h - 1h", "1h - 3h", "3h - 5h", "5h - 7h", "7h - 9h", "9h - 11h", "11h - 13h", "13h - 15h", "15h - 17h", "17h - 19h", "19h - 21h", "21h - 23h"];
+const GIO_HD_SETS = [
+  [0,1,3,6,8,9], [2,3,5,8,10,11], [0,2,3,6,7,9], [0,1,3,6,8,9], [2,4,5,8,9,11], [1,4,6,7,10,11]
+];
 const TIET_KHI = ["Tiểu Hàn","Đại Hàn","Lập Xuân","Vũ Thủy","Kinh Trập","Xuân Phân","Thanh Minh","Cốc Vũ","Lập Hạ","Tiểu Mãn","Mang Chủng","Hạ Chí","Tiểu Thử","Đại Thử","Lập Thu","Xử Thử","Bạch Lộ","Thu Phân","Hàn Lộ","Sương Giáng","Lập Đông","Tiểu Tuyết","Đại Tuyết","Đông Chí"];
+const HY_THAN = ["Đông Bắc","Tây Bắc","Tây Nam","Chính Nam","Đông Nam","Đông Bắc","Chính Tây","Chính Bắc","Tây Nam","Đông Nam"];
+const TAI_THAN = ["Đông Nam","Đông Nam","Chính Đông","Chính Đông","Chính Bắc","Chính Bắc","Tây Nam","Tây Nam","Chính Tây","Chính Tây"];
+const TRUC_INFO = [
+  ["Kiến", "Tốt cho xuất hành, cầu công danh; tránh động thổ, phá dỡ."],
+  ["Trừ", "Tốt cho dọn dẹp, chữa bệnh, cầu tài; tránh khởi công lớn."],
+  ["Mãn", "Tốt cho khai trương, cầu tài, cưới gả; tránh chôn cất."],
+  ["Bình", "Ngày tốt, mọi việc thuận lợi; hợp di dời bếp, giao thương, mua bán."],
+  ["Định", "Tốt cho ký kết, an vị, cưới hỏi; tránh kiện tụng, đi xa."],
+  ["Chấp", "Tốt cho xây dựng, giữ gìn nền tảng; tránh xuất hành, chuyển nhà."],
+  ["Phá", "Nên phá cũ, giải trừ; kiêng khai trương, cưới gả, xuất hành."],
+  ["Nguy", "Cần thận trọng trong mọi việc lớn; tránh leo cao, đi thuyền."],
+  ["Thành", "Ngày rất tốt cho khai trương, nhập trạch, cầu tài, đính ước."],
+  ["Thu", "Tốt cho thu hoạch, kiểm kê, nạp tài; tránh khởi công mới."],
+  ["Khai", "Tốt cho mở cửa hàng, xuất hành, cầu học; tránh an táng."],
+  ["Bế", "Nên nghỉ ngơi, tu bổ nội bộ; kiêng khai trương, xuất hành."]
+];
+const SAO_TOT_POOL = [
+  "Thiên Thành: Tốt mọi việc",
+  "Tuế hợp: Tốt mọi việc",
+  "Ngọc đường: Hoàng Đạo - Tốt mọi việc",
+  "Thiên Đức: Giải trừ hung khí, vượng tài lộc",
+  "Nguyệt Ân: Tốt cho cầu phúc, cưới gả, giao dịch",
+  "Tam Hợp: Thuận lợi hợp tác, xuất hành"
+];
+const SAO_XAU_POOL = [
+  "Thiên Cương (Diệt Môn): Xấu mọi việc",
+  "Tiểu Hao: Xấu về kinh doanh, cầu tài",
+  "Thụ tử: Xấu mọi việc (trừ săn bắn)",
+  "Địa Tặc: Xấu với khởi tạo, an táng, động thổ",
+  "Nguyệt Hình: Xấu mọi việc, dễ phát sinh tranh cãi",
+  "Lục Bất thành: Xấu đối với xây dựng"
+];
+const NHIT_THAP_BAT_TU = [
+  { name: "Giác Mộc Giao", rating: "Cát", doing: "Tạo tác, khai trương, xuất hành, cầu tài.", avoid: "An táng, sửa mộ.", ex: "Tốt tại Dần, Ngọ, Tuất.", poem: "Giác tinh tạo tác chủ hưng long,\nGia đạo bình an vượng tổ tông,\nXuất hành cầu tài đa lợi ích,\nCông danh hiển đạt rạng môn phong." },
+  { name: "Cang Kim Long", rating: "Hung", doing: "Ít việc hợp, nên giữ nguyên trạng.", avoid: "Xây dựng, cưới hỏi, khởi công.", ex: "Đỡ xấu tại Tỵ, Dậu.", poem: "Cang tinh bất lợi khởi công trình,\nKiện tụng tranh chấp dễ bất bình,\nChờ đợi thời cơ an định lại,\nChớ nên vội vã tổn gia đình." },
+  { name: "Đê Thổ Lạc", rating: "Hung", doing: "Bổ sung kho tàng, tu sửa nhỏ.", avoid: "Xuất hành xa, khai trương.", ex: "Đỡ xấu tại Thân, Tý.", poem: "Đê tinh tạo tác bất tương nghi,\nTài lộc hao suy khó giữ gì,\nChỉ hợp an cư lo tích trữ,\nHành trình viễn xứ chớ nên đi." },
+  { name: "Phòng Nhật Thố", rating: "Cát", doing: "Cưới gả, nhận chức, giao dịch, mở hàng.", avoid: "Kiện tụng, phá dỡ.", ex: "Rất tốt tại Hợi, Mão, Mùi.", poem: "Phòng tinh cát khánh vượng điền viên,\nHôn nhân hòa hợp phúc miên miên,\nBuôn bán phát tài thêm tấn tới,\nQuý nhân phù trợ rạng môn tiền." },
+  { name: "Tâm Nguyệt Hồ", rating: "Hung", doing: "Cầu nguyện, giữ gìn kỷ luật.", avoid: "Cưới gả, động thổ, xuất hành.", ex: "Cẩn trọng mọi phương diện.", poem: "Tâm tinh chủ họa kỵ hôn nhân,\nĐộng thổ tu phòng dễ tổn thân,\nGiữ đức tu tâm chờ vận chuyển,\nBình yên qua khỏi chớ phân vân." },
+  { name: "Vĩ Hỏa Hổ", rating: "Cát", doing: "Khai trương, xuất hành, nhậm chức, cầu công danh.", avoid: "Mai táng.", ex: "Vượng tại Dần, Ngọ.", poem: "Vĩ tinh hỏa diễm chiếu phương đông,\nTài lộc hanh thông vượng tổ tông,\nKhoa bảng công danh đều rạng rỡ,\nGia đình hưng thịnh phúc vô cùng." },
+  { name: "Cơ Thủy Báo", rating: "Cát", doing: "Mở kênh mương, giao dịch, cầu tài.", avoid: "An táng, tranh chấp.", ex: "Tốt tại Thân, Tý, Thìn.", poem: "Cơ tinh thủy nhuận vượng tài nguyên,\nThương mại hanh thông lợi triền miên,\nĐào giếng thông dòng thêm cát lợi,\nCon cháu hiền lương nối phúc truyền." },
+  { name: "Đẩu Mộc Giải", rating: "Cát", doing: "Xây cất, nạp tài, cầu phúc, xuất hành.", avoid: "Kiện tụng.", ex: "Tốt tại Mão, Mùi.", poem: "Đẩu tinh vượng khí trấn sơn hà,\nPhúc lộc song toàn rạng cửa nhà,\nTạo tác hanh thông nhiều thắng lợi,\nBình an tự tại khắp gần xa." },
+  { name: "Ngưu Kim Ngưu", rating: "Hung", doing: "Chăn nuôi, chăm sóc vườn tược.", avoid: "Cưới gả, khởi công lớn.", ex: "Đỡ xấu tại Tỵ, Dậu.", poem: "Ngưu tinh kim khí khó an hòa,\nHôn sự nghiêng chao dễ bất hòa,\nChờ hội cát tinh khai mở lại,\nGiữ gìn gia đạo tránh bôn ba." },
+  { name: "Nữ Thổ Bức", rating: "Hung", doing: "Học tập, nghiên cứu, thu dọn.", avoid: "Khai trương, xuất hành, cưới hỏi.", ex: "Cẩn trọng giao dịch.", poem: "Nữ tinh âm ám thiếu quang minh,\nKhai trương cầu tài khó tự sinh,\nNhẫn nhịn chờ ngày qua vận trễ,\nMới mong hưng vượng vững gia đình." },
+  { name: "Hư Nhật Thử", rating: "Hung", doing: "Tế tự nhẹ, tĩnh dưỡng.", avoid: "Xây dựng, nhận chức, chuyển nhà.", ex: "Ít cát lợi.", poem: "Hư tinh vô lực khó thành công,\nXây cất dở dang dễ tổn công,\nTĩnh tọa an nhiên chờ thời tới,\nChớ đem đại sự phó hư không." },
+  { name: "Nguy Nguyệt Yến", rating: "Hung", doing: "Báo hiếu, tu tâm.", avoid: "Lên thuyền, xuất hành, sửa mộ.", ex: "Tránh việc mạo hiểm.", poem: "Nguy tinh hiểm trở kỵ hành trình,\nSóng gió ba đào dễ bất bình,\nThận trọng lời ăn cùng cử chỉ,\nBình tâm giữ vững đạo gia đình." },
+  { name: "Thất Hỏa Trư", rating: "Cát", doing: "Xây cất, cưới gả, khai trương, cầu tài.", avoid: "Đào ao, phá nước.", ex: "Rất tốt tại Dần, Mão.", poem: "Thất tinh rực rỡ chiếu cao đường,\nCưới gả hưng gia phúc cát tường,\nTài lộc dồi dào thêm tấn phát,\nDanh thơm vang vọng khắp mười phương." },
+  { name: "Bích Thủy Duẫn", rating: "Cát", doing: "Nhập học, cầu công danh, ký kết, xuất hành.", avoid: "An táng.", ex: "Tốt tại Hợi, Mão, Mùi.", poem: "Bích tinh văn tú rạng khoa trường,\nVận hội hanh thông tiến cử đường,\nGia đạo êm đềm nhiều phúc ấm,\nBốn mùa xuân sắc ngập hiên tường." },
+  { name: "Khuê Mộc Lang", rating: "Hung", doing: "Thương lượng nội bộ, sửa sang nhỏ.", avoid: "Khai trương lớn, động thổ.", ex: "Đỡ xấu tại Tỵ.", poem: "Khuê tinh khẩu thiệt dễ sinh phi,\nMở rộng làm ăn chớ vội đi,\nGiữ chữ hòa nhã trong gia quyến,\nĐợi ngày cát khí mới hưng kỳ." },
+  { name: "Lâu Kim Cẩu", rating: "Cát", doing: "Xuất hành, cầu tài, giao thương, cưới hỏi.", avoid: "Phá thổ lớn.", ex: "Tốt tại Tuất, Dần.", poem: "Lâu tinh tụ khí vượng nhân đinh,\nTài lộc dồi dào rạng cửa đình,\nVạn sự hanh thông theo ý nguyện,\nAn khang thịnh vượng vững gia bình." },
+  { name: "Vị Thổ Trĩ", rating: "Cát", doing: "Canh tác, nạp tài, lập kế hoạch.", avoid: "Kiện tụng.", ex: "Tốt tại Mùi, Hợi.", poem: "Vị tinh hậu đức dưỡng muôn dân,\nRuộng rẫy xanh tươi lộc tới gần,\nGây dựng cơ đồ bền vững mãi,\nGia môn hòa thuận ấm tình thân." },
+  { name: "Mão Nhật Kê", rating: "Hung", doing: "Kiểm kê, nghỉ ngơi.", avoid: "Khai trương, xuất hành, cưới gả.", ex: "Tránh tranh luận.", poem: "Mão tinh xung khắc kỵ giao tranh,\nXuất hành cầu tài khó tự thành,\nGác lại mưu đồ trong chốc lát,\nGiữ tâm thanh tịnh đợi an lành." },
+  { name: "Tất Nguyệt Ô", rating: "Cát", doing: "Xây dựng, mở rộng sản xuất, cầu phúc.", avoid: "An táng.", ex: "Tốt tại Tỵ, Dậu.", poem: "Tất tinh cát tường chiếu sơn xuyên,\nNhà cửa khang trang lộc nối liền,\nĐức trọng ắt sinh nhiều phúc báo,\nCháu con hiếu thảo nối gia truyền." },
+  { name: "Chủy Hỏa Hầu", rating: "Hung", doing: "Cầu nguyện ngắn, giữ gìn sức khỏe.", avoid: "Cưới gả, động thổ, xuất hành.", ex: "Đề phòng hỏa hoạn, khẩu thiệt.", poem: "Chủy tinh hung sát kỵ khai môn,\nĐề phòng khẩu thiệt với tranh ngôn,\nGiữ gìn hòa khí trong gia đạo,\nChờ nắng xuân về mở cội nguồn." },
+  { name: "Sâm Thủy Viên", rating: "Cát", doing: "Khai thông, cầu tài, xuất hành, đàm phán.", avoid: "An táng.", ex: "Tốt tại Thân, Tý.", poem: "Sâm tinh lưu chuyển vượng tài gia,\nHợp tác thành công rạng cửa nhà,\nTài trí sáng soi thông mọi ngả,\nPhúc duyên viên mãn khắp gần xa." },
+  { name: "Tỉnh Mộc Hãn", rating: "Cát", doing: "Tạo tác nhiều việc tốt: xây cất, trổ cửa dựng cửa, mở thông đường nước, đào giếng, nhậm chức, nhập học, đi thuyền.", avoid: "Chôn cất, tu bổ phần mộ, làm sanh phần, đóng thọ đường.", ex: "Tại Hợi, Mẹo, Mùi trăm việc tốt. Tại Mùi là Nhập Miếu, khởi động vinh quang.", poem: "Tỉnh tinh tạo tác vượng tàm điền,\nKim bảng đề danh đệ nhất tiên,\nMai táng, tu phòng kinh tốt tử,\nHốt phong tật nhập hoàng điên tuyền\nKhai môn, phóng thủy chiêu tài bạch,\nNgưu mã trư dương vượng mạc cát,\nQuả phụ điền đường lai nhập trạch,\nNhi tôn hưng vượng hữu dư tiền." },
+  { name: "Quỷ Kim Dương", rating: "Hung", doing: "Tĩnh dưỡng, tránh quyết định lớn.", avoid: "Cưới gả, khai trương, xuất hành.", ex: "Đỡ xấu tại Dần, Ngọ.", poem: "Quỷ tinh đa nghi khó kết duyên,\nKhai trương cầu tài dễ đảo điên,\nChờ ngày thanh minh xoay vận thế,\nGiữ lòng an tĩnh đợi cơ duyên." },
+  { name: "Liễu Thổ Chương", rating: "Hung", doing: "Dọn dẹp, sắp xếp hồ sơ.", avoid: "Xây cất, sửa mộ, xuất hành.", ex: "Tránh hao tổn.", poem: "Liễu tinh bất lợi khởi tân gia,\nKiện tụng tranh đua dễ hóa tà,\nGìn giữ thanh liêm cùng nhẫn nại,\nVượt qua ngày xấu đón phồn hoa." }
+];
 
 function getCanChi(d, m, y) {
   const jd = jdFromDate(d, m, y), [ld, lm, ly, lunarLeap] = convertSolar2Lunar(d, m, y, 7);
-  const dayCC = `${CAN[(jd + 9) % 10]} ${CHI[(jd + 1) % 12]}`;
+  const canDayIdx = (jd + 9) % 10;
+  const chiDayIdx = (jd + 1) % 12;
+  const dayCC = `${CAN[canDayIdx]} ${CHI[chiDayIdx]}`;
   const monthCC = `${CAN[(ly * 12 + lm + 3) % 10]} ${CHI[(lm + 1) % 12]}`;
   const yearCC = `${CAN[(ly + 6) % 10]} ${CHI[(ly + 8) % 12]}`;
-  return { jd, ld, lm, ly, lunarLeap, dayCC, monthCC, yearCC, tietKhi: TIET_KHI[getSunLongitude(jd, 7) % 24], gioHD: GIO_HD_TABLE[(jd + 1) % 12 % 6] };
+  const sunLon = getSunLongitude(jd, 7) % 24;
+  const hdIdx = chiDayIdx % 6;
+  const hdIndices = GIO_HD_SETS[hdIdx];
+  return {
+    jd, ld, lm, ly, lunarLeap,
+    canDayIdx, chiDayIdx,
+    dayCC, monthCC, yearCC,
+    tietKhi: TIET_KHI[sunLon],
+    nextTietKhi: TIET_KHI[(sunLon + 1) % 24],
+    sunLon,
+    hdIndices,
+    gioHD: hdIndices.map(i => CHI[i]).join(", "),
+    isHoangDao: hdIndices.includes(chiDayIdx)
+  };
 }
 
 const VAN_KHAN = [
@@ -563,7 +648,78 @@ function renderHome() {
 }
 function shiftDay(delta) { currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate() + delta); monthCursor = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1); selectedCalDate = new Date(currentDate); renderHome(); renderDetail(); }
 function jumpToday() { const now = new Date(); currentDate = new Date(now.getFullYear(), now.getMonth(), now.getDate()); monthCursor = new Date(now.getFullYear(), now.getMonth(), 1); selectedCalDate = new Date(currentDate); renderHome(); syncConvertInputs(); }
-function renderDetail() { const d = currentDate.getDate(), m = currentDate.getMonth() + 1, y = currentDate.getFullYear(), info = getCanChi(d, m, y); detailContent.innerHTML = `<h3>${d}/${m}/${y}</h3><p><strong>Âm lịch:</strong> ${info.ld}/${info.lm}/${info.ly}</p><p><strong>Can Chi:</strong> Ngày ${info.dayCC} - Tháng ${info.monthCC} - Năm ${info.yearCC}</p><p><strong>Tiết khí:</strong> ${info.tietKhi}</p><p><strong>Giờ Hoàng Đạo:</strong> ${info.gioHD}</p><div class="logo-box"><img src="logo-chu-dang.jpg" alt="Logo Chú Đăng" onerror="this.style.display='none'" /></div>`; }
+
+function renderDetail() {
+  const d = currentDate.getDate(), m = currentDate.getMonth() + 1, y = currentDate.getFullYear();
+  const weekdays = ["Chủ Nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
+  const info = getCanChi(d, m, y);
+  const hdSet = new Set(info.hdIndices);
+  const gioPairs = [
+    [0, 6], [2, 7], [3, 8], [4, 9], [5, 10], [1, 11]
+  ];
+  const gioHtml = gioPairs.map(([a, b]) => `
+    <div><span class="k">${CHI[a]}: (${GIO_RANGE[a]})${hdSet.has(a) ? " ★" : ""}</span><span class="v">${hdSet.has(a) ? "Hoàng đạo" : "Hắc đạo"}</span></div>
+    <div><span class="k">${CHI[b]}: (${GIO_RANGE[b]})${hdSet.has(b) ? " ★" : ""}</span><span class="v">${hdSet.has(b) ? "Hoàng đạo" : "Hắc đạo"}</span></div>
+  `).join("");
+
+  const trucIdx = (info.chiDayIdx - ((info.lm + 1) % 12) + 12) % 12;
+  const [trucName, trucDesc] = TRUC_INFO[trucIdx];
+  const saoIdx = info.jd % SAO_TOT_POOL.length;
+  const goodStars = [SAO_TOT_POOL[saoIdx], SAO_TOT_POOL[(saoIdx + 1) % SAO_TOT_POOL.length], SAO_TOT_POOL[(saoIdx + 2) % SAO_TOT_POOL.length]];
+  const badStars = [SAO_XAU_POOL[saoIdx], SAO_XAU_POOL[(saoIdx + 1) % SAO_XAU_POOL.length], SAO_XAU_POOL[(saoIdx + 2) % SAO_XAU_POOL.length]];
+  const tu = NHIT_THAP_BAT_TU[(info.jd + 6) % 24];
+
+  detailContent.innerHTML = `
+    <div class="card detail-hero">
+      <div class="detail-date">${weekdays[currentDate.getDay()]}, ${d}/${m}/${y}</div>
+      <div class="detail-lunar-lbl">Lịch Âm${info.lunarLeap ? " (Nhuận)" : ""}</div>
+      <div class="detail-lunar-num">${info.ld} - ${info.lm} - ${info.ly}</div>
+      <div class="detail-canchi">${info.dayCC} - ${info.monthCC} - ${info.yearCC}</div>
+      ${info.isHoangDao ? '<div class="detail-hd-badge">★ Ngày Hoàng Đạo ★</div>' : ''}
+      <div class="logo-box"><img src="logo-chu-dang.jpg" alt="Logo Chú Đăng" onerror="this.style.display='none'" /></div>
+    </div>
+
+    <div class="card">
+      <div class="detail-sec-title">Giờ Hoàng đạo</div>
+      <div class="gio-grid-2">${gioHtml}</div>
+    </div>
+
+    <div class="card detail-center">
+      <div class="detail-sec-title">Tiết khí</div>
+      <div>Giữa: <strong>${info.tietKhi}</strong> - <strong>${info.nextTietKhi}</strong></div>
+      <div class="detail-sec-title" style="margin-top:12px;">Hướng Xuất hành</div>
+      <div>Hỷ Thần: <strong>${HY_THAN[info.canDayIdx]}</strong></div>
+      <div>Tài Thần: <strong>${TAI_THAN[info.canDayIdx]}</strong></div>
+    </div>
+
+    <div class="card detail-center">
+      <div class="detail-sec-title">Trực</div>
+      <div>Ngày <strong>Trực ${trucName}</strong></div>
+      <div class="muted" style="margin-top:4px;">${trucDesc}</div>
+    </div>
+
+    <div class="card">
+      <div class="detail-sec-title">Sao tốt xấu</div>
+      <div class="star-good">Sao tốt:</div>
+      <ul class="detail-list">${goodStars.map(s => `<li>${s}</li>`).join("")}</ul>
+      <div class="star-bad">Sao xấu:</div>
+      <ul class="detail-list">${badStars.map(s => `<li>${s}</li>`).join("")}</ul>
+    </div>
+
+    <div class="card">
+      <div class="detail-sec-title">Theo Nhị Thập Bát Tú</div>
+      <div class="detail-center" style="margin-bottom:8px;"><strong>${tu.name}</strong> — <span style="color:${tu.rating==='Cát'?'var(--green)':'#ff8a8a'}">${tu.rating}</span></div>
+      <ul class="detail-list">
+        <li><strong>Nên làm:</strong> ${tu.doing}</li>
+        <li><strong>Kiêng làm:</strong> ${tu.avoid}</li>
+        <li><strong>Ngoại lệ:</strong> ${tu.ex}</li>
+      </ul>
+      <div class="poem-sep">------- &amp;&amp;&amp; -------</div>
+      <div class="poem-box">${tu.poem}</div>
+    </div>
+  `;
+}
+
 function renderMonth() {
   const y = monthCursor.getFullYear(), m = monthCursor.getMonth();
   monthTitle.textContent = `${m + 1}/${y}`;
