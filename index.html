@@ -34,14 +34,14 @@
   .drum-bg::after {
     content: "";
     position: absolute; inset: 0;
-    background: radial-gradient(circle at center, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.45) 100%);
+    background: radial-gradient(circle at center, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.22) 100%);
   }
   .drum-photo {
     position: absolute; inset: 0;
     width: 100%; height: 100%;
     object-fit: cover; object-position: center;
-    opacity: 0.78;
-    filter: grayscale(100%) contrast(1.18);
+    opacity: 1;
+    filter: grayscale(100%) brightness(1.75) contrast(1.45);
   }
   .drum-svg {
     position: absolute; left: 50%; top: 49%;
@@ -98,14 +98,14 @@
     font-size: clamp(174px, 48vw, 240px);
     line-height: 0.88; font-weight: 700; color: #ffffff;
     margin-top: 2px; user-select: none;
-    text-shadow: 0 4px 20px rgba(0,0,0,0.85);
+    text-shadow: 0 4px 20px rgba(0,0,0,0.9);
   }
   .weekday {
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(48px, 13.5vw, 70px);
     font-weight: 700; color: var(--cyan);
     letter-spacing: 1px; margin: 4px 0 8px;
-    text-shadow: 0 3px 16px rgba(0,0,0,0.9);
+    text-shadow: 0 3px 16px rgba(0,0,0,0.92);
   }
   .quote {
     font-size: 16.5px; line-height: 1.42; color: #f4f7f5;
@@ -117,17 +117,19 @@
     width: 100%; display: grid; grid-template-columns: 1fr 112px 1fr;
     align-items: center; gap: 4px; margin-top: 2px;
   }
-  .canchi-side .lbl { font-size: 16px; color: #eef4f0; font-weight: 500; }
-  .canchi-side .val { font-size: 24px; font-weight: 700; color: var(--cyan); margin-top: 2px; }
-  .canchi-side .sub { font-size: 21px; font-weight: 700; color: var(--cyan); margin-top: 2px; }
+  .canchi-side .lbl { font-size: 16px; color: #eef4f0; font-weight: 500; text-shadow: 0 2px 10px rgba(0,0,0,0.95); }
+  .canchi-side .val { font-size: 24px; font-weight: 700; color: var(--cyan); margin-top: 2px; text-shadow: 0 2px 12px rgba(0,0,0,0.95); }
+  .canchi-side .sub { font-size: 21px; font-weight: 700; color: var(--cyan); margin-top: 2px; text-shadow: 0 2px 12px rgba(0,0,0,0.95); }
   .lunar-center .day {
     font-family: Georgia, "Times New Roman", serif;
     font-size: 56px; font-weight: 700; color: var(--gold);
     line-height: 1; border-bottom: 2.5px solid var(--gold);
     padding-bottom: 4px; display: inline-block; min-width: 76px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.95);
   }
   .lunar-center .month {
     font-size: 28px; font-weight: 700; color: var(--cyan); margin-top: 5px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.95);
   }
   .gio-hd {
     width: 100%; margin-top: 10px; padding: 6px 4px 12px;
@@ -200,7 +202,7 @@
   <img
     id="drumPhoto"
     class="drum-photo"
-    src="trong-dong.jpg?v=9"
+    src="trong-dong.jpg?v=10"
     alt=""
     onload="document.querySelector('.drum-svg').style.display='none'"
     onerror="this.style.display='none'"
