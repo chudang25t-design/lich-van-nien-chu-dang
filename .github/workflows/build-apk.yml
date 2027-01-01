@@ -38,15 +38,31 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Gắn icon ứng dụng (LỊCH CHÚ ĐĂNG)
+      - name: Căn chỉnh tỷ lệ icon chuẩn Android (nền đen, không bị cắt chữ)
         run: |
           if [ -f icon.png ]; then
+            python3 -m pip install --quiet pillow
+            python3 - << 'EOF'
+          from PIL import Image
+          src = Image.open("icon.png").convert("RGBA")
+          # Tạo khung vuông nền đen đúng kích thước chuẩn Android Adaptive Icon
+          size = 1024
+          bg = Image.new("RGBA", (size, size), (0, 0, 0, 255))
+          # Thu nhỏ logo xuống 64% để nằm gọn trong vùng an toàn (không bị cắt mép)
+          target = int(size * 0.64)
+          src.thumbnail((target, target), Image.Resampling.LANCZOS)
+          offset = ((size - src.width) // 2, (size - src.height) // 2)
+          bg.paste(src, offset, src)
+          bg.save("icon_padded.png")
+          EOF
             for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
               mkdir -p android/app/src/main/res/$dir
               cp icon.png android/app/src/main/res/$dir/ic_launcher.png
               cp icon.png android/app/src/main/res/$dir/ic_launcher_round.png
-              cp icon.png android/app/src/main/res/$dir/ic_launcher_foreground.png
+              cp icon_padded.png android/app/src/main/res/$dir/ic_launcher_foreground.png
             done
+            # Đổi màu nền Adaptive Icon sang đen (#000000) để hòa cùng icon
+            sed -i 's|<color name="ic_launcher_background">.*</color>|<color name="ic_launcher_background">#000000</color>|g' android/app/src/main/res/values/ic_launcher_background.xml || true
           fi
 
       - name: Build file APK
