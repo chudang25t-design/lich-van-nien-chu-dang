@@ -561,9 +561,27 @@ function renderMonth() {
 function selectCalDay(y, m, d) { selectedCalDate = new Date(y, m - 1, d); currentDate = new Date(selectedCalDate); renderHome(); renderMonth(); }
 function shiftMonth(delta) { monthCursor = new Date(monthCursor.getFullYear(), monthCursor.getMonth() + delta, 1); renderMonth(); }
 function renderMonthSelected() { const d = selectedCalDate.getDate(), m = selectedCalDate.getMonth() + 1, y = selectedCalDate.getFullYear(), info = getCanChi(d, m, y); monthSelectedInfo.innerHTML = `<h3>${d}/${m}/${y}</h3><p><strong>Âm lịch:</strong> ${info.ld} - ${info.lm} - ${info.ly}</p><p class="muted">Ngày ${info.dayCC} - tháng ${info.monthCC} - năm ${info.yearCC}</p>`; }
-function syncConvertInputs() { const info = getCanChi(currentDate.getDate(), currentDate.getMonth() + 1, currentDate.getFullYear()); convDay.value = currentDate.getDate(); convMonth.value = currentDate.getMonth() + 1; convYear.value = currentDate.getFullYear(); convLDay.value = info.ld; convLMonth.value = info.lm; convLYear.value = info.ly; convertSolarToLunar(); }
-function convertSolarToLunar() { const d = +convDay.value, m = +convMonth.value, y = +convYear.value, info = getCanChi(d, m, y); convertResult.innerHTML = `<strong>${d}/${m}/${y}</strong> → Âm lịch: <strong>${info.ld}/${info.lm}/${info.ly}</strong> (${info.dayCC} - ${info.monthCC} - ${info.yearCC})`; }
-function convertLunarToSolar() { const [d, m, y] = convertLunar2Solar(+convLDay.value, +convLMonth.value, +convLYear.value, convLLeap.checked ? 1 : 0, 7); if (!d) { convertResult.innerHTML = "Ngày âm không hợp lệ."; return; } const info = getCanChi(d, m, y); convertResult.innerHTML = `Âm lịch → Dương lịch: <strong>${d}/${m}/${y}</strong> (${info.dayCC} - ${info.monthCC} - ${info.yearCC})`; }
+function syncConvertInputs() {
+  const d = currentDate.getDate(), m = currentDate.getMonth() + 1, y = currentDate.getFullYear();
+  const info = getCanChi(d, m, y);
+  convDay.value = d; convMonth.value = m; convYear.value = y;
+  convLDay.value = info.ld; convLMonth.value = info.lm; convLYear.value = info.ly; convLLeap.checked = info.lunarLeap === 1;
+  convertResult.innerHTML = `<strong>${d}/${m}/${y}</strong> → Âm lịch: <strong>${info.ld}/${info.lm}/${info.ly}${info.lunarLeap ? " (nhuận)" : ""}</strong> (${info.dayCC} - ${info.monthCC} - ${info.yearCC})`;
+}
+function convertSolarToLunar() {
+  const d = +convDay.value, m = +convMonth.value, y = +convYear.value;
+  if (!d || !m || !y) { convertResult.innerHTML = "Ngày dương không hợp lệ."; return; }
+  const info = getCanChi(d, m, y);
+  convLDay.value = info.ld; convLMonth.value = info.lm; convLYear.value = info.ly; convLLeap.checked = info.lunarLeap === 1;
+  convertResult.innerHTML = `<strong>${d}/${m}/${y}</strong> → Âm lịch: <strong>${info.ld}/${info.lm}/${info.ly}${info.lunarLeap ? " (nhuận)" : ""}</strong> (${info.dayCC} - ${info.monthCC} - ${info.yearCC})`;
+}
+function convertLunarToSolar() {
+  const [d, m, y] = convertLunar2Solar(+convLDay.value, +convLMonth.value, +convLYear.value, convLLeap.checked ? 1 : 0, 7);
+  if (!d) { convertResult.innerHTML = "Ngày âm không hợp lệ."; return; }
+  convDay.value = d; convMonth.value = m; convYear.value = y;
+  const info = getCanChi(d, m, y);
+  convertResult.innerHTML = `Âm lịch → Dương lịch: <strong>${d}/${m}/${y}</strong> (${info.dayCC} - ${info.monthCC} - ${info.yearCC})`;
+}
 
 function loadNotes() { try { return JSON.parse(localStorage.getItem("cd_notes_v1") || "[]"); } catch { return []; } }
 function saveNotesArr(a) { localStorage.setItem("cd_notes_v1", JSON.stringify(a)); }
@@ -593,7 +611,7 @@ function tickClock() { const n = new Date(), p = x => String(x).padStart(2,"0");
 (function refreshDrumPhoto() {
   const img = document.getElementById("drumPhoto");
   if (!img) return;
-  const BG_VER = "14"; // đổi số này mỗi lần thay file trong-dong.jpg mới
+  const BG_VEtop-ba5"; // đổi số này mỗi lần thay file trong-dong.jpg mới
   img.src = `trong-dong.jpg?v=${BG_VER}`;
 })();
 
