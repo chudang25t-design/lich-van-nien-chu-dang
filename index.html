@@ -14,7 +14,7 @@
     --gold: #f5df96;
     --text: #f3f6f4;
     --muted: #b4bfb8;
-    --card: rgba(10, 14, 12, 0.78);
+    --card: rgba(10, 14, 12, 0.82);
     --drum-opacity: 0.65;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -149,7 +149,7 @@
     border: none; border-radius: 10px; padding: 7px 12px;
     font-size: 14px; font-weight: 600; cursor: pointer;
   }
-  .card { background: var(--card); border-radius: 14px; padding: 13px 14px; margin-bottom: 11px; }
+  .card { background: var(--card); border-radius: 14px; padding: 13px 14px; margin-bottom: 11px; border: 1px solid rgba(255,255,255,0.06); }
   .card h3 { margin: 0 0 8px; color: var(--green); font-size: 16px; }
   .row-flex { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   input, select, textarea {
@@ -162,18 +162,37 @@
   .btn.secondary { background: rgba(255,255,255,0.14); color: #fff; }
   .btn.danger { background: #e5484d; color: #fff; }
 
+  /* Lịch tháng gọn, rõ, không sao vàng */
   .cal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-  .cal-dow { text-align: center; font-size: 12.5px; font-weight: 700; color: var(--green); padding: 4px 0; }
-  .cal-dow.sun { color: #ff6b6b; }
-  .cal-cell { background: rgba(15, 20, 17, 0.8); border-radius: 9px; min-height: 54px; padding: 4px 5px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; }
-  .cal-cell.other { opacity: 0.35; }
-  .cal-cell.selected { background: var(--green-soft); box-shadow: inset 0 0 0 1.5px var(--green); }
-  .cal-cell .top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; }
-  .cal-cell .sun-num { color: #ff7a7a; }
-  .cal-cell .star { color: var(--gold); font-size: 10px; }
-  .cal-cell .lunar { text-align: right; font-size: 10.5px; color: var(--cyan); }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; font-variant-numeric: tabular-nums; }
+  .cal-dow { text-align: center; font-size: 12.5px; font-weight: 700; color: var(--green); padding: 6px 0; letter-spacing: 0.3px; }
+  .cal-dow.sun { color: #ff7b7b; }
+  .cal-cell {
+    background: rgba(8, 12, 10, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px; min-height: 58px; padding: 6px 6px 5px;
+    cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .cal-cell.other { opacity: 0.36; background: rgba(8, 12, 10, 0.6); }
+  .cal-cell.selected {
+    background: rgba(22, 224, 91, 0.16);
+    border-color: var(--green);
+    box-shadow: inset 0 0 0 1px var(--green);
+  }
+  .cal-cell .top {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 16px; font-weight: 700; color: #f6faf8; line-height: 1.1;
+  }
+  .cal-cell .sun-num { color: #ff8080; }
+  .cal-cell .lunar-row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11.5px; font-weight: 600; color: var(--cyan); line-height: 1.1;
+  }
+  .cal-cell .lunar-row.special { color: var(--gold); }
+  .cal-cell .dots { display: inline-flex; gap: 3px; align-items: center; }
   .cal-cell .note-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); display: inline-block; }
+  .cal-cell .lunar-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); display: inline-block; }
 
   .menu-item { display: flex; align-items: center; justify-content: space-between; background: var(--card); border-radius: 12px; padding: 13px 14px; margin-bottom: 8px; cursor: pointer; font-size: 15.5px; font-weight: 600; }
   .menu-item span.badge { color: var(--green); font-size: 12px; }
@@ -554,7 +573,10 @@ function renderMonth() {
   for (let i = 0; i < 42; i++) {
     const c = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i), dd = c.getDate(), mm = c.getMonth() + 1, yy = c.getFullYear(), info = getCanChi(dd, mm, yy);
     const hasNote = notes.some(n => +n.day === dd && +n.month === mm);
-    html += `<div class="cal-cell ${c.getMonth()!==m?'other':''} ${c.toDateString()===selectedCalDate.toDateString()?'selected':''}" onclick="selectCalDay(${yy},${mm},${dd})"><div class="top"><span class="${c.getDay()===0?'sun-num':''}">${dd}</span><span class="star">${info.ld===1||info.ld===15?'★':'☆'}</span></div><div class="lunar">${info.ld===1?info.ld+'/'+info.lm:info.ld} ${hasNote?'<span class="note-dot"></span>':''}</div></div>`;
+    const isSpecialLunar = info.ld === 1 || info.ld === 15;
+    const lunarLabel = info.ld === 1 ? `${info.ld}/${info.lm}` : `${info.ld}`;
+    const dots = `${isSpecialLunar ? '<span class="lunar-dot"></span>' : ''}${hasNote ? '<span class="note-dot"></span>' : ''}`;
+    html += `<div class="cal-cell ${c.getMonth()!==m?'other':''} ${c.toDateString()===selectedCalDate.toDateString()?'selected':''}" onclick="selectCalDay(${yy},${mm},${dd})"><div class="top"><span class="${c.getDay()===0?'sun-num':''}">${dd}</span></div><div class="lunar-row ${isSpecialLunar?'special':''}"><span>${lunarLabel}</span><span class="dots">${dots}</span></div></div>`;
   }
   calGrid.innerHTML = html; renderMonthSelected();
 }
@@ -611,7 +633,7 @@ function tickClock() { const n = new Date(), p = x => String(x).padStart(2,"0");
 (function refreshDrumPhoto() {
   const img = document.getElementById("drumPhoto");
   if (!img) return;
-  const BG_VEtop-ba5"; // đổi số này mỗi lần thay file trong-dong.jpg mới
+  const BG_VER = "16"; // đổi số này mỗi lần thay file trong-dong.jpg mới
   img.src = `trong-dong.jpg?v=${BG_VER}`;
 })();
 
