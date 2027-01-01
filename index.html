@@ -14,7 +14,7 @@
     --gold: #f5df96;
     --text: #f3f6f4;
     --muted: #b4bfb8;
-    --card: rgba(10, 14, 12, 0.82);
+    --card: rgba(10, 14, 12, 0.78);
     --drum-opacity: 0.65;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -25,18 +25,31 @@
     font-family: "Segoe UI", Roboto, Arial, sans-serif;
     overflow-x: hidden;
   }
-  /* Nền đen + ảnh trống đồng trong-dong.jpg */
+  /* Nền đen + ảnh trống đồng trong-dong.jpg (fallback SVG nếu lỗi) */
   .drum-bg {
     position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background: #000000 url("trong-dong.jpg?v=1") center center / cover no-repeat;
+    background: #000000;
     overflow: hidden;
   }
   .drum-bg::after {
     content: "";
     position: absolute; inset: 0;
-    background: radial-gradient(circle at center, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.52) 100%);
+    background: radial-gradient(circle at center, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.45) 100%);
   }
-  .drum-svg { display: none; }
+  .drum-photo {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    opacity: 0.78;
+    filter: grayscale(100%) contrast(1.18);
+  }
+  .drum-svg {
+    position: absolute; left: 50%; top: 49%;
+    transform: translate(-50%, -50%);
+    width: 162vmax; height: 162vmax;
+    opacity: var(--drum-opacity);
+    filter: grayscale(100%) contrast(1.4) brightness(0.95);
+  }
   .app {
     position: relative; z-index: 1;
     max-width: 480px; margin: 0 auto; min-height: 100dvh;
@@ -184,6 +197,14 @@
 </head>
 <body>
 <div class="drum-bg" aria-hidden="true">
+  <img
+    id="drumPhoto"
+    class="drum-photo"
+    src="trong-dong.jpg?v=7"
+    alt=""
+    onload="document.querySelector('.drum-svg').style.display='none'"
+    onerror="this.style.display='none'"
+  />
   <svg class="drum-svg" viewBox="0 0 600 600">
     <defs>
       <g id="birdRow">
