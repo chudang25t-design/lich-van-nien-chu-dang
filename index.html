@@ -117,9 +117,9 @@
     width: 100%; display: grid; grid-template-columns: 1fr 112px 1fr;
     align-items: center; gap: 4px; margin-top: 2px;
   }
-  .canchi-side .lbl { font-size: 16px; color: #eef4f0; font-weight: 500; text-shadow: 0 2px 10px rgba(0,0,0,0.95); }
-  .canchi-side .val { font-size: 24px; font-weight: 700; color: var(--cyan); margin-top: 2px; text-shadow: 0 2px 12px rgba(0,0,0,0.95); }
-  .canchi-side .sub { font-size: 21px; font-weight: 700; color: var(--cyan); margin-top: 2px; text-shadow: 0 2px 12px rgba(0,0,0,0.95); }
+  .canchi-side .lbl { font-size: 16px; color: #ffffff; font-weight: 500; text-shadow: 0 2px 10px rgba(0,0,0,0.95); }
+  .canchi-side .val { font-size: 24px; font-weight: 700; color: #ffffff; margin-top: 2px; text-shadow: 0 2px 12px rgba(0,0,0,0.95); }
+  .canchi-side .sub { font-size: 21px; font-weight: 700; color: #ffffff; margin-top: 2px; text-shadow: 0 2px 12px rgba(0,0,0,0.95); }
   .lunar-center .day {
     font-family: Georgia, "Times New Roman", serif;
     font-size: 56px; font-weight: 700; color: var(--gold);
@@ -133,7 +133,7 @@
   }
   .gio-hd {
     width: 100%; margin-top: 10px; padding: 6px 4px 12px;
-    font-size: 15px; font-weight: 600; color: var(--gold);
+    font-size: 15px; font-weight: 600; color: #ffffff;
     display: flex; align-items: center; justify-content: center; gap: 6px;
     text-shadow: 0 2px 10px rgba(0,0,0,0.98);
   }
@@ -593,7 +593,7 @@ function tickClock() { const n = new Date(), p = x => String(x).padStart(2,"0");
 (function refreshDrumPhoto() {
   const img = document.getElementById("drumPhoto");
   if (!img) return;
-  const BG_VER = "14"; // đổi số này mỗi lần thay file trong-dong.jpg mới
+  const BG_VER = "12"; // đổi số này mỗi lần thay file trong-dong.jpg mới
   img.src = `trong-dong.jpg?v=${BG_VER}`;
 })();
 
