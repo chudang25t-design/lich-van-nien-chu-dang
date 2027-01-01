@@ -350,7 +350,6 @@
   .vk-chip { background: rgba(255,255,255,0.1); color: #eef3f0; border: none; border-radius: 999px; padding: 5px 11px; font-size: 12px; cursor: pointer; }
   .vk-chip.active { background: var(--green); color: #000; font-weight: 700; }
 </style>
-<script src="van-khan-data.js"></script>
 </head>
 <body>
 <div class="drum-bg" aria-hidden="true">
@@ -478,7 +477,7 @@
       <button class="back-btn" id="btnNextMonth" type="button">&gt;</button>
     </div>
     <div class="card" style="padding:8px;"><div class="cal-grid" id="calDow"></div><div class="cal-grid" id="calGrid"></div></div>
-    <div class="card" id="monthSelectedInfo"></div>
+    <div id="monthSelectedInfo"></div>
   </section>
 
   <section class="sub-view" id="view-convert">
@@ -832,6 +831,8 @@ const MENU_ITEMS = [
   { id:"flip", title:"Chọn kiểu lật trang", badge:"" },
   { id:"info", title:"Thông tin", badge:"Version 1.7" }
 ];
+
+/* ===== DỮ LIỆU VĂN KHẤN ĐẦY ĐỦ TÍCH HỢP SẴN TRONG INDEX.HTML ===== */
 const VK_DATA = [
   {
     g: "Nguyên tắc cúng, khấn, vái, lạy",
@@ -840,6 +841,76 @@ const VK_DATA = [
     leVat: "Hương hoa, đèn/nến, nước sạch, hoa quả tươi; tùy nghi thức có thể chuẩn bị thêm trầu cau, bánh oản, mâm mặn hoặc chay.",
     nghiThuc: "Trang phục chỉnh tề, không gian sạch sẽ; thắp hương số lẻ (1 hoặc 3 nén), vái 3 vái trước và sau khi khấn.",
     b: "Khi hành lễ cần giữ tâm thanh tịnh, đọc rõ ràng, chậm rãi, hướng lòng biết ơn và cầu chúc bình an cho gia đạo."
+  },
+  {
+    g: "Lễ Tết",
+    t: "Văn khấn Giao Thừa ngoài trời",
+    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.\nCon kính lạy Đức Đương lai hạ sinh Di Lặc Tôn Phật.\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Cựu niên Đương cai Hành khiển, ngài Tân niên Đương cai Hành khiển.\n\nNay là phút Giao thừa năm cũ chuyển sang năm mới.\nTín chủ (chúng) con là: ...\nNgụ tại: ...\n\nNhân phút thiêng liêng Giao thừa, chúng con thành tâm sắm sửa hương hoa lễ vật, dâng lên trước án, kính cẩn tiễn đưa vị Hành khiển năm cũ, đón chào vị Hành khiển năm mới.\nKính xin chư vị Tôn thần phù hộ độ trì cho gia đình chúng con năm mới an khang thịnh vượng, vạn sự cát tường, sức khỏe dồi dào, tài lộc hanh thông.\n\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\nNam mô A Di Đà Phật! (3 lần)"
+  },
+  {
+    g: "Lễ Tết",
+    t: "Văn khấn Giao Thừa trong nhà",
+    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân cùng chư vị Tôn thần.\nCon kính lạy Tổ tiên nội ngoại họ ...\n\nNay là phút Giao thừa, năm cũ vừa qua, năm mới vừa đến.\nTín chủ con là: ..., ngụ tại: ...\nThành tâm sắm sửa hương hoa, lễ vật dâng lên trước án, kính mời chư vị Tôn thần và gia tiên nội ngoại giáng lâm trước án, thụ hưởng lễ vật.\nCầu xin năm mới gia đạo bình an, con cháu hiếu thuận, công việc hanh thông, vạn sự như ý.\n\nNam mô A Di Đà Phật! (3 lần)"
+  },
+  {
+    g: "Lễ Tết",
+    t: "Văn khấn ông Công ông Táo (23 tháng Chạp)",
+    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.\nCon kính lạy ngài Đông Trù Tư Mệnh Táo Phủ Thần Quân.\n\nTín chủ con là: ..., ngụ tại: ...\nHôm nay là ngày 23 tháng Chạp, chúng con thành tâm sắm sửa hương hoa, lễ vật, xiêm hài áo mũ kính dâng lên Tôn thần, kính tiễn Tôn thần lên chầu Ngọc Hoàng Thượng Đế.\nCúi xin Tôn thần tâu trình những điều tốt đẹp, che chở cho gia đạo năm mới bình an, ấm no, hạnh phúc.\n\nNam mô A Di Đà Phật! (3 lần)"
+  },
+  {
+    g: "Lễ Tết",
+    t: "Văn khấn Tất Niên (chiều 30 Tết)",
+    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân.\nCon kính lạy Tổ tiên nội ngoại họ ...\n\nHôm nay là ngày tất niên, năm cũ sắp hết, năm mới sắp sang.\nTín chủ con là: ..., ngụ tại: ...\nCùng toàn thể gia quyến sắm sửa hương hoa, mâm cơm tất niên dâng lên trước án, tạ ơn chư vị Tôn thần và gia tiên đã phù hộ độ trì suốt một năm qua.\nKính mời chư vị giáng lâm thụ hưởng lễ vật, phù hộ cho gia đình năm mới mạnh khỏe, bình an, làm ăn phát đạt.\n\nNam mô A Di Đà Phật! (3 lần)"
+  },
+  {
+    g: "Lễ Tết",
+    t: "Văn khấn Hóa Vàng (lễ tạ năm mới)",
+    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chín phương trời, mười phương chư Phật.\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy Tổ tiên nội ngoại họ ...\n\nHôm nay ngày mùng ... tháng Giêng, tín chủ con là: ..., ngụ tại: ...\nLễ tạ Tết Nguyên Đán đã trọn, chúng con thành tâm dâng lễ hóa vàng, kính tiễn chư vị Tôn thần cùng gia tiên nội ngoại trở về cõi thượng.\nCầu xin tổ tiên phù hộ độ trì cho con cháu một năm mới bình an, công việc thuận lợi, gia đình hòa thuận.\n\nNam mô A Di Đà Phật! (3 lần)"
+  },
+  {
+    g: "Mùng 1 & Rằm",
+    t: "Văn khấn mùng 1 hàng tháng",
+    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chín phương trời, mười phương chư Phật.\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Bản gia Thổ Công, Táo Quân, Long Mạch.\nCon kính lạy Tổ tiên nội ngoại họ ...\n\nHôm nay là ngày mùng 1 tháng ... năm ...\nTín chủ con là: ..., ngụ tại: ...\nThành tâm sắm sửa hương hoa, lễ vật dâng lên trước án, kính mời chư vị Tôn thần và gia tiên chứng giám, thụ hưởng lễ vật.\nCầu xin tháng mới bình an, sức khỏe dồi dào, công việc suôn sẻ, gia đạo an khang.\n\nNam mô A Di Đà Phật! (3 lần)"
+  },
+  {
+    g: "Mùng 1 & Rằm",
+    t: "Văn khấn ngày Rằm (15 hàng tháng)",
+    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chín phương trời, mười phương chư Phật.\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy Tổ tiên nội ngoại họ ...\n\nHôm nay là ngày Rằm tháng ... năm ...\nTín chủ con là: ..., ngụ tại: ...\nThành tâm dâng hương hoa, quả tươi, trà nước trước án. Kính mong chư vị Tôn thần và gia tiên chứng giám lòng thành, phù hộ cho gia đình bình an, thuận hòa, vạn sự lành.\n\nNam mô A Di Đà Phật! (3 lần)"
+  },
+  {
+    g: "Mùng 1 & Rằm",
+    t: "Văn khấn Rằm tháng 7 (Vu Lan báo hiếu)",
+    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chư Phật mười phương, Đức Địa Tạng Vương Bồ Tát, Đức Mục Kiền Liên Tôn Giả.\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy Tổ tiên nội ngoại họ ...\n\nHôm nay ngày Rằm tháng 7, mùa Vu Lan báo hiếu.\nTín chủ con là: ..., ngụ tại: ...\nThành tâm sắm sửa lễ vật dâng lên cúng dường tam bảo, tưởng nhớ công ơn sinh thành dưỡng dục của ông bà cha mẹ, cầu nguyện cho cha mẹ hiện tiền tăng long phước thọ, cửu huyền thất tổ siêu sinh tịnh độ.\n\nNam mô A Di Đà Phật! (3 lần)"
+  },
+  {
+    g: "Thần Tài – Thổ Địa",
+    t: "Văn khấn Thần Tài – Thổ Địa hàng ngày / mùng 10",
+    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Đông Trù Tư Mệnh Táo Phủ Thần Quân.\nCon kính lạy Thần Tài vị tiền, chư vị Thổ Địa cai quản trong khu vực này.\n\nTín chủ con là: ..., ngụ tại: ...\nHôm nay ngày ..., tín chủ thành tâm sửa biện hương hoa, lễ vật, trà quả, thắp nén tâm hương dâng lên trước án.\nCúi xin các ngài thương xót, giáng lâm trước án, chứng giám lòng thành, phù hộ độ trì cho gia đình/cửa hàng buôn bán hanh thông, khách hàng tấp nập, tài lộc vượng tiến, vạn sự bình an.\n\nNam mô A Di Đà Phật! (3 lần)"
+  },
+  {
+    g: "Nhà cửa & Kinh doanh",
+    t: "Văn khấn Nhập Trạch (về nhà mới)",
+    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy chư vị Thần linh, Thổ địa, Long mạch cai quản xứ này.\nCon kính lạy Tổ tiên nội ngoại họ ...\n\nHôm nay là ngày lành tháng tốt, tín chủ con là: ...\nChúng con đã xây dựng/mua được ngôi nhà tại địa chỉ: ...\nThành tâm sắm sửa hương hoa lễ vật, xin làm lễ Nhập trạch, kính mời chư vị Tôn thần và gia tiên về an vị tại nhà mới.\nCầu xin cuộc sống nơi đây ấm êm, khỏe mạnh, tài lộc dồi dào, vạn sự cát tường.\n\nNam mô A Di Đà Phật! (3 lần)"
+  },
+  {
+    g: "Nhà cửa & Kinh doanh",
+    t: "Văn khấn Khai Trương cửa hàng / công ty",
+    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chín phương trời, mười phương chư Phật.\nCon kính lạy quan Đương niên, quan Đương cảnh, ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, chư vị Tôn thần.\n\nTín chủ con là: ...\nHôm nay ngày lành tháng tốt, chúng con làm lễ Khai trương tại địa chỉ: ...\nThành tâm dâng hương hoa lễ vật, kính báo chư vị Tôn thần chứng giám.\nCầu xin việc kinh doanh thuận buồm xuôi gió, buôn may bán đắt, gặp nhiều quý nhân phù trợ.\n\nNam mô A Di Đà Phật! (3 lần)"
+  },
+  {
+    g: "Nhà cửa & Kinh doanh",
+    t: "Văn khấn Động Thổ (khởi công xây dựng)",
+    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy chư vị Long mạch, Thổ công, Thần linh cai quản khu đất này.\n\nTín chủ con là: ...\nHôm nay ngày lành tháng tốt, chúng con xin làm lễ Động thổ khởi công xây dựng tại: ...\nKính xin chư vị Tôn thần hoan hỷ cho phép, phù hộ độ trì cho quá trình thi công an toàn, thuận lợi, công trình bền vững tốt đẹp.\n\nNam mô A Di Đà Phật! (3 lần)"
+  },
+  {
+    g: "Gia tiên & Hiếu hỷ",
+    t: "Văn khấn ngày Giỗ (Kỵ nhật)",
+    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy Tổ tiên nội ngoại họ ...\n\nHôm nay là ngày ... tháng ... năm ..., chính ngày giỗ của ...\nTín chủ con là: ... cùng toàn thể con cháu trong gia đình thành tâm sắm sửa hương hoa, lễ vật, mâm cơm kính dâng lên trước án.\nKính mời hương linh ... cùng chư vị gia tiên nội ngoại giáng lâm thụ hưởng lễ vật, phù hộ cho con cháu khỏe mạnh, bình an, gia đạo hưng thịnh.\n\nNam mô A Di Đà Phật! (3 lần)"
+  },
+  {
+    g: "Gia tiên & Hiếu hỷ",
+    t: "Văn khấn cúng Đầy Tháng / Thôi Nôi",
+    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đệ nhất Thiên tỷ Đại tiên chúa, 12 Bà Mụ và các Đức Thầy.\nCon kính lạy chư vị Tôn thần và Tổ tiên nội ngoại họ ...\n\nHôm nay cháu ... (tên bé) tròn đầy tháng / thôi nôi.\nVợ chồng con là: ... ngụ tại: ...\nThành tâm sắm sửa xôi, chè, hương hoa, lễ vật dâng lên cảm tạ ơn trên đã nặn hình, che chở cho cháu được khỏe mạnh.\nCầu xin các ngài tiếp tục phù hộ cho cháu hay ăn chóng lớn, thông minh, ngoan hiền, bình an suốt đời.\n\nNam mô A Di Đà Phật! (3 lần)"
   }
 ];
 
@@ -860,14 +931,10 @@ function getVanKhanMeta(item) {
       yNghia = "Lễ Hóa vàng (lễ tạ năm mới) thể hiện lòng tri ân, kính tiễn ông bà tổ tiên trở về cõi âm sau những ngày Tết sum vầy cùng con cháu, đồng thời cầu mong năm mới hanh thông, làm ăn phát đạt.";
     } else if (key.includes("mùng 1") || key.includes("mồng 1") || key.includes("mùng một") || key.includes("sóc")) {
       yNghia = "Lễ cúng mùng 1 đầu tháng âm lịch giúp gia đình bày tỏ lòng thành kính với chư Phật, thần linh và tổ tiên, cầu mong một tháng mới thuận lợi, bình an, công việc suôn sẻ.";
-    } else if (key.includes("rằm") || key.includes("vọng") || key.includes("nguyên tiêu") || key.includes("thượng nguyên")) {
-      yNghia = "Ngày Rằm (ngày Vọng) là thời điểm trăng tròn viên mãn, thuận lợi để tĩnh tâm, hướng thiện, dâng hương tưởng nhớ tổ tiên và cầu nguyện gia đạo an khang, phước lành.";
     } else if (key.includes("vu lan") || key.includes("rằm tháng 7") || key.includes("xá tội")) {
       yNghia = "Rằm tháng 7 (lễ Vu Lan báo hiếu và xá tội vong nhân) là dịp con cháu bày tỏ lòng hiếu kính với cha mẹ, tổ tiên và khởi tâm từ bi bố thí, cầu siêu độ cho các hương linh.";
-    } else if (key.includes("trung thu")) {
-      yNghia = "Tết Trung thu (Rằm tháng 8) là lễ đoàn viên, tạ ơn trời đất cho mùa màng tươi tốt, dâng lễ tưởng nhớ tổ tiên và chúc cho con cháu khỏe mạnh, chăm ngoan.";
-    } else if (key.includes("đoan ngọ") || key.includes("mùng 5 tháng 5")) {
-      yNghia = "Tết Đoan Ngọ (mùng 5 tháng 5 âm lịch) gắn với ý nghĩa trừ sâu bọ, thanh lọc thân tâm, cầu mong sức khỏe dồi dào và mùa màng bội thu.";
+    } else if (key.includes("rằm") || key.includes("vọng") || key.includes("nguyên tiêu") || key.includes("thượng nguyên")) {
+      yNghia = "Ngày Rằm (ngày Vọng) là thời điểm trăng tròn viên mãn, thuận lợi để tĩnh tâm, hướng thiện, dâng hương tưởng nhớ tổ tiên và cầu nguyện gia đạo an khang, phước lành.";
     } else if (key.includes("thần tài") || key.includes("thổ địa")) {
       yNghia = "Cúng Thần Tài – Thổ Địa nhằm cầu mong sự che chở của vị thần cai quản đất đai và tài lộc, giúp gia đình, cửa hàng buôn may bán đắt, vạn sự hanh thông.";
     } else if (key.includes("nhập trạch") || key.includes("về nhà mới")) {
@@ -880,10 +947,6 @@ function getVanKhanMeta(item) {
       yNghia = "Ngày giỗ là dịp con cháu tưởng nhớ công ơn sinh thành, dưỡng dục của ông bà tổ tiên, giữ gìn truyền thống 'uống nước nhớ nguồn' và thắt chặt tình thân trong dòng tộc.";
     } else if (key.includes("đầy tháng") || key.includes("thôi nôi") || key.includes("mụ")) {
       yNghia = "Lễ cúng Mụ (đầy tháng, thôi nôi) nhằm tạ ơn 12 Bà Mụ và các Đức Thầy đã nặn hình, che chở cho bé khỏe mạnh, bình an khôn lớn.";
-    } else if (key.includes("phật") || key.includes("chùa")) {
-      yNghia = "Lễ Phật hướng tâm về điều thiện lành, sám hối những điều chưa đúng, cầu mong trí tuệ sáng suốt, tâm an lạc và mọi người trong gia đình được bình an.";
-    } else if (key.includes("sao") || key.includes("giải hạn")) {
-      yNghia = "Lễ dâng sao giải hạn giúp người hành lễ tĩnh tâm, làm việc thiện, hóa giải lo âu và cầu mong một năm bình an, giảm bớt vận hạn.";
     } else {
       yNghia = `Nghi lễ "${item.t}" thể hiện lòng thành kính, sự biết ơn và truyền thống tâm linh tốt đẹp của người Việt. Người hành lễ giữ tâm thanh tịnh, hướng thiện để cầu mong bình an, thuận lợi cho bản thân và gia đình.`;
     }
@@ -898,8 +961,6 @@ function getVanKhanMeta(item) {
       leVat = "Hương, hoa tươi, nước sạch, trái cây ngũ quả, trầu cau, trà, rượu; có thể thêm bộ tam sên (thịt luộc, trứng luộc, tôm luộc) hoặc cá lóc nướng tùy phong tục.";
     } else if (key.includes("đầy tháng") || key.includes("thôi nôi")) {
       leVat = "12 chén chè nhỏ + 1 chén chè lớn, 12 đĩa xôi nhỏ + 1 đĩa xôi lớn, gà luộc (hoặc vịt/heo quay), trầu têm cánh phượng, hoa tươi, trà, rượu, đèn nến.";
-    } else if (key.includes("phật") || key.includes("chùa")) {
-      leVat = "Hương, hoa tươi, trái cây sạch, bánh kẹo chay, nước tinh khiết. Không dâng đồ mặn hay vàng mã lên ban thờ Phật.";
     } else if (key.includes("khai trương") || key.includes("động thổ") || key.includes("nhập trạch")) {
       leVat = "Hương, hoa tươi, mâm ngũ quả, đèn/nến, trầu cau, trà, rượu, nước sạch, xôi, gà luộc hoặc mâm cúng mặn/chay chỉnh tề.";
     } else {
@@ -912,8 +973,6 @@ function getVanKhanMeta(item) {
       nghiThuc = "Bày lễ trang trọng (lễ ngoài trời đặt trước cửa nhà) đúng thời khắc chuyển giao năm mới. Người chủ gia đình ăn mặc chỉnh tề, thắp đèn nến, rót rượu, thắp hương rồi đọc văn khấn thành tâm.";
     } else if (key.includes("táo quân") || key.includes("ông táo")) {
       nghiThuc = "Dọn dẹp ban thờ sạch sẽ, làm lễ vào sáng hoặc trưa ngày 23 tháng Chạp. Sau khi hương tàn, hóa vàng mã và mang cá chép đi phóng sinh ở ao, hồ, sông nước sạch.";
-    } else if (key.includes("phật") || key.includes("chùa")) {
-      nghiThuc = "Ăn mặc kín đáo, sạch sẽ, giữ tâm thanh tịnh. Khi thắp hương chỉ nên thắp 1 hoặc 3 nén, chắp tay ngay ngắn, đọc khấn chậm rãi và chắp tay vái tạ 3 vái.";
     } else {
       nghiThuc = "Lau dọn ban thờ sạch sẽ trước khi bày lễ. Trang phục chỉnh tề, thắp hương số lẻ (1 hoặc 3 nén), vái 3 vái trước khi đọc văn khấn và vái 3 vái khi hoàn tất nghi lễ.";
     }
@@ -923,10 +982,7 @@ function getVanKhanMeta(item) {
 }
 
 function getMergedVanKhanData() {
-  const full = Array.isArray(window.VK_DATA_FULL) ? window.VK_DATA_FULL : [];
-  if (!full.length) return VK_DATA;
-  const seen = new Set(full.map(x => `${x.g}::${x.t}`));
-  return full.concat(VK_DATA.filter(x => !seen.has(`${x.g}::${x.t}`)));
+  return VK_DATA;
 }
 
 let currentDate = new Date(2027, 0, 1);
@@ -974,6 +1030,29 @@ function getSaoTotXau(chiDayIdx, lm) {
     ["Cửu Không: Kỵ cầu tài, khai trương", "Nguyệt Hỏa: Cẩn trọng lợp nhà, làm bếp"]
   ];
   return { tot: totMap[(chiDayIdx + lm) % totMap.length], xau: xauMap[(chiDayIdx + lm * 2) % xauMap.length] };
+}
+
+/* ===== HÀM DÙNG CHUNG TẠO BẢNG CHI TIẾT PHONG THỦY (DÙNG CHO ĐỔI NGÀY, CHI TIẾT, LỊCH THÁNG) ===== */
+function buildDayCardsHTML(d, m, y) {
+  const weekdays = ["Chủ Nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
+  const dt = new Date(y, m - 1, d);
+  const info = getCanChi(d, m, y);
+  const truc = TRUC_12[(info.chiDayIdx - info.lm + 12 + 1) % 12];
+  const sao28 = SAO_28[(info.jd + 12) % 28];
+  const { tot, xau } = getSaoTotXau(info.chiDayIdx, info.lm);
+  const gioGrid = info.hdIndices.map(i => `<div><strong>${CHI[i]}:</strong> (${GIO_TIME_LABEL[i]})</div>`).join("");
+  return `
+    <div class="conv-info-card">
+      <div class="conv-summary-title">${weekdays[dt.getDay()]}, ${d}/${m}/${y}</div>
+      <div class="conv-summary-lunar">Âm lịch: ${info.ld} - ${info.lm} - ${info.ly}${info.lunarLeap ? " (Nhuận)" : ""}</div>
+      <div class="conv-summary-cc">Ngày ${info.dayCC} • tháng ${info.monthCC} • năm ${info.yearCC}</div>
+    </div>
+    <div class="conv-info-card"><h4>Giờ Hoàng Đạo</h4><div class="conv-gio-grid">${gioGrid}</div></div>
+    <div class="conv-info-card"><h4>Tiết khí</h4><div style="text-align:center;font-size:15px;">${getTietKhiName(info.jd)}</div></div>
+    <div class="conv-info-card"><h4>Hướng Xuất hành</h4><div style="text-align:center;font-size:15px;line-height:1.6;">Hỷ Thần: <strong>${HY_THAN[info.canDayIdx]}</strong><br/>Tài Thần: <strong>${TAI_THAN[info.canDayIdx]}</strong></div></div>
+    <div class="conv-info-card"><h4>Trực</h4><div style="font-size:14.5px;line-height:1.58;"><div style="text-align:center;margin-bottom:6px;">Ngày <strong>Trực ${truc.name}</strong>: ${truc.level}</div><div>${truc.desc}</div></div></div>
+    <div class="conv-info-card"><h4>Sao tốt – Sao xấu</h4><div style="font-size:14.5px;line-height:1.58;"><div style="color:var(--cyan);font-weight:700;margin-bottom:4px;">Sao tốt:</div>${tot.map(t => `<div>• ${t}</div>`).join("")}<div style="color:#ff8f8f;font-weight:700;margin:8px 0 4px;">Sao xấu:</div>${xau.map(t => `<div>• ${t}</div>`).join("")}</div></div>
+    <div class="conv-info-card"><h4>Theo Nhị Thập Bát Tú</h4><div style="font-size:14.5px;line-height:1.6;"><div style="margin-bottom:6px;"><strong>${sao28[0]}</strong> — <span style="color:${sao28[1]==='Tốt'?'var(--green)':'#ff8f8f'};font-weight:700;">${sao28[1]}</span></div><div><strong>• Nên làm:</strong> ${sao28[2]}</div><div style="margin-top:4px;"><strong>• Kiêng làm:</strong> ${sao28[3]}</div></div></div>`;
 }
 
 function findProvince(name) {
@@ -1176,25 +1255,7 @@ let convDate = new Date(2027, 0, 1), wheelReady = false, syncingWheels = false;
 function renderConvertDetails(d, m, y) {
   const box = $("convertResult");
   if (!box) return;
-  const weekdays = ["Chủ Nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
-  const dt = new Date(y, m - 1, d);
-  const info = getCanChi(d, m, y);
-  const truc = TRUC_12[(info.chiDayIdx - info.lm + 12 + 1) % 12];
-  const sao28 = SAO_28[(info.jd + 12) % 28];
-  const { tot, xau } = getSaoTotXau(info.chiDayIdx, info.lm);
-  const gioGrid = info.hdIndices.map(i => `<div><strong>${CHI[i]}:</strong> (${GIO_TIME_LABEL[i]})</div>`).join("");
-  box.innerHTML = `
-    <div class="conv-info-card">
-      <div class="conv-summary-title">${weekdays[dt.getDay()]}, ${d}/${m}/${y}</div>
-      <div class="conv-summary-lunar">Âm lịch: ${info.ld} - ${info.lm} - ${info.ly}${info.lunarLeap ? " (Nhuận)" : ""}</div>
-      <div class="conv-summary-cc">Ngày ${info.dayCC} • tháng ${info.monthCC} • năm ${info.yearCC}</div>
-    </div>
-    <div class="conv-info-card"><h4>Giờ Hoàng Đạo</h4><div class="conv-gio-grid">${gioGrid}</div></div>
-    <div class="conv-info-card"><h4>Tiết khí</h4><div style="text-align:center;font-size:15px;">${getTietKhiName(info.jd)}</div></div>
-    <div class="conv-info-card"><h4>Hướng Xuất hành</h4><div style="text-align:center;font-size:15px;line-height:1.6;">Hỷ Thần: <strong>${HY_THAN[info.canDayIdx]}</strong><br/>Tài Thần: <strong>${TAI_THAN[info.canDayIdx]}</strong></div></div>
-    <div class="conv-info-card"><h4>Trực</h4><div style="font-size:14.5px;line-height:1.58;"><div style="text-align:center;margin-bottom:6px;">Ngày <strong>Trực ${truc.name}</strong>: ${truc.level}</div><div>${truc.desc}</div></div></div>
-    <div class="conv-info-card"><h4>Sao tốt – Sao xấu</h4><div style="font-size:14.5px;line-height:1.58;"><div style="color:var(--cyan);font-weight:700;margin-bottom:4px;">Sao tốt:</div>${tot.map(t => `<div>• ${t}</div>`).join("")}<div style="color:#ff8f8f;font-weight:700;margin:8px 0 4px;">Sao xấu:</div>${xau.map(t => `<div>• ${t}</div>`).join("")}</div></div>
-    <div class="conv-info-card"><h4>Theo Nhị Thập Bát Tú</h4><div style="font-size:14.5px;line-height:1.6;"><div style="margin-bottom:6px;"><strong>${sao28[0]}</strong> — <span style="color:${sao28[1]==='Tốt'?'var(--green)':'#ff8f8f'};font-weight:700;">${sao28[1]}</span></div><div><strong>• Nên làm:</strong> ${sao28[2]}</div><div style="margin-top:4px;"><strong>• Kiêng làm:</strong> ${sao28[3]}</div></div></div>`;
+  box.innerHTML = buildDayCardsHTML(d, m, y);
 }
 function syncWheelsFromSolar(d, m, y, smooth = true) {
   d = Math.min(d, new Date(y, m, 0).getDate());
@@ -1242,11 +1303,11 @@ function initConvertView() {
   syncWheelsFromSolar(currentDate.getDate(), currentDate.getMonth() + 1, currentDate.getFullYear(), false);
 }
 
+/* ===== MỤC CHI TIẾT NGÀY: ĐÃ BỔ SUNG ĐẦY ĐỦ NỘI DUNG BÊN DƯỚI GIỐNG ĐỔI NGÀY ===== */
 function renderDetail() {
-  const info = getCanChi(currentDate.getDate(), currentDate.getMonth() + 1, currentDate.getFullYear());
-  if ($("detailContent")) {
-    $("detailContent").innerHTML = `<div class="card"><h3>${currentDate.getDate()}/${currentDate.getMonth()+1}/${currentDate.getFullYear()} (Âm: ${info.ld}/${info.lm}/${info.ly})</h3><p>Ngày: <strong>${info.dayCC}</strong> • Tháng: <strong>${info.monthCC}</strong> • Năm: <strong>${info.yearCC}</strong></p><p>Giờ Hoàng Đạo: <strong>${info.gioHD}</strong></p></div>`;
-  }
+  const box = $("detailContent");
+  if (!box) return;
+  box.innerHTML = buildDayCardsHTML(currentDate.getDate(), currentDate.getMonth() + 1, currentDate.getFullYear());
 }
 
 function renderNotes() {
@@ -1265,6 +1326,7 @@ function renderNotes() {
   }));
 }
 
+/* ===== MỤC LỊCH THÁNG: ĐÃ BỔ SUNG ĐẦY ĐỦ NỘI DUNG BÊN DƯỚI GIỐNG ĐỔI NGÀY ===== */
 function renderMonth() {
   const y = monthCursor.getFullYear(), m = monthCursor.getMonth();
   if ($("monthTitle")) $("monthTitle").textContent = `${m + 1}/${y}`;
@@ -1284,6 +1346,9 @@ function renderMonth() {
     selectedCalDate = new Date(yy, mm - 1, dd); currentDate = new Date(selectedCalDate);
     renderHome(); renderMonth();
   }));
+  if ($("monthSelectedInfo")) {
+    $("monthSelectedInfo").innerHTML = buildDayCardsHTML(selectedCalDate.getDate(), selectedCalDate.getMonth() + 1, selectedCalDate.getFullYear());
+  }
 }
 
 function renderVanKhan() {
