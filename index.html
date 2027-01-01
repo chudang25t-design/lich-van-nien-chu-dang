@@ -646,7 +646,7 @@ const PREF_KEY = "cd_prefs_v1";
 const DEFAULT_PREFS = {
   openMonthOnStart: false, lunarReminderEnabled: true, lunarLeadDays: 1, lunarReminderTime: "08:00",
   solarReminderEnabled: true, solarLeadDays: 1, solarReminderTime: "08:00",
-  showWeatherIcon: true, showWeatherCity: true, doubleBackExit: false,
+  showWeatherIcon: true, showWeatherCity: true, doubleBackExit: true,
   noteReplacesQuote: true, showGioHoangDao: true, flipStyle: "standard", weatherCity: "Cần Thơ"
 };
 const SOLAR_EVENTS = [[14,2,"Valentine"],[30,4,"Giải phóng miền Nam"],[8,3,"Quốc tế Phụ nữ"],[1,6,"Quốc tế Thiếu nhi"],[20,10,"Phụ nữ Việt Nam"],[20,11,"Nhà giáo Việt Nam"]];
@@ -1805,12 +1805,43 @@ window.addEventListener("keydown", e => {
   }
 });
 
-history.pushState({ app: "lich" }, "");
+let allowAppExit = false;
+function pushBackGuard() {
+  if (!allowAppExit) history.pushState({ app: "lich" }, "");
+}
+pushBackGuard();
+
 window.addEventListener("popstate", () => {
-  if (!prefs.doubleBackExit) return;
+  if (allowAppExit) return;
+
+  if ($("vkModal")?.classList.contains("show")) {
+    $("vkModal").classList.remove("show");
+    $("vkModal").setAttribute("aria-hidden", "true");
+    pushBackGuard();
+    return;
+  }
+  if ($("zodiacEssayModal")?.classList.contains("show")) {
+    $("zodiacEssayModal").classList.remove("show");
+    pushBackGuard();
+    return;
+  }
+
+  const stage = $("homeStage");
+  if (stage && stage.classList.contains("hidden")) {
+    openView("home");
+    pushBackGuard();
+    return;
+  }
+
   const now = Date.now();
-  if (now - lastBackPress < 1800) $("exitModal")?.classList.add("show");
-  else { lastBackPress = now; history.pushState({ app: "lich" }, ""); showToast("Nhấn 'back' thêm 1 lần nữa để thoát."); }
+  if (now - lastBackPress < 2000) {
+    allowAppExit = true;
+    history.back();
+  } else {
+    lastBackPress = now;
+    pushBackGuard();
+    showToast("Nhấn Back thêm 1 lần nữa để thoát.");
+  }
 });
 
 populateWeatherSelect();
