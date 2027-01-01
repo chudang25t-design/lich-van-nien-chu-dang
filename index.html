@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#000000" />
+<title>Lịch Vạn Niên - Chú Đăng</title>
+<style>
+  :root {
+    --bg: #000000;
+    --green: #16e05b;
+    --green-soft: rgba(22, 224, 91, 0.22);
+    --cyan: #48d6ff;
+    --gold: #f5df96;
+    --text: #f3f6f4;
+    --muted: #a6b2aa;
+    --card: rgba(12, 16, 14, 0.78);
+    --drum-opacity: 0.17;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    width: 100%; min-height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    overflow-x: hidden;
+  }
+  /* Hoa văn trống đồng nền đen đồng bộ mọi màn hình */
+  .drum-bg {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: #000;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .drum-bg svg {
+    width: 145vmax; height: 145vmax;
+    opacity: var(--drum-opacity);
+    filter: grayscale(100%) contrast(1.15);
+  }
+  .app {
+    position: relative; z-index: 1;
+    max-width: 480px; margin: 0 auto; min-height: 100vh;
+    display: flex; flex-direction: column;
+    padding-bottom: 78px;
+  }
+  /* Header cân đối */
+  .top-bar {
+    display: grid; grid-template-columns: 56px 1fr 96px;
+    align-items: center; gap: 8px;
+    padding: 12px 14px 8px;
+  }
+  .icon-btn {
+    background: transparent; border: none; color: var(--green);
+    padding: 4px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .month-pill {
+    justify-self: center;
+    background: rgba(0, 0, 0, 0.72);
+    color: #fff;
+    padding: 7px 18px; border-radius: 14px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px; font-weight: 700; letter-spacing: 0.5px;
+    cursor: pointer; border: none;
+  }
+  .weather-chip {
+    justify-self: end; text-align: right;
+    background: transparent; border: none; color: var(--green);
+    cursor: pointer; line-height: 1.15; padding: 0;
+  }
+  .weather-chip .row { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 17px; font-weight: 700; }
+  .weather-chip .city { font-size: 12px; color: #dbe5de; font-weight: 500; }
+
+  /* Màn hình chính */
+  .home-view {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: space-between;
+    padding: 8px 16px 12px; text-align: center;
+  }
+  .big-day {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(128px, 34vw, 178px);
+    line-height: 0.96; font-weight: 700; color: #ffffff;
+    margin-top: 6px; user-select: none;
+  }
+  .weekday {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(34px, 9.5vw, 52px);
+    font-weight: 700; color: var(--cyan);
+    letter-spacing: 1px; margin: 8px 0 10px;
+  }
+  .quote {
+    font-size: 15px; line-height: 1.48; color: #eef3f0;
+    max-width: 96%; margin: 0 auto 14px;
+  }
+  .quote em { color: var(--muted); font-style: italic; }
+  .canchi-grid {
+    width: 100%; display: grid; grid-template-columns: 1fr 104px 1fr;
+    align-items: center; gap: 6px; margin-top: 4px;
+  }
+  .canchi-side .lbl { font-size: 14px; color: #e5ece7; }
+  .canchi-side .val { font-size: 20px; font-weight: 700; color: var(--cyan); margin-top: 2px; }
+  .canchi-side .sub { font-size: 17px; font-weight: 600; color: var(--cyan); margin-top: 2px; }
+  .lunar-center .day {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 46px; font-weight: 700; color: var(--gold);
+    line-height: 1; border-bottom: 2px solid var(--gold);
+    padding-bottom: 3px; display: inline-block; min-width: 66px;
+  }
+  .lunar-center .month {
+    font-size: 24px; font-weight: 700; color: var(--cyan); margin-top: 4px;
+  }
+  .gio-hd {
+    width: 100%; margin-top: 10px; padding: 6px 8px;
+    font-size: 13.5px; color: var(--gold);
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+
+  /* Màn hình phụ */
+  .sub-view { display: none; padding: 6px 14px 16px; }
+  .sub-view.active { display: block; }
+  .home-view.hidden { display: none; }
+  .view-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .view-title {
+    color: var(--green); font-size: 20px; font-weight: 700;
+    letter-spacing: 0.4px; margin: 0;
+  }
+  .back-btn {
+    background: rgba(22, 224, 91, 0.12); color: var(--green);
+    border: none; border-radius: 10px; padding: 7px 12px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .card {
+    background: var(--card); border-radius: 14px;
+    padding: 13px 14px; margin-bottom: 11px;
+  }
+  .card h3 { margin: 0 0 8px; color: var(--green); font-size: 16px; }
+  .row-flex { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  input, select, textarea {
+    width: 100%; background: rgba(0, 0, 0, 0.72); color: #fff;
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 10px;
+    padding: 10px 12px; font-size: 14.5px; outline: none;
+  }
+  input.inline { width: auto; flex: 1; }
+  .btn {
+    background: var(--green); color: #000; border: none; border-radius: 10px;
+    padding: 10px 14px; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .btn.secondary { background: rgba(255,255,255,0.14); color: #fff; }
+  .btn.danger { background: #e5484d; color: #fff; }
+
+  /* Lưới lịch tháng */
+  .cal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cal-dow { text-align: center; font-size: 12.5px; font-weight: 700; color: var(--green); padding: 4px 0; }
+  .cal-dow.sun { color: #ff6b6b; }
+  .cal-cell {
+    background: rgba(15, 20, 17, 0.75); border-radius: 9px;
+    min-height: 54px; padding: 4px 5px; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .cal-cell.other { opacity: 0.35; }
+  .cal-cell.selected { background: var(--green-soft); box-shadow: inset 0 0 0 1.5px var(--green); }
+  .cal-cell .top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; }
+  .cal-cell .sun-num { color: #ff7a7a; }
+  .cal-cell .star { color: var(--gold); font-size: 10px; }
+  .cal-cell .lunar { text-align: right; font-size: 10.5px; color: var(--cyan); }
+  .cal-cell .note-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); display: inline-block; }
+
+  /* Menu list */
+  .menu-item {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--card); border-radius: 12px; padding: 13px 14px;
+    margin-bottom: 8px; cursor: pointer; font-size: 15.5px; font-weight: 600;
+  }
+  .menu-item span.left { display: flex; align-items: center; gap: 10px; }
+  .menu-item span.badge { color: var(--green); font-size: 12px; }
+
+  /* Logo gốc Chú Đăng */
+  .logo-box { text-align: center; padding: 10px 0 14px; }
+  .logo-box img {
+    max-width: 190px; width: 56%; height: auto;
+    display: inline-block; border-radius: 8px;
+  }
+
+  /* Thanh 5 icon đáy */
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    background: rgba(0, 0, 0, 0.94);
+    border-top: 1px solid rgba(22, 224, 91, 0.16);
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    max-width: 480px; margin: 0 auto;
+    padding: 6px 2px 8px;
+  }
+  .nav-btn {
+    background: transparent; border: none; color: #eef3f0;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 11px; cursor: pointer; padding: 2px 0;
+  }
+  .nav-btn svg { color: var(--green); }
+  .nav-btn.active { color: var(--green); font-weight: 700; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .note-item { border-bottom: 1px solid rgba(255,255,255,0.08); padding: 9px 0; }
+  .note-item:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+<div class="drum-bg" aria-hidden="true">
+  <svg viewBox="0 0 400 400">
+    <circle cx="200" cy="200" r="190" fill="none" stroke="#8a968e" stroke-width="2"/>
+    <circle cx="200" cy="200" r="162" fill="none" stroke="#8a968e" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <circle cx="200" cy="200" r="130" fill="none" stroke="#8a968e" stroke-width="2"/>
+    <circle cx="200" cy="200" r="95" fill="none" stroke="#8a968e" stroke-width="1.5"/>
+    <circle cx="200" cy="200" r="55" fill="none" stroke="#8a968e" stroke-width="2"/>
+    <g stroke="#8a968e" stroke-width="1.5">
+      <line x1="200" y1="10" x2="200" y2="390"/><line x1="10" y1="200" x2="390" y2="200"/>
+      <line x1="66" y1="66" x2="334" y2="334"/><line x1="334" y1="66" x2="66" y2="334"/>
+    </g>
+    <polygon points="200,145 215,185 258,185 223,210 236,252 200,226 164,252 177,210 142,185 185,185" fill="none" stroke="#8a968e" stroke-width="1.6"/>
+  </svg>
+</div>
+
+<div class="app">
+  <!-- HEADER -->
+  <header class="top-bar">
+    <button class="icon-btn" onclick="openView('notes')" title="Ghi chú" aria-label="Ghi chú">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+        <path d="M12 15l7-7 2 2-7 7-3 1 1-3z"/>
+      </svg>
+    </button>
+
+    <button class="month-pill" id="monthPill" onclick="openView('month')">1/2027</button>
+
+    <button class="weather-chip" onclick="openView('weather')" title="Thời tiết">
+      <div class="row">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17.5 19H7a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18.1 9.5a3.5 3.5 0 0 1-.6 9.5z"/>
+        </svg>
+        <span id="hdrTemp">19°C</span>
+      </div>
+      <div class="city" id="hdrCity">Hà Nội</div>
+    </button>
+  </header>
+
+  <!-- TRANG CHÍNH -->
+  <main class="home-view" id="view-home">
+    <div class="big-day" id="homeDay">1</div>
+    <div class="weekday" id="homeWeekday">THỨ SÁU</div>
+    <p class="quote" id="homeQuote">“Mỗi ngày mới là một trang giấy trắng để viết nên điều tử tế.” <em>(Chú Đăng)</em></p>
+
+    <div class="canchi-grid">
+      <div class="canchi-side">
+        <div class="lbl">Ngày</div>
+        <div class="val" id="ccDay">Canh Thìn</div>
+        <div class="sub" id="liveClock">15:31:00</div>
+      </div>
+      <div class="lunar-center">
+        <div class="day" id="lunarDay">24</div>
+        <div class="month" id="lunarMonth">11</div>
+      </div>
+      <div class="canchi-side">
+        <div class="lbl">Tháng</div>
+        <div class="val" id="ccMonth">Canh Tý</div>
+        <div class="sub" id="ccYear">Bính Ngọ</div>
+      </div>
+    </div>
+
+    <div class="gio-hd" id="gioHoangDao">★ Giờ Hoàng Đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi ★</div>
+  </main>
+
+  <!-- GHI CHÚ -->
+  <section class="sub-view" id="view-notes">
+    <div class="view-header">
+      <h2 class="view-title">DANH SÁCH GHI CHÚ</h2>
+      <button class="back-btn" onclick="openView('home')">Trang chính</button>
+    </div>
+    <div class="card">
+      <h3>Thêm / Sửa ghi chú</h3>
+      <div class="two-col" style="margin-bottom:8px;">
+        <select id="noteRepeat">
+          <option value="yearly">Lặp lại ở mọi năm</option>
+          <option value="once">Một lần</option>
+        </select>
+        <select id="noteCalType">
+          <option value="solar">Dương lịch</option>
+          <option value="lunar">Âm lịch</option>
+        </select>
+      </div>
+      <div class="two-col" style="margin-bottom:8px;">
+        <input type="number" id="noteDay" min="1" max="31" value="1" placeholder="Ngày" />
+        <input type="number" id="noteMonth" min="1" max="12" value="1" placeholder="Tháng" />
+      </div>
+      <textarea id="noteText" rows="3" placeholder="Nội dung ghi chú..." style="margin-bottom:8px;"></textarea>
+      <div class="row-flex">
+        <button class="btn" onclick="saveNote()">Lưu</button>
+        <button class="btn secondary" onclick="exportNotes()">Sao lưu JSON</button>
+        <button class="btn secondary" onclick="document.getElementById('importFile').click()">Khôi phục</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importNotes(event)" />
+      </div>
+    </div>
+    <div class="card" id="notesList"></div>
+  </section>
+
+  <!-- THỜI TIẾT -->
+  <section class="sub-view" id="view-weather">
+    <div class="view-header">
+      <h2 class="view-title">THỜI TIẾT</h2>
+      <button class="back-btn" onclick="openView('home')">Trang chính</button>
+    </div>
+    <div class="card">
+      <div class="row-flex" style="margin-bottom:8px;">
+        <input class="inline" id="cityInput" value="Hà Nội" placeholder="Nhập tỉnh/thành phố..." />
+        <button class="btn" onclick="searchWeather(document.getElementById('cityInput').value)">Tìm</button>
+      </div>
+      <select id="citySelect" onchange="searchWeather(this.value)">
+        <option value="Hà Nội">Hà Nội</option>
+        <option value="Cần Thơ">Cần Thơ</option>
+        <option value="Hồ Chí Minh">TP. Hồ Chí Minh</option>
+        <option value="Đà Nẵng">Đà Nẵng</option>
+        <option value="Hải Phòng">Hải Phòng</option>
+        <option value="Huế">Huế</option>
+        <option value="An Giang">An Giang</option>
+        <option value="Khánh Hòa">Khánh Hòa</option>
+        <option value="Lâm Đồng">Lâm Đồng</option>
+        <option value="Nghệ An">Nghệ An</option>
+      </select>
+    </div>
+    <div class="card" id="weatherResult">
+      <div class="muted">Đang tải dữ liệu thời tiết...</div>
+    </div>
+  </section>
+
+  <!-- CHI TIẾT -->
+  <section class="sub-view" id="view-detail">
+    <div class="view-header">
+      <h2 class="view-title">CHI TIẾT NGÀY</h2>
+      <div class="row-flex">
+        <button class="back-btn" onclick="shiftDay(-1)">&lt;</button>
+        <button class="back-btn" onclick="shiftDay(1)">&gt;</button>
+      </div>
+    </div>
+    <div class="card" id="detailContent"></div>
+  </section>
+
+  <!-- LỊCH THÁNG -->
+  <section class="sub-view" id="view-month">
+    <div class="cal-nav">
+      <button class="back-btn" onclick="shiftMonth(-1)">&lt;</button>
+      <h2 class="view-title" id="monthTitle">1/2027</h2>
+      <button class="back-btn" onclick="shiftMonth(1)">&gt;</button>
+    </div>
+    <div class="card" style="padding:8px;">
+      <div class="cal-grid" id="calDow"></div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+    <div class="card" id="monthSelectedInfo"></div>
+  </section>
+
+  <!-- ĐỔI NGÀY -->
+  <section class="sub-view" id="view-convert">
+    <div class="view-header">
+      <h2 class="view-title">ĐỔI NGÀY ÂM / DƯƠNG</h2>
+      <button class="back-btn" onclick="jumpToday()">Hôm nay</button>
+    </div>
+    <div class="card">
+      <h3>Dương lịch</h3>
+      <div class="row-flex">
+        <input type="number" id="convDay" min="1" max="31" value="1" class="inline" />
+        <input type="number" id="convMonth" min="1" max="12" value="1" class="inline" />
+        <input type="number" id="convYear" min="1900" max="2100" value="2027" class="inline" />
+        <button class="btn" onclick="convertSolarToLunar()">Đổi sang Âm</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Âm lịch</h3>
+      <div class="row-flex">
+        <input type="number" id="convLDay" min="1" max="30" value="24" class="inline" />
+        <input type="number" id="convLMonth" min="1" max="12" value="11" class="inline" />
+        <input type="number" id="convLYear" min="1900" max="2100" value="2026" class="inline" />
+        <label class="muted"><input type="checkbox" id="convLLeap" style="width:auto" /> Nhuận</label>
+        <button class="btn" onclick="convertLunarToSolar()">Đổi sang Dương</button>
+      </div>
+    </div>
+    <div class="card" id="convertResult"></div>
+  </section>
+
+  <!-- VĂN KHẤN -->
+  <section class="sub-view" id="view-vankhan">
+    <div class="view-header">
+      <h2 class="view-title">VĂN KHẤN</h2>
+      <button class="back-btn" onclick="openView('home')">Trang chính</button>
+    </div>
+    <input id="vkSearch" placeholder="Tìm bài văn khấn..." oninput="renderVanKhan()" style="margin-bottom:10px;" />
+    <div id="vkList"></div>
+    <div class="card" id="vkDetail" style="display:none;"></div>
+  </section>
+
+  <!-- MENU -->
+  <section class="sub-view" id="view-menu">
+    <div class="view-header">
+      <h2 class="view-title">MENU</h2>
+      <button class="back-btn" onclick="openView('home')">Trang chính</button>
+    </div>
+    <div id="menuList"></div>
+    <div class="card" id="menuSubBox" style="display:none;"></div>
+  </section>
+</div>
+
+<!-- THANH 5 ICON ĐÁY -->
+<nav class="bottom-nav" aria-label="Điều hướng chính">
+  <button class="nav-btn" data-view="menu" onclick="openView('menu')">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu</span>
+  </button>
+  <button class="nav-btn" data-view="detail" onclick="openView('detail')">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><polygon points="12,12 13.5,15 17,15.4 14.4,17.7 15.2,21 12,19.3 8.8,21 9.6,17.7 7,15.4 10.5,15"/></svg>
+    <span>Chi tiết</span>
+  </button>
+  <button class="nav-btn" data-view="month" onclick="openView('month')">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M7 14h2M11 14h2M15 14h2M7 18h2M11 18h2"/></svg>
+    <span>Lịch tháng</span>
+  </button>
+  <button class="nav-btn" data-view="convert" onclick="openView('convert')">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 0 1-15.5 6.36L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.36L21 8"/><path d="M3 21v-5h5M21 3v5h-5"/></svg>
+    <span>Đổi ngày</span>
+  </button>
+  <button class="nav-btn" data-view="vankhan" onclick="openView('vankhan')">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l-3-6a2 2 0 0 1 3-2l3 6"/><path d="M15 12l3-6a2 2 0 0 0-3-2l-3 6"/><path d="M6 12c0 5 3 8 6 8s6-3 6-8"/></svg>
+    <span>Văn khấn</span>
+  </button>
+</nav>
+
+<script>
+/* ================= VIETCALENDAR (HỒ NGỌC ĐỨC - UTC+7) ================= */
+const PI = Math.PI;
+function INT(d) { return Math.floor(d); }
+function jdFromDate(dd, mm, yy) {
+  let a = INT((14 - mm) / 12);
+  let y = yy + 4800 - a;
+  let m = mm + 12 * a - 3;
+  let jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - INT(y / 100) + INT(y / 400) - 32045;
+  if (jd < 2299161) jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - 32083;
+  return jd;
+}
+function jdToDate(jd) {
+  let a, b, c;
+  if (jd > 2299160) {
+    a = jd + 32044; b = INT((4 * a + 3) / 146097); c = a - INT((b * 146097) / 4);
+  } else { b = 0; c = jd + 32082; }
+  let d = INT((4 * c + 3) / 1461);
+  let e = c - INT((1461 * d) / 4);
+  let m = INT((5 * e + 2) / 153);
+  let day = e - INT((153 * m + 2) / 5) + 1;
+  let month = m + 3 - 12 * INT(m / 10);
+  let year = b * 100 + d - 4800 + INT(m / 10);
+  return [day, month, year];
+}
+function getNewMoonDay(k, timeZone) {
+  let T = k / 1236.85, T2 = T * T, T3 = T2 * T, dr = PI / 180;
+  let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+  Jd1 += 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+  let M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+  let Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+  let F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+  let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+  C1 -= 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr);
+  C1 -= 0.0004 * Math.sin(dr * 3 * Mpr);
+  C1 += 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+  C1 -= 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+  C1 -= 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+  C1 += 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (M + 2 * Mpr));
+  let deltat = T < -11
+    ? 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.0000081 * T * T3
+    : -0.000278 + 0.000265 * T + 0.000262 * T2;
+  return INT(Jd1 + C1 - deltat + 0.5 + timeZone / 24);
+}
+function getSunLongitude(dayNumber, timeZone) {
+  let T = (dayNumber - 0.5 - timeZone / 24 - 2451545.0) / 36525;
+  let T2 = T * T, dr = PI / 180;
+  let M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+  let L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+  let DL = (1.91460 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+  DL += (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+  let L = (L0 + DL) * dr - PI * INT((L0 + DL) / 360);
+  return INT(L / PI * 6);
+}
+function getLunarMonth11(yy, timeZone) {
+  let off = jdFromDate(31, 12, yy) - 2415021;
+  let k = INT(off / 29.530588853);
+  let nm = getNewMoonDay(k, timeZone);
+  if (getSunLongitude(nm, timeZone) >= 9) nm = getNewMoonDay(k - 1, timeZone);
+  return nm;
+}
+function getLeapMonthOffset(a11, timeZone) {
+  let k = INT((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+  let last = 0, i = 1, arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+  do { last = arc; i++; arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone); }
+  while (arc != last && i < 14);
+  return i - 1;
+}
+function convertSolar2Lunar(dd, mm, yy, timeZone = 7) {
+  let dayNumber = jdFromDate(dd, mm, yy);
+  let k = INT((dayNumber - 2415021.076998695) / 29.530588853);
+  let monthStart = getNewMoonDay(k + 1, timeZone);
+  if (monthStart > dayNumber) monthStart = getNewMoonDay(k, timeZone);
+  let a11 = getLunarMonth11(yy, timeZone);
+  let b11 = a11, lunarYear;
+  if (a11 >= monthStart) {
+    lunarYear = yy; a11 = getLunarMonth11(yy - 1, timeZone);
+  } else {
+    lunarYear = yy + 1; b11 = getLunarMonth11(yy + 1, timeZone);
+  }
+  let lunarDay = dayNumber - monthStart + 1;
+  let diff = INT((monthStart - a11) / 29);
+  let lunarLeap = 0, lunarMonth = diff + 11;
+  if (b11 - a11 > 365) {
+    let leapMonthDiff = getLeapMonthOffset(a11, timeZone);
+    if (diff >= leapMonthDiff) {
+      lunarMonth = diff + 10;
+      if (diff == leapMonthDiff) lunarLeap = 1;
+    }
+  }
+  if (lunarMonth > 12) lunarMonth -= 12;
+  if (lunarMonth >= 11 && diff < 4) lunarYear -= 1;
+  return [lunarDay, lunarMonth, lunarYear, lunarLeap];
+}
+function convertLunar2Solar(lunarDay, lunarMonth, lunarYear, lunarLeap, timeZone = 7) {
+  let a11, b11;
+  if (lunarMonth < 11) {
+    a11 = getLunarMonth11(lunarYear - 1, timeZone);
+    b11 = getLunarMonth11(lunarYear, timeZone);
+  } else {
+    a11 = getLunarMonth11(lunarYear, timeZone);
+    b11 = getLunarMonth11(lunarYear + 1, timeZone);
+  }
+  let k = INT(0.5 + (a11 - 2415021.076998695) / 29.530588853);
+  let off = lunarMonth - 11;
+  if (off < 0) off += 12;
+  if (b11 - a11 > 365) {
+    let leapOff = getLeapMonthOffset(a11, timeZone);
+    let leapMonth = leapOff - 2;
+    if (leapMonth < 0) leapMonth += 12;
+    if (lunarLeap != 0 && lunarMonth != leapMonth) return [0, 0, 0];
+    else if (lunarLeap != 0 || off >= leapOff) off += 1;
+  }
+  let monthStart = getNewMoonDay(k + off, timeZone);
+  return jdToDate(monthStart + lunarDay - 1);
+}
+
+/* ================= CAN CHI, TIẾT KHÍ, GIỜ HOÀNG ĐẠO ================= */
+const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
+const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+const GIO_HD_TABLE = [
+  "Tý, Sửu, Mão, Ngọ, Thân, Dậu",
+  "Dần, Mão, Tỵ, Thân, Tuất, Hợi",
+  "Tý, Dần, Mão, Ngọ, Mùi, Dậu",
+  "Tý, Sửu, Mão, Ngọ, Thân, Dậu",
+  "Dần, Thìn, Tỵ, Thân, Dậu, Hợi",
+  "Sửu, Thìn, Ngọ, Mùi, Tuất, Hợi"
+];
+const TIET_KHI = [
+  "Tiểu Hàn", "Đại Hàn", "Lập Xuân", "Vũ Thủy", "Kinh Trập", "Xuân Phân",
+  "Thanh Minh", "Cốc Vũ", "Lập Hạ", "Tiểu Mãn", "Mang Chủng", "Hạ Chí",
+  "Tiểu Thử", "Đại Thử", "Lập Thu", "Xử Thử", "Bạch Lộ", "Thu Phân",
+  "Hàn Lộ", "Sương降", "Lập Đông", "Tiểu Tuyết", "Đại Tuyết", "Đông Chí"
+].map(s => s.replace("降", "Giáng"));
+
+function getCanChi(d, m, y) {
+  const jd = jdFromDate(d, m, y);
+  const [ld, lm, ly] = convertSolar2Lunar(d, m, y, 7);
+  const dayCC = `${CAN[(jd + 9) % 10]} ${CHI[(jd + 1) % 12]}`;
+  const monthCan = CAN[(ly * 12 + lm + 3) % 10];
+  const monthChi = CHI[(lm + 1) % 12];
+  const yearCC = `${CAN[(ly + 6) % 10]} ${CHI[(ly + 8) % 12]}`;
+  const sunLong = getSunLongitude(jd, 7);
+  const tietKhi = TIET_KHI[sunLong % 24] || "Đông Chí";
+  const gioHD = GIO_HD_TABLE[(jd + 1) % 12 % 6];
+  return { jd, ld, lm, ly, dayCC, monthCC: `${monthCan} ${monthChi}`, yearCC, tietKhi, gioHD };
+}
+
+/* ================= DỮ LIỆU VĂN KHẤN & MENU ================= */
+const VAN_KHAN = [
+  { group: "Tết Nguyên Đán", title: "Văn khấn ông Táo lên chầu Trời (23 tháng chạp)", body: "Nam mô A di Đà Phật! (3 lần)\nCon lạy chín phương Trời, mười phương Chư Phật... Hôm nay ngày 23 tháng Chạp, tín chủ chúng con thành tâm sắm lễ tiễn Táo quân chầu Trời." },
+  { group: "Tết Nguyên Đán", title: "Giao thừa ngoài trời", body: "Nam mô A di Đà Phật! (3 lần)\nKính lạy Đức Đương Lai Hạ Sinh Di Lặc Tôn Phật... Khoảnh khắc giao niên, kính chúc gia đạo bình an, vạn sự hanh thông." },
+  { group: "Mồng Một & Rằm", title: "Văn khấn Gia tiên", body: "Nam mô A di Đà Phật! (3 lần)\nKính lạy Tổ tiên nội ngoại họ... Hôm nay ngày mùng Một/Rằm, con cháu dâng nén tâm hương kính cáo." },
+  { group: "Nghi lễ vòng đời", title: "Văn khấn lễ khai trương cửa hàng", body: "Nam mô A di Đà Phật! (3 lần)\nKính lạy Hoàng Thiên Hậu Thổ chư vị Tôn thần... Hôm nay ngày lành tháng tốt, khai trương mở hàng cầu tài lộc dồi dào." },
+  { group: "Thần linh tại gia", title: "Văn khấn Thần Tài", body: "Nam mô A di Đà Phật! (3 lần)\nKính lạy Tiền Hậu Địa chủ Tài thần... Cúi xin phù hộ độ trì cho gia chủ buôn may bán đắt." }
+];
+
+const MENU_ITEMS = [
+  { id: "tuvinam", title: "Tử vi Vận mệnh 2027", badge: "Mới", desc: "Tra cứu vận trình năm Đinh Mùi / Bính Ngọ theo tuổi nạp âm." },
+  { id: "flip", title: "Chọn kiểu lật trang", badge: "", desc: "Tùy chỉnh độ mờ hoa văn trống đồng (10% - 30%)." },
+  { id: "meo", title: "Mẹo vặt cuộc sống", badge: "", desc: "Mẹo bảo quản đồ gỗ, kim loại, giữ sức khỏe giao mùa." },
+  { id: "biorhythm", title: "Nhịp sinh học", badge: "", desc: "Biểu đồ Thể lực - Trí tuệ - Tình cảm theo ngày sinh." },
+  { id: "xuathanh", title: "Lịch xuất hành", badge: "", desc: "Khung giờ và hướng Hỷ Thần, Tài Thần theo ngày." },
+  { id: "zodiac", title: "12 Cung Hoàng Đạo", badge: "", desc: "Tổng quan tính cách và lưu ý từng cung." },
+  { id: "tuvitron", title: "Tử vi trọn đời", badge: "", desc: "Gợi ý tra cứu Can Chi 60 hoa giáp." },
+  { id: "weather", title: "Thời tiết", badge: "", desc: "Mở trang dự báo thời tiết theo tỉnh thành." },
+  { id: "share", title: "Chia sẻ", badge: "", desc: "Sao chép liên kết ứng dụng Lịch Vạn Niên Chú Đăng." },
+  { id: "custom", title: "Tùy chỉnh", badge: "", desc: "Đặt lại ngày hôm nay và dữ liệu lưu trữ." },
+  { id: "info", title: "Thông tin", badge: "V_1", desc: "INFO_LOGO" }
+];
+
+const QUOTES = [
+  ["Đừng dời công việc của ngày hôm nay sang ngày mai.", "Sukhomlinsky - Ý"],
+  ["Giữ tâm an nhiên giữa biến động là gốc của phúc lộc.", "Chú Đăng"],
+  ["Tích tiểu thành đại, bền bỉ từng ngày ắt thành công.", "Danh ngôn"]
+];
+
+/* ================= TRẠNG THÁI & ĐIỀU HƯỚNG ================= */
+let currentDate = new Date(2027, 0, 1); // Khởi đầu 1/1/2027; bấm Hôm nay để về máy
+let monthCursor = new Date(2027, 0, 1);
+let selectedCalDate = new Date(2027, 0, 1);
+
+function openView(name) {
+  document.querySelectorAll(".sub-view").forEach(v => v.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+  const home = document.getElementById("view-home");
+  if (name === "home") {
+    home.classList.remove("hidden");
+  } else {
+    home.classList.add("hidden");
+    const target = document.getElementById("view-" + name);
+    if (target) target.classList.add("active");
+  }
+  if (name === "detail") renderDetail();
+  if (name === "month") renderMonth();
+  if (name === "notes") renderNotes();
+  if (name === "vankhan") renderVanKhan();
+  if (name === "menu") renderMenu();
+  if (name === "convert") syncConvertInputs();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderHome() {
+  const d = currentDate.getDate(), m = currentDate.getMonth() + 1, y = currentDate.getFullYear();
+  const dow = currentDate.getDay();
+  const weekdays = ["CHỦ NHẬT", "THỨ HAI", "THỨ BA", "THỨ TƯ", "THỨ NĂM", "THỨ SÁU", "THỨ BẢY"];
+  const info = getCanChi(d, m, y);
+  const q = QUOTES[(info.jd) % QUOTES.length];
+
+  document.getElementById("monthPill").textContent = `${m}/${y}`;
+  document.getElementById("homeDay").textContent = d;
+  document.getElementById("homeWeekday").textContent = weekdays[dow];
+  document.getElementById("homeQuote").innerHTML = `“${q[0]}” <em>(${q[1]})</em>`;
+  document.getElementById("ccDay").textContent = info.dayCC;
+  document.getElementById("ccMonth").textContent = info.monthCC;
+  document.getElementById("ccYear").textContent = info.yearCC;
+  document.getElementById("lunarDay").textContent = info.ld;
+  document.getElementById("lunarMonth").textContent = info.lm;
+  document.getElementById("gioHoangDao").textContent = `★ Giờ Hoàng Đạo: ${info.gioHD} ★`;
+}
+
+function shiftDay(delta) {
+  currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate() + delta);
+  monthCursor = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+  selectedCalDate = new Date(currentDate);
+  renderHome();
+  renderDetail();
+}
+
+function jumpToday() {
+  const now = new Date();
+  currentDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  monthCursor = new Date(now.getFullYear(), now.getMonth(), 1);
+  selectedCalDate = new Date(currentDate);
+  renderHome();
+  syncConvertInputs();
+  convertSolarToLunar();
+}
+
+function renderDetail() {
+  const d = currentDate.getDate(), m = currentDate.getMonth() + 1, y = currentDate.getFullYear();
+  const info = getCanChi(d, m, y);
+  document.getElementById("detailContent").innerHTML = `
+    <h3>${d}/${m}/${y}</h3>
+    <p><strong>Âm lịch:</strong> ${info.ld}/${info.lm}/${info.ly}${info.lunarLeap ? " (Nhuận)" : ""}</p>
+    <p><strong>Can Chi:</strong> Ngày ${info.dayCC} - Tháng ${info.monthCC} - Năm ${info.yearCC}</p>
+    <p><strong>Tiết khí:</strong> ${info.tietKhi}</p>
+    <p><strong>Giờ Hoàng Đạo:</strong> ${info.gioHD}</p>
+    <p><strong>Hướng xuất hành:</strong> Hỷ Thần (Tây Bắc), Tài Thần (Tây Nam)</p>
+    <p><strong>Trực & Sao:</strong> Tham khảo lịch vạn niên truyền thống; nên cân nhắc công việc phù hợp thực tế.</p>
+    <div class="logo-box"><img src="logo-chu-dang.jpg" alt="Logo Chú Đăng" onerror="this.style.display='none'" /></div>
+  `;
+}
+
+function renderMonth() {
+  const y = monthCursor.getFullYear(), m = monthCursor.getMonth();
+  document.getElementById("monthTitle").textContent = `${m + 1}/${y}`;
+  const dows = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
+  document.getElementById("calDow").innerHTML = dows.map((t, i) => `<div class="cal-dow ${i===6?'sun':''}">${t}</div>`).join("");
+
+  const first = new Date(y, m, 1);
+  const offset = (first.getDay() + 6) % 7;
+  const start = new Date(y, m, 1 - offset);
+  const notes = loadNotes();
+  let html = "";
+
+  for (let i = 0; i < 42; i++) {
+    const cellDate = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    const dd = cellDate.getDate(), mm = cellDate.getMonth() + 1, yy = cellDate.getFullYear();
+    const info = getCanChi(dd, mm, yy);
+    const isOther = cellDate.getMonth() !== m;
+    const isSel = cellDate.toDateString() === selectedCalDate.toDateString();
+    const isSun = cellDate.getDay() === 0;
+    const hasNote = notes.some(n => Number(n.day) === dd && Number(n.month) === mm);
+    html += `
+      <div class="cal-cell ${isOther?'other':''} ${isSel?'selected':''}" onclick="selectCalDay(${yy},${mm},${dd})">
+        <div class="top"><span class="${isSun?'sun-num':''}">${dd}</span><span class="star">${info.ld===1||info.ld===15?'★':'☆'}</span></div>
+        <div class="lunar">${info.ld===1?info.ld+'/'+info.lm:info.ld} ${hasNote?'<span class="note-dot"></span>':''}</div>
+      </div>`;
+  }
+  document.getElementById("calGrid").innerHTML = html;
+  renderMonthSelected();
+}
+
+function selectCalDay(y, m, d) {
+  selectedCalDate = new Date(y, m - 1, d);
+  currentDate = new Date(selectedCalDate);
+  renderHome();
+  renderMonth();
+}
+
+function shiftMonth(delta) {
+  monthCursor = new Date(monthCursor.getFullYear(), monthCursor.getMonth() + delta, 1);
+  renderMonth();
+}
+
+function renderMonthSelected() {
+  const d = selectedCalDate.getDate(), m = selectedCalDate.getMonth() + 1, y = selectedCalDate.getFullYear();
+  const info = getCanChi(d, m, y);
+  document.getElementById("monthSelectedInfo").innerHTML = `
+    <h3>${d}/${m}/${y}</h3>
+    <p><strong>Âm lịch:</strong> ${info.ld} - ${info.lm} - ${info.ly}</p>
+    <p class="muted">Ngày ${info.dayCC} - tháng ${info.monthCC} - năm ${info.yearCC}</p>
+  `;
+}
+
+function syncConvertInputs() {
+  const info = getCanChi(currentDate.getDate(), currentDate.getMonth() + 1, currentDate.getFullYear());
+  convDay.value = currentDate.getDate();
+  convMonth.value = currentDate.getMonth() + 1;
+  convYear.value = currentDate.getFullYear();
+  convLDay.value = info.ld;
+  convLMonth.value = info.lm;
+  convLYear.value = info.ly;
+  convertSolarToLunar();
+}
+
+function convertSolarToLunar() {
+  const d = +convDay.value, m = +convMonth.value, y = +convYear.value;
+  const info = getCanChi(d, m, y);
+  convertResult.innerHTML = `<strong>${d}/${m}/${y}</strong> → Âm lịch: <strong>${info.ld}/${info.lm}/${info.ly}</strong> (${info.dayCC} - ${info.monthCC} - ${info.yearCC})`;
+}
+
+function convertLunarToSolar() {
+  const [d, m, y] = convertLunar2Solar(+convLDay.value, +convLMonth.value, +convLYear.value, convLLeap.checked ? 1 : 0, 7);
+  if (!d) { convertResult.innerHTML = "Ngày âm không hợp lệ."; return; }
+  const info = getCanChi(d, m, y);
+  convertResult.innerHTML = `Âm lịch → Dương lịch: <strong>${d}/${m}/${y}</strong> (${info.dayCC} - ${info.monthCC} - ${info.yearCC})`;
+}
+
+/* ================= GHI CHÚ ================= */
+function loadNotes() {
+  try { return JSON.parse(localStorage.getItem("cd_notes_v1") || "[]"); } catch { return []; }
+}
+function saveNotesArr(arr) { localStorage.setItem("cd_notes_v1", JSON.stringify(arr)); }
+function saveNote() {
+  const text = noteText.value.trim();
+  if (!text) return;
+  const notes = loadNotes();
+  notes.unshift({
+    id: Date.now(),
+    repeat: noteRepeat.value,
+    calType: noteCalType.value,
+    day: +noteDay.value || 1,
+    month: +noteMonth.value || 1,
+    text
+  });
+  saveNotesArr(notes);
+  noteText.value = "";
+  renderNotes();
+}
+function deleteNote(id) {
+  saveNotesArr(loadNotes().filter(n => n.id !== id));
+  renderNotes();
+}
+function renderNotes() {
+  const notes = loadNotes();
+  notesList.innerHTML = notes.length ? notes.map(n => `
+    <div class="note-item">
+      <div class="row-flex" style="justify-content:space-between;">
+        <strong>${n.day}/${n.month} (${n.calType === "lunar" ? "Âm lịch" : "Dương lịch"})</strong>
+        <button class="btn danger" style="padding:4px 9px;font-size:12px" onclick="deleteNote(${n.id})">Xóa</button>
+      </div>
+      <div style="margin-top:4px">${n.text}</div>
+    </div>
+  `).join("") : `<div class="muted">Chưa có ghi chú nào.</div>`;
+}
+function exportNotes() {
+  const blob = new Blob([JSON.stringify(loadNotes(), null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ghi-chu-chu-dang.json";
+  a.click();
+}
+function importNotes(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (Array.isArray(data)) { saveNotesArr(data); renderNotes(); }
+    } catch {}
+  };
+  reader.readAsText(file);
+}
+
+/* ================= THỜI TIẾT (OPEN-METEO MIỄN PHÍ) ================= */
+async function searchWeather(cityName) {
+  const q = (cityName || "Hà Nội").trim();
+  weatherResult.innerHTML = `<div class="muted">Đang cập nhật thời tiết ${q}...</div>`;
+  try {
+    const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=vi&format=json`);
+    const geo = await geoRes.json();
+    if (!geo.results || !geo.results.length) throw new Error("Không tìm thấy");
+    const place = geo.results[0];
+    const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,visibility&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FBangkok`);
+    const w = await wRes.json();
+    const temp = Math.round(w.current.temperature_2m);
+    const hum = w.current.relative_humidity_2m;
+    const vis = ((w.current.visibility || 10000) / 1000).toFixed(0);
+    hdrTemp.textContent = `${temp}°C`;
+    hdrCity.textContent = place.name;
+
+    let forecastHtml = "";
+    (w.daily.time || []).slice(0, 5).forEach((dt, i) => {
+      forecastHtml += `<div class="note-item">${dt} — <strong>${Math.round(w.daily.temperature_2m_min[i])}°C - ${Math.round(w.daily.temperature_2m_max[i])}°C</strong></div>`;
+    });
+    weatherResult.innerHTML = `
+      <h3>${place.name}, ${place.country_code || "VN"}</h3>
+      <div style="font-size:28px;font-weight:700;color:var(--green)">${temp}°C</div>
+      <div class="two-col" style="margin:8px 0">
+        <div>Độ ẩm: <strong>${hum}%</strong></div>
+        <div>Tầm nhìn: <strong>${vis} km</strong></div>
+      </div>
+      <h3>Dự báo 5 ngày</h3>
+      ${forecastHtml}
+    `;
+  } catch {
+    weatherResult.innerHTML = `<div class="muted">Không lấy được dữ liệu trực tiếp (kiểm tra mạng). Đang hiển thị mặc định 19°C Hà Nội.</div>`;
+  }
+}
+
+/* ================= VĂN KHẤN & MENU ================= */
+function renderVanKhan() {
+  const kw = (vkSearch.value || "").toLowerCase();
+  const list = VAN_KHAN.filter(x => x.title.toLowerCase().includes(kw) || x.group.toLowerCase().includes(kw));
+  vkList.innerHTML = list.map((x, idx) => `
+    <div class="menu-item" onclick="showVanKhan(${idx})">
+      <span class="left">📜 ${x.title}</span>
+      <span class="badge">${x.group}</span>
+    </div>
+  `).join("");
+}
+function showVanKhan(idx) {
+  const item = VAN_KHAN[idx];
+  vkDetail.style.display = "block";
+  vkDetail.innerHTML = `<h3>${item.title}</h3><p style="white-space:pre-line;line-height:1.6">${item.body}</p>`;
+}
+
+function renderMenu() {
+  menuList.innerHTML = MENU_ITEMS.map((m, i) => `
+    <div class="menu-item" onclick="openMenuItem(${i})">
+      <span class="left">${m.title}</span>
+      <span class="badge">${m.badge || "›"}</span>
+    </div>
+  `).join("");
+}
+function openMenuItem(i) {
+  const m = MENU_ITEMS[i];
+  if (m.id === "weather") { openView("weather"); return; }
+  const box = document.getElementById("menuSubBox");
+  box.style.display = "block";
+  if (m.desc === "INFO_LOGO") {
+    box.innerHTML = `
+      <div class="logo-box"><img src="logo-chu-dang.jpg" alt="Logo Chú Đăng" onerror="this.style.display='none'" /></div>
+      <p><strong>Phiên bản:</strong> V_1</p>
+      <p><strong>Email:</strong> wolfart.vn@gmail.com</p>
+      <p><strong>Liên hệ:</strong> 0939.680.685 (Chú Đăng)</p>
+    `;
+  } else {
+    box.innerHTML = `<h3>${m.title}</h3><p>${m.desc}</p>`;
+  }
+}
+
+/* ĐỒNG HỒ THỜI GIAN THỰC */
+function tickClock() {
+  const now = new Date();
+  const pad = n => String(n).padStart(2, "0");
+  liveClock.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+}
+
+renderHome();
+openView("home");
+tickClock();
+setInterval(tickClock, 1000);
+searchWeather("Hà Nội");
+</script>
+</body>
+</html>
