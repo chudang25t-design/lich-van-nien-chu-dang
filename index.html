@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="theme-color" content="#000000" />
 <title>Lịch Vạn Niên - Chú Đăng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #000000;
@@ -98,10 +101,23 @@
     text-shadow: 0 3px 16px rgba(0,0,0,0.92);
   }
   .quote {
-    font-size: 16.5px; line-height: 1.42; color: var(--green); max-width: 98%;
-    margin: 0 auto 10px; font-weight: 600; text-shadow: 0 2px 12px rgba(0,0,0,0.95);
+    font-family: "Dancing Script", "Caveat", cursive;
+    font-size: clamp(22px, 6.2vw, 27px);
+    line-height: 1.32;
+    letter-spacing: 0.2px;
+    color: var(--green);
+    max-width: 98%;
+    margin: 0 auto 10px;
+    font-weight: 500;
+    text-shadow: 0 2px 14px rgba(0,0,0,0.98), 0 0 2px rgba(0,0,0,0.9);
   }
-  .quote em { color: var(--green); font-style: italic; font-weight: 500; }
+  .quote em {
+    font-family: "Dancing Script", "Caveat", cursive;
+    color: var(--gold);
+    font-style: normal;
+    font-weight: 500;
+    font-size: 0.92em;
+  }
   .canchi-grid {
     width: 100%; display: grid; grid-template-columns: 1fr 112px 1fr;
     align-items: center; gap: 4px; margin-top: 2px;
@@ -265,6 +281,49 @@
   .zodiac-essay-title { text-align: center; color: var(--cyan); font-size: 30px; font-weight: 800; margin: 4px 0 6px; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
   .zodiac-essay-sub { text-align: center; color: var(--gold); font-size: 19px; font-weight: 700; margin-bottom: 16px; }
   .zodiac-essay-body p { margin: 0 0 14px; font-size: 17px; line-height: 1.58; text-align: left; color: #f4f7f5; }
+
+  .vk-modal {
+    position: fixed; inset: 0; z-index: 90;
+    background: #000000;
+    display: none; flex-direction: column; padding: 12px;
+    overflow: hidden;
+  }
+  .vk-modal.show { display: flex; }
+  .vk-modal-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center; pointer-events: none;
+    filter: grayscale(100%) brightness(1.75) contrast(1.45);
+    z-index: 0;
+  }
+  .vk-modal::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background: radial-gradient(circle at center, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.72) 100%);
+  }
+  .vk-modal-sheet {
+    position: relative; z-index: 2;
+    flex: 1; overflow-y: auto; max-width: 460px; width: 100%; margin: 0 auto;
+    background: rgba(6, 12, 9, 0.78); backdrop-filter: blur(2px);
+    color: #f3f6f4; border-radius: 14px; padding: 18px 18px 28px;
+    border: 2.5px solid rgba(22, 224, 91, 0.75);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.82);
+  }
+  .vk-modal-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    position: sticky; top: 0; z-index: 3;
+    background: rgba(6, 12, 9, 0.92); padding: 4px 0 12px; margin-bottom: 10px;
+    border-bottom: 1px solid rgba(22, 224, 91, 0.25);
+  }
+  .vk-modal-top button {
+    border: none; border-radius: 8px; padding: 8px 13px;
+    font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+  .vk-modal-title {
+    color: var(--green); font-size: 21px; font-weight: 800;
+    margin: 0 0 4px; line-height: 1.3;
+  }
+  .vk-modal-body {
+    font-size: 16.5px; line-height: 1.72; white-space: pre-line; color: #f4f7f5;
+  }
 
   .toast {
     position: fixed; left: 50%; bottom: 88px; transform: translateX(-50%); z-index: 60;
@@ -486,6 +545,17 @@
       <button type="button" id="btnEssaySwitch" style="background:#16e05b;color:#000;">Xem tình yêu</button>
     </div>
     <div id="zodiacEssayContent"></div>
+  </div>
+</div>
+
+<div class="vk-modal" id="vkModal" aria-hidden="true">
+  <img class="vk-modal-bg" src="trong-dong.jpg" alt="" onerror="this.style.display='none'" />
+  <div class="vk-modal-sheet">
+    <div class="vk-modal-top">
+      <button type="button" id="btnVkModalBack" style="background:#1b36b8;color:#fff;">← Quay lại</button>
+      <button type="button" id="btnVkModalCopy" style="background:#16e05b;color:#000;">Sao chép</button>
+    </div>
+    <div id="vkModalContent"></div>
   </div>
 </div>
 
@@ -1382,21 +1452,30 @@ function renderVanKhan() {
   $("vkList").innerHTML = html;
   $("vkList").querySelectorAll("[data-vk]").forEach(el => el.addEventListener("click", () => {
     const item = filtered[+el.dataset.vk];
-    const det = $("vkDetail");
-    if (!det) return;
-    det.style.display = "block";
+    const modal = $("vkModal");
+    const content = $("vkModalContent");
+    if (!modal || !content) return;
     const metaHtml = `
       ${item.leVat ? `<div class="vk-meta-box"><strong>Lễ vật chuẩn bị:</strong> ${item.leVat}</div>` : ""}
       ${item.nghiThuc ? `<div class="vk-meta-box"><strong>Nghi thức:</strong> ${item.nghiThuc}</div>` : ""}
     `;
-    det.innerHTML = `<h3>${item.t}</h3><p class="muted" style="margin-top:-4px;margin-bottom:8px;">Nhóm: ${item.g}</p>${metaHtml}<p style="line-height:1.65;white-space:pre-line;">${item.b}</p><div class="row-flex" style="margin-top:10px;"><button class="btn" type="button" id="btnCopyVk">Sao chép</button><button class="btn secondary" type="button" id="btnCloseVk">Đóng</button></div>`;
-    $("btnCopyVk")?.addEventListener("click", () => {
-      const copyText = [item.t, item.leVat ? `Lễ vật: ${item.leVat}` : "", item.nghiThuc ? `Nghi thức: ${item.nghiThuc}` : "", item.b].filter(Boolean).join("\n\n");
-      navigator.clipboard?.writeText(copyText).catch(() => {});
-      showToast("Đã sao chép bài văn khấn");
-    });
-    $("btnCloseVk")?.addEventListener("click", () => { det.style.display = "none"; });
-    det.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    content.innerHTML = `
+      <div class="vk-modal-title">${item.t}</div>
+      <p class="muted" style="margin:0 0 12px;">Nhóm: ${item.g}</p>
+      ${metaHtml}
+      <div class="vk-modal-body">${item.b}</div>
+    `;
+    const copyText = [item.t, item.leVat ? `Lễ vật: ${item.leVat}` : "", item.nghiThuc ? `Nghi thức: ${item.nghiThuc}` : "", item.b].filter(Boolean).join("\n\n");
+    const copyBtn = $("btnVkModalCopy");
+    if (copyBtn) {
+      copyBtn.onclick = () => {
+        navigator.clipboard?.writeText(copyText).catch(() => {});
+        showToast("Đã sao chép bài văn khấn");
+      };
+    }
+    modal.classList.add("show");
+    modal.setAttribute("aria-hidden", "false");
+    modal.querySelector(".vk-modal-sheet")?.scrollTo({ top: 0, behavior: "instant" });
   }));
 }
 
@@ -1606,9 +1685,20 @@ $("btnJumpToday")?.addEventListener("click", () => {
   if ($("convYear")) $("convYear").value = n.getFullYear();
 });
 $("vkSearch")?.addEventListener("input", () => { if ($("vkDetail")) $("vkDetail").style.display = "none"; renderVanKhan(); });
+$("btnVkModalBack")?.addEventListener("click", () => {
+  $("vkModal")?.classList.remove("show");
+  $("vkModal")?.setAttribute("aria-hidden", "true");
+});
 $("btnEssayBack")?.addEventListener("click", () => $("zodiacEssayModal")?.classList.remove("show"));
 $("btnEssaySwitch")?.addEventListener("click", () => openZodiacEssay(selectedZodiacId, zodiacEssayMode === "love" ? "traits" : "love"));
 $("btnCancelExit")?.addEventListener("click", () => $("exitModal")?.classList.remove("show"));
+
+window.addEventListener("keydown", e => {
+  if (e.key === "Escape" && $("vkModal")?.classList.contains("show")) {
+    $("vkModal").classList.remove("show");
+    $("vkModal").setAttribute("aria-hidden", "true");
+  }
+});
 
 history.pushState({ app: "lich" }, "");
 window.addEventListener("popstate", () => {
