@@ -64,11 +64,29 @@
   .weather-chip .city { font-size: 12px; color: #e2ebe5; font-weight: 500; }
   .weather-chip .city.hidden { display: none; }
 
+  .home-stage {
+    width: 100%; flex: 1; display: flex; flex-direction: column;
+    perspective: 1100px; touch-action: pan-y; position: relative; overflow: hidden;
+  }
+  .home-stage.hidden { display: none; }
   .home-view {
     flex: 1; display: flex; flex-direction: column; align-items: center;
     justify-content: space-between; padding: 2px 12px 14px; text-align: center;
+    transform-style: preserve-3d; backface-visibility: hidden;
+    will-change: transform, opacity;
+    transition: transform 0.34s cubic-bezier(0.22, 0.8, 0.36, 1), opacity 0.28s ease;
   }
-  .home-view.hidden { display: none; }
+  .home-view.flip-out-next { transform: translateX(-100%) rotateY(-28deg); opacity: 0.15; }
+  .home-view.flip-out-prev { transform: translateX(100%) rotateY(28deg); opacity: 0.15; }
+  .home-view.cube-in-next { transform-origin: right center; transform: rotateY(-90deg) scale(0.92); opacity: 0.2; }
+  .home-view.cube-in-prev { transform-origin: left center; transform: rotateY(90deg) scale(0.92); opacity: 0.2; }
+  .home-view.cube-out-next { transform-origin: left center; transform: rotateY(90deg); opacity: 0.1; }
+  .home-view.cube-out-prev { transform-origin: right center; transform: rotateY(-90deg); opacity: 0.1; }
+  .home-view.flip-v-next { transform-origin: center top; transform: rotateX(85deg); opacity: 0.15; }
+  .home-view.flip-v-prev { transform-origin: center bottom; transform: rotateX(-85deg); opacity: 0.15; }
+  .home-view.flip-h-next { transform-origin: left center; transform: rotateY(-120deg); opacity: 0.1; }
+  .home-view.flip-h-prev { transform-origin: right center; transform: rotateY(120deg); opacity: 0.1; }
+
   .big-day {
     font-family: Georgia, "Times New Roman", serif; font-size: clamp(174px, 48vw, 240px);
     line-height: 0.88; font-weight: 700; color: var(--green); margin-top: 2px;
@@ -103,10 +121,10 @@
     text-shadow: 0 2px 10px rgba(0,0,0,0.98);
   }
   .gio-hd.hidden { display: none; }
-  .home-actions { display: flex; gap: 8px; justify-content: center; margin-top: 4px; }
+  .home-actions { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 4px; }
   .today-btn {
     background: rgba(22,224,91,0.18); color: var(--green); border: 1px solid rgba(22,224,91,0.5);
-    border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
   }
   .today-btn.hidden { display: none; }
 
@@ -155,7 +173,6 @@
   }
   .pref-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .pref-label { color: var(--cyan); font-size: 15px; font-weight: 700; line-height: 1.35; }
-  .pref-sub { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
   .pref-controls { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
   .pref-controls select, .pref-controls input[type="time"] {
     width: auto; flex: 1; min-width: 130px; background: #e8ecea; color: #111; font-weight: 700;
@@ -181,6 +198,29 @@
     border: none; border-radius: 12px; padding: 13px; font-size: 16px; font-weight: 800; cursor: pointer;
   }
 
+  /* Chọn kiểu lật trang */
+  .flip-picker-title { text-align: center; color: var(--green); font-size: 22px; font-weight: 800; margin: 2px 0 12px; }
+  .flip-list { background: rgba(18, 22, 18, 0.9); border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; overflow: hidden; margin-bottom: 14px; }
+  .flip-option {
+    width: 100%; background: rgba(255,255,255,0.04); color: #dce6e0; border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.08); padding: 12px 14px;
+    font-size: 15px; font-weight: 600; text-align: center; cursor: pointer;
+  }
+  .flip-option:last-child { border-bottom: none; }
+  .flip-option.active { background: linear-gradient(180deg, #aeb6b8 0%, #7d8588 100%); color: #111827; font-weight: 800; }
+  .flip-preview-frame {
+    width: 220px; height: 290px; margin: 0 auto; border-radius: 14px;
+    border: 4px solid rgba(190, 175, 110, 0.7);
+    background: radial-gradient(circle at center, #b8b326 0%, #5a6318 100%);
+    display: flex; flex-direction: column; justify-content: space-between; padding: 14px;
+    perspective: 700px; overflow: hidden;
+  }
+  .flip-preview-card {
+    width: 100%; height: 100%; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; gap: 10px; font-weight: 800; font-size: 28px;
+    transition: transform 0.45s ease, opacity 0.35s ease;
+  }
+
   /* 12 Cung Hoàng Đạo SVG xanh da trời */
   .zodiac-header { text-align: center; margin-bottom: 10px; }
   .zodiac-sub { color: var(--gold); font-size: 15px; font-weight: 700; margin-top: 4px; }
@@ -190,14 +230,20 @@
     border-radius: 50%; border: 2px solid rgba(72, 214, 255, 0.45); background: rgba(8, 22, 30, 0.92);
     color: var(--cyan); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.72), inset 0 0 12px rgba(72, 214, 255, 0.12); padding: 4px;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
   }
   .zodiac-node svg { width: 34px; height: 34px; stroke: #48d6ff; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
   .zodiac-node .abbr { font-size: 10px; font-weight: 700; color: #bfefff; }
-  .zodiac-node.active { background: rgba(16, 48, 66, 0.96); border-color: #48d6ff; box-shadow: 0 0 0 3px rgba(72, 214, 255, 0.35); }
+  .zodiac-node.active { background: rgba(16, 48, 66, 0.96); border-color: #48d6ff; box-shadow: 0 0 0 3px rgba(72, 214, 255, 0.35), 0 0 18px rgba(72, 214, 255, 0.55); }
   .zodiac-center-callout {
     position: absolute; left: 50%; top: 56%; transform: translate(-50%, -50%);
     background: rgba(8, 22, 30, 0.95); color: #eef9ff; border-radius: 14px; padding: 10px 16px; min-width: 162px; text-align: center;
-    border: 2px solid #48d6ff; z-index: 2;
+    border: 2px solid #48d6ff; z-index: 2; cursor: pointer;
+  }
+  .zodiac-center-callout::before {
+    content: ""; position: absolute; left: 50%; top: -11px; transform: translateX(-50%);
+    border-left: 10px solid transparent; border-right: 10px solid transparent;
+    border-bottom: 11px solid #48d6ff;
   }
   .zodiac-center-callout .z-name { font-size: 19px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; color: #fff; }
   .zodiac-center-callout .z-name svg { width: 24px; height: 24px; stroke: #48d6ff; fill: none; stroke-width: 2.3; }
@@ -205,6 +251,44 @@
   .zodiac-trait-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
   .zodiac-pill { background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 8px 10px; font-size: 13px; }
   .zodiac-pill strong { color: var(--cyan); display: block; font-size: 11.5px; margin-bottom: 2px; }
+
+  .zodiac-action-pop {
+    position: fixed; inset: 0; z-index: 80;
+    background: rgba(0, 0, 0, 0.55);
+    display: none; align-items: center; justify-content: center; padding: 18px;
+  }
+  .zodiac-action-pop.show { display: flex; }
+  .zodiac-action-card {
+    width: 260px; background: #ffffff; color: #111827;
+    border-radius: 6px; overflow: hidden;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+  }
+  .zodiac-action-card button {
+    width: 100%; background: #ffffff; color: #111827; border: none;
+    border-bottom: 1px solid #e5e7eb; padding: 16px 18px;
+    font-size: 16px; font-weight: 700; letter-spacing: 0.4px;
+    text-align: left; cursor: pointer;
+  }
+  .zodiac-action-card button:last-child { border-bottom: none; }
+  .zodiac-action-card button:active { background: #e0f7ff; }
+
+  .zodiac-essay-modal {
+    position: fixed; inset: 0; z-index: 90;
+    background: rgba(0, 0, 0, 0.85);
+    display: none; flex-direction: column; padding: 12px;
+  }
+  .zodiac-essay-modal.show { display: flex; }
+  .zodiac-essay-sheet {
+    flex: 1; overflow-y: auto; max-width: 460px; width: 100%; margin: 0 auto;
+    background: linear-gradient(180deg, #f7f4e6 0%, #efe9d2 100%);
+    color: #1f2421; border-radius: 14px; padding: 22px 20px 28px;
+    border: 6px double #8fb878; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+  }
+  .zodiac-essay-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .zodiac-essay-top button { border: none; border-radius: 8px; padding: 7px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .zodiac-essay-title { text-align: center; color: #1b36b8; font-size: 30px; font-weight: 800; margin: 4px 0 6px; }
+  .zodiac-essay-sub { text-align: center; color: #262c28; font-size: 19px; font-weight: 700; margin-bottom: 16px; }
+  .zodiac-essay-body p { margin: 0 0 14px; font-size: 17px; line-height: 1.58; text-align: left; }
 
   /* Toast & Exit Modal */
   .toast {
@@ -252,6 +336,10 @@
   .muted { color: var(--muted); font-size: 13px; }
   .note-item { border-bottom: 1px solid rgba(255,255,255,0.08); padding: 9px 0; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
   .note-item:last-child { border-bottom: none; }
+  .vk-item { cursor: pointer; }
+  .vk-item strong { color: var(--green); display: block; margin-bottom: 2px; }
+  .vk-chip { background: rgba(255,255,255,0.1); color: #eef3f0; border: none; border-radius: 999px; padding: 5px 11px; font-size: 12px; cursor: pointer; }
+  .vk-chip.active { background: var(--green); color: #000; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -279,32 +367,36 @@
     </button>
   </header>
 
-  <main class="home-view" id="view-home">
-    <div class="big-day" id="homeDay">1</div>
-    <div class="weekday" id="homeWeekday">THỨ SÁU</div>
-    <p class="quote" id="homeQuote">“Đừng dời công việc của ngày hôm nay sang ngày mai.” <em>(Sukhomlinsky)</em></p>
-    <div class="canchi-grid">
-      <div class="canchi-side">
-        <div class="lbl">Ngày</div>
-        <div class="val" id="ccDay">Canh Thìn</div>
-        <div class="sub" id="liveClock">00:00:00</div>
+  <div class="home-stage" id="homeStage">
+    <main class="home-view" id="view-home">
+      <div class="big-day" id="homeDay">1</div>
+      <div class="weekday" id="homeWeekday">THỨ SÁU</div>
+      <p class="quote" id="homeQuote">“Đừng dời công việc của ngày hôm nay sang ngày mai.” <em>(Sukhomlinsky)</em></p>
+      <div class="canchi-grid">
+        <div class="canchi-side">
+          <div class="lbl">Ngày</div>
+          <div class="val" id="ccDay">Canh Thìn</div>
+          <div class="sub" id="liveClock">00:00:00</div>
+        </div>
+        <div class="lunar-center">
+          <div class="day" id="lunarDay">24</div>
+          <div class="month" id="lunarMonth">12</div>
+        </div>
+        <div class="canchi-side">
+          <div class="lbl">Tháng</div>
+          <div class="val" id="ccMonth">Tân Sửu</div>
+          <div class="sub" id="ccYear">Bính Ngọ</div>
+        </div>
       </div>
-      <div class="lunar-center">
-        <div class="day" id="lunarDay">24</div>
-        <div class="month" id="lunarMonth">12</div>
+      <div class="gio-hd" id="gioHoangDao">Giờ Hoàng Đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi</div>
+      <div class="home-actions">
+        <button class="today-btn" id="btnPrevDayHome" type="button">‹ Hôm qua</button>
+        <button class="today-btn" id="btnHomeToday" type="button">Hôm nay</button>
+        <button class="today-btn" id="btnNextDayHome" type="button">Ngày mai ›</button>
+        <button class="today-btn" id="btnOpenExitModal" type="button" style="display:none;color:var(--gold);border-color:rgba(245,223,150,0.45);">Thoát / Đánh giá</button>
       </div>
-      <div class="canchi-side">
-        <div class="lbl">Tháng</div>
-        <div class="val" id="ccMonth">Tân Sửu</div>
-        <div class="sub" id="ccYear">Bính Ngọ</div>
-      </div>
-    </div>
-    <div class="gio-hd" id="gioHoangDao">Giờ Hoàng Đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi</div>
-    <div class="home-actions">
-      <button class="today-btn" id="btnHomeToday" type="button">Hôm nay</button>
-      <button class="today-btn" id="btnOpenExitModal" type="button" style="display:none;color:var(--gold);border-color:rgba(245,223,150,0.45);">Thoát / Đánh giá</button>
-    </div>
-  </main>
+    </main>
+  </div>
 
   <section class="sub-view" id="view-notes">
     <div class="view-header"><h2 class="view-title">DANH SÁCH GHI CHÚ</h2><button class="back-btn" data-home="1" type="button">Trang chính</button></div>
@@ -405,6 +497,23 @@
   </section>
 </div>
 
+<div class="zodiac-action-pop" id="zodiacActionPop" aria-hidden="true">
+  <div class="zodiac-action-card" role="menu">
+    <button type="button" id="btnZodiacOpenTraits">XEM TÍNH CÁCH</button>
+    <button type="button" id="btnZodiacOpenLove">XEM TÌNH YÊU</button>
+  </div>
+</div>
+
+<div class="zodiac-essay-modal" id="zodiacEssayModal" aria-hidden="true">
+  <div class="zodiac-essay-sheet">
+    <div class="zodiac-essay-top">
+      <button type="button" id="btnEssayBack" style="background:#1b36b8;color:#fff;">← Quay lại</button>
+      <button type="button" id="btnEssaySwitch" style="background:#16e05b;color:#000;">Xem tình yêu</button>
+    </div>
+    <div id="zodiacEssayContent"></div>
+  </div>
+</div>
+
 <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
 <div class="exit-modal" id="exitModal" aria-hidden="true">
@@ -442,9 +551,17 @@ const DEFAULT_PREFS = {
   noteReplacesQuote: true,
   showGioHoangDao: true,
   showTodayBtn: true,
-  showRateOnExit: true
+  showRateOnExit: true,
+  flipStyle: "standard"
 };
 const SOLAR_EVENTS = [[14,2,"Valentine"],[30,4,"Giải phóng miền Nam"],[8,3,"Quốc tế Phụ nữ"],[1,6,"Quốc tế Thiếu nhi"],[20,10,"Phụ nữ Việt Nam"],[20,11,"Nhà giáo Việt Nam"]];
+const FLIP_STYLES = [
+  { id: "cube_in", label: "Lập phương trong (CubeIn)" },
+  { id: "cube_out", label: "Lập phương ngoài (CubeOut)" },
+  { id: "standard", label: "Tiêu chuẩn (Standard)" },
+  { id: "flip_vertical", label: "Gập dọc (FlipVertical)" },
+  { id: "flip_horizontal", label: "Gập ngang (FlipHorizontal)" }
+];
 
 function loadPrefs() {
   try { return { ...DEFAULT_PREFS, ...JSON.parse(localStorage.getItem(PREF_KEY) || "{}") }; }
@@ -568,20 +685,43 @@ const ZODIAC_12 = [
   { id:"taurus", name:"Kim Ngưu", dates:"20/4 - 20/5", abbr:"KN", element:"Đất", ruler:"Sao Kim", traits:"Điềm đạm, thực tế, trân trọng ổn định." },
   { id:"gemini", name:"Song Tử", dates:"21/5 - 22/6", abbr:"ST", element:"Khí", ruler:"Sao Thủy", traits:"Hoạt ngôn, nhanh nhạy, kết nối giỏi." }
 ];
+const ZODIAC_ESSAYS = {
+  cancer: {
+    en: "Cancer",
+    traits: [
+      "Người thuộc cung Cự Giải giỏi nắm bắt ý người khác, tính tình ôn hòa, bảo thủ, kín đáo, hay quan tâm đến người khác, tạo cho người xung quanh cảm giác ấm áp, an toàn. Tuy vậy, họ không giỏi biểu đạt tình cảm trong lòng mình, dễ dẫn đến bi quan. Họ khá mẫn cảm và có tình cảm yếu đuối nhất trong các chòm sao. Họ yêu gia đình, trân trọng quan hệ hôn nhân.",
+      "Người thuộc cung Cự Giải dễ có biểu hiện tinh thần cực đoan, tình cảm nắng mưa thất thường, không ổn định, hay cáu kỉnh vô cớ. Khi vui vẻ, họ biết lắng nghe, chu đáo, nhưng cảm xúc dễ giao động giữa hai thái cực."
+    ],
+    love: [
+      "Trong tình yêu, Cự Giải sâu sắc, đặt sự gắn bó và mái ấm lên hàng đầu. Khi đã mở lòng, họ chăm sóc đối phương rất tỉ mỉ và ghét sự hời hợt.",
+      "Điểm cần lưu ý là tính ghen tuông ngầm và sợ bị bỏ rơi. Khi được trấn an rõ ràng, Cự Giải trở thành người bạn đời thủy chung."
+    ]
+  }
+};
 const MENU_ITEMS = [
   { id:"tuvinam", title:"Tử vi Vận mệnh 2027", badge:"Mới" },
+  { id:"flip", title:"Chọn kiểu lật trang", badge:"Mới" },
   { id:"xuathanh", title:"Lịch xuất hành", badge:"" },
   { id:"zodiac", title:"12 Cung Hoàng Đạo", badge:"Mới" },
   { id:"weather", title:"Thời tiết", badge:"" },
   { id:"settings", title:"Tùy chỉnh", badge:"Lưu" },
-  { id:"info", title:"Thông tin", badge:"V_1" }
+  { id: "info", title:"Thông tin", badge:"V_1" }
+];
+const VK_DATA = [
+  { g:"Gia tiên", t:"Văn khấn Gia tiên ngày Mùng 1, Rằm", b:"Nam mô A Di Đà Phật! Hôm nay ngày ... âm lịch, tín chủ thành tâm dâng hương hoa lễ vật kính cáo chư vị Gia tiên..." },
+  { g:"Xuất hành", t:"Văn khấn Xuất hành đầu năm", b:"Kính lạy chư vị Tôn thần, Thái Tuế, Bản cảnh Thành hoàng... cầu xin lộ trình bình an, vạn sự hanh thông." },
+  { g:"Cúng sao", t:"Văn khấn Dâng sao giải hạn", b:"Cung thỉnh chư vị tinh tú, cầu tiêu trừ tai ách, tăng phúc thọ cho gia quyến." }
 ];
 
 let currentDate = new Date(2027, 0, 1);
 let monthCursor = new Date(2027, 0, 1);
 let selectedCalDate = new Date(2027, 0, 1);
 let selectedZodiacId = "cancer";
+let zodiacPendingId = "cancer";
+let zodiacEssayMode = "traits";
+let isFlippingDay = false;
 let lastBackPress = 0;
+let vkGroup = "Tất cả";
 
 function loadNotes() { try { return JSON.parse(localStorage.getItem("cd_notes_v1") || "[]"); } catch { return []; } }
 function saveNotesArr(a) { localStorage.setItem("cd_notes_v1", JSON.stringify(a)); }
@@ -612,12 +752,13 @@ function applyPrefsToUI() {
 function openView(name) {
   document.querySelectorAll(".sub-view").forEach(v => v.classList.remove("active"));
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === name));
-  const home = document.getElementById("view-home");
-  if (name === "home") home.classList.remove("hidden");
-  else { home.classList.add("hidden"); document.getElementById("view-" + name)?.classList.add("active"); }
+  if (name === "home") homeStage.classList.remove("hidden");
+  else { homeStage.classList.add("hidden"); document.getElementById("view-" + name)?.classList.add("active"); }
   if (name === "month") renderMonth();
   if (name === "notes") renderNotes();
   if (name === "menu") renderMenu();
+  if (name === "detail") renderDetail();
+  if (name === "vankhan") renderVanKhan();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -636,6 +777,46 @@ function renderHome() {
   ccDay.textContent = info.dayCC; ccMonth.textContent = info.monthCC; ccYear.textContent = info.yearCC;
   lunarDay.textContent = info.ld; lunarMonth.textContent = info.lm;
   gioHoangDao.textContent = `Giờ Hoàng Đạo: ${info.gioHD}`;
+}
+
+function stepDayWithEffect(delta) {
+  if (isFlippingDay) return;
+  const home = document.getElementById("view-home");
+  if (homeStage.classList.contains("hidden")) {
+    currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate() + delta);
+    renderHome(); renderDetail();
+    return;
+  }
+  isFlippingDay = true;
+  const dir = delta > 0 ? "next" : "prev";
+  const clsMap = {
+    standard: dir === "next" ? "flip-out-next" : "flip-out-prev",
+    cube_in: dir === "next" ? "cube-in-next" : "cube-in-prev",
+    cube_out: dir === "next" ? "cube-out-next" : "cube-out-prev",
+    flip_vertical: dir === "next" ? "flip-v-next" : "flip-v-prev",
+    flip_horizontal: dir === "next" ? "flip-h-next" : "flip-h-prev"
+  };
+  const outCls = clsMap[prefs.flipStyle] || clsMap.standard;
+  home.classList.add(outCls);
+  setTimeout(() => {
+    currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate() + delta);
+    monthCursor = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+    selectedCalDate = new Date(currentDate);
+    renderHome();
+    home.style.transition = "none";
+    home.classList.remove(outCls);
+    home.classList.add(dir === "next" ? "flip-out-prev" : "flip-out-next");
+    home.getBoundingClientRect();
+    home.style.transition = "";
+    home.classList.remove("flip-out-prev", "flip-out-next");
+    isFlippingDay = false;
+  }, 220);
+}
+
+function renderDetail() {
+  const d = currentDate.getDate(), m = currentDate.getMonth() + 1, y = currentDate.getFullYear();
+  const info = getCanChi(d, m, y);
+  detailContent.innerHTML = `<div class="card"><h3>${d}/${m}/${y} (Âm: ${info.ld}/${info.lm}/${info.ly})</h3><p>Ngày: <strong>${info.dayCC}</strong> • Tháng: <strong>${info.monthCC}</strong> • Năm: <strong>${info.yearCC}</strong></p><p>Giờ Hoàng Đạo: <strong>${info.gioHD}</strong></p></div>`;
 }
 
 function renderNotes() {
@@ -669,6 +850,46 @@ function renderMonth() {
   }));
 }
 
+function renderVanKhan() {
+  const groups = ["Tất cả", ...new Set(VK_DATA.map(x => x.g))];
+  vkGroups.innerHTML = groups.map(g => `<button class="vk-chip ${vkGroup===g?'active':''}" type="button" data-g="${g}">${g}</button>`).join("");
+  vkGroups.querySelectorAll("[data-g]").forEach(b => b.addEventListener("click", () => { vkGroup = b.dataset.g; renderVanKhan(); }));
+  const q = (vkSearch.value || "").trim().toLowerCase();
+  const list = VK_DATA.filter(x => (vkGroup==="Tất cả" || x.g===vkGroup) && (!q || x.t.toLowerCase().includes(q)));
+  vkList.innerHTML = list.map((x,i) => `<div class="card vk-item" data-vk="${i}"><strong>${x.t}</strong><span class="muted">${x.g}</span></div>`).join("");
+  vkList.querySelectorAll("[data-vk]").forEach(el => el.addEventListener("click", () => {
+    const item = list[+el.dataset.vk];
+    vkDetail.style.display = "block";
+    vkDetail.innerHTML = `<h3>${item.t}</h3><p style="line-height:1.6">${item.b}</p>`;
+  }));
+}
+
+function getZodiacEssayData(item) {
+  return ZODIAC_ESSAYS[item.id] || {
+    en: item.id[0].toUpperCase() + item.id.slice(1),
+    traits: [
+      `Người thuộc cung ${item.name} mang nguyên tố ${item.element} và được sao ${item.ruler} chiếu mệnh. ${item.traits}`,
+      `Khi chịu áp lực, cung ${item.name} nên tiết chế nhịp sống và trao đổi thẳng thắn để giữ cân bằng.`
+    ],
+    love: [
+      `Trong tình cảm, ${item.name} đề cao sự chân thành và ổn định gắn với nguyên tố ${item.element}.`,
+      `Chủ động chia sẻ cảm xúc thật sẽ giúp mối quan hệ của ${item.name} bền chặt hơn.`
+    ]
+  };
+}
+
+function openZodiacEssay(id, mode) {
+  const item = ZODIAC_12.find(x => x.id === id) || ZODIAC_12[0];
+  selectedZodiacId = item.id; zodiacEssayMode = mode;
+  const data = getZodiacEssayData(item);
+  const heading = mode === "love" ? `Tình yêu Cung ${item.name}` : `Cung ${item.name}`;
+  const paras = (mode === "love" ? data.love : data.traits).map(t => `<p>${t}</p>`).join("");
+  zodiacEssayContent.innerHTML = `<div class="zodiac-essay-title">${heading}</div><div class="zodiac-essay-sub">(${data.en} - ${item.dates})</div><div class="zodiac-essay-body">${paras}</div>`;
+  btnEssaySwitch.textContent = mode === "love" ? "Xem tính cách" : "Xem tình yêu";
+  zodiacEssayModal.classList.add("show");
+  renderZodiacView();
+}
+
 function renderZodiacView() {
   const z = ZODIAC_12.find(x => x.id === selectedZodiacId) || ZODIAC_12[0];
   const radius = 138;
@@ -680,11 +901,40 @@ function renderZodiacView() {
     </button>`;
   }).join("");
   menuSubBox.innerHTML = `
-    <div class="zodiac-header"><div class="muted" style="font-weight:700;">XEM TÍNH CÁCH</div><div class="zodiac-sub">Theo 12 Cung Hoàng Đạo</div></div>
-    <div class="zodiac-wheel">${nodesHtml}<div class="zodiac-center-callout"><div class="z-name">${ZODIAC_SVG[z.id]} ${z.name}</div><div class="z-date">(${z.dates})</div></div></div>
+    <div class="zodiac-header"><div class="muted" style="font-weight:700;">CHẠM VÀO CUNG ĐỂ CHỌN</div><div class="zodiac-sub">Theo 12 Cung Hoàng Đạo</div></div>
+    <div class="zodiac-wheel">${nodesHtml}<button class="zodiac-center-callout" id="btnCenterZodiacMenu" type="button"><div class="z-name">${ZODIAC_SVG[z.id]} ${z.name}</div><div class="z-date">(${z.dates})</div></button></div>
     <div class="zodiac-trait-grid"><div class="zodiac-pill"><strong>Nguyên tố</strong>${z.element}</div><div class="zodiac-pill"><strong>Sao chiếu</strong>${z.ruler}</div></div>
-    <p style="margin:10px 0 0;line-height:1.5;"><strong>Tính cách:</strong> ${z.traits}</p>`;
-  menuSubBox.querySelectorAll("[data-zid]").forEach(btn => btn.addEventListener("click", () => { selectedZodiacId = btn.dataset.zid; renderZodiacView(); }));
+    <div class="row-flex" style="margin-top:10px;">
+      <button class="btn" id="btnQuickTraits" type="button" style="flex:1;">Xem tính cách</button>
+      <button class="btn secondary" id="btnQuickLove" type="button" style="flex:1;">Xem tình yêu</button>
+    </div>`;
+  menuSubBox.querySelectorAll("[data-zid]").forEach(btn => btn.addEventListener("click", () => {
+    zodiacPendingId = btn.dataset.zid; selectedZodiacId = btn.dataset.zid; renderZodiacView(); zodiacActionPop.classList.add("show");
+  }));
+  btnCenterZodiacMenu.addEventListener("click", () => { zodiacPendingId = z.id; zodiacActionPop.classList.add("show"); });
+  btnQuickTraits.addEventListener("click", () => openZodiacEssay(z.id, "traits"));
+  btnQuickLove.addEventListener("click", () => openZodiacEssay(z.id, "love"));
+}
+
+function renderFlipPickerView() {
+  menuSubBox.innerHTML = `
+    <div class="flip-picker-title">HIỆU ỨNG LẬT</div>
+    <div class="flip-list">
+      ${FLIP_STYLES.map(s => `<button type="button" class="flip-option ${prefs.flipStyle===s.id?'active':''}" data-flip="${s.id}">${s.label}</button>`).join("")}
+    </div>
+    <div class="flip-preview-frame">
+      <div class="flip-preview-card" id="flipPreviewCard">
+        <span style="color:#1b36b8;">Page 1</span><span style="color:#e53935;">Page 1</span>
+        <span style="color:#16e05b;">Page 1</span><span style="color:#222;">Page 1</span>
+      </div>
+    </div>`;
+  menuSubBox.querySelectorAll("[data-flip]").forEach(btn => btn.addEventListener("click", () => {
+    prefs.flipStyle = btn.dataset.flip; savePrefs(); renderFlipPickerView();
+    const card = document.getElementById("flipPreviewCard");
+    card.style.transform = prefs.flipStyle==="flip_vertical" ? "rotateX(360deg)" : prefs.flipStyle==="flip_horizontal" ? "rotateY(360deg)" : prefs.flipStyle==="cube_in" ? "scale(0.72) rotateY(-35deg)" : prefs.flipStyle==="cube_out" ? "scale(1.08) rotateY(25deg)" : "translateX(-14px)";
+    setTimeout(() => { if (card) card.style.transform = ""; }, 420);
+    showToast("Đã chọn kiểu lật: " + (FLIP_STYLES.find(x => x.id === prefs.flipStyle)?.label || ""));
+  }));
 }
 
 function renderSettingsView() {
@@ -701,7 +951,7 @@ function renderSettingsView() {
     <div class="pref-card">
       <div class="pref-row"><div class="pref-label">Nhắc sự kiện dương lịch (14/2, 30/4, 08/3, 01/6, 20/10, 20/11)</div><button class="check-btn ${prefs.solarReminderEnabled?'on':''}" type="button" data-ck="solarReminderEnabled">✓</button></div>
       <div class="pref-controls">
-        <select id="solarLeadDays">${[0,1,2,3].map(n=>`<option value="${n}" ${prefs.solarReminderDays===n?'selected':''}>${n===0?'Đúng ngày':'Trước '+n+' ngày'}</option>`).join("")}</select>
+        <select id="solarLeadDays">${[0,1,2,3].map(n=>`<option value="${n}" ${prefs.solarLeadDays===n?'selected':''}>${n===0?'Đúng ngày':'Trước '+n+' ngày'}</option>`).join("")}</select>
         <input id="solarReminderTime" type="time" value="${prefs.solarReminderTime}" />
       </div>
     </div>
@@ -751,6 +1001,7 @@ function renderMenu() {
     const m = MENU_ITEMS[+el.dataset.mi];
     if (m.id === "weather") { openView("weather"); return; }
     menuSubBox.style.display = "block";
+    if (m.id === "flip") { renderFlipPickerView(); return; }
     if (m.id === "settings") { renderSettingsView(); return; }
     if (m.id === "zodiac") { renderZodiacView(); return; }
     if (m.id === "tuvinam") { menuSubBox.innerHTML = `<h3>Tử vi Vận mệnh 2027</h3><p class="muted">Đinh Mùi (Thiên Hà Thủy) — Ưu tiên an toàn vốn, tránh mở rộng nóng.</p>`; return; }
@@ -759,11 +1010,25 @@ function renderMenu() {
   }));
 }
 
+let touchStartX = 0, touchStartY = 0;
+homeStage.addEventListener("touchstart", e => {
+  const t = e.changedTouches[0]; touchStartX = t.clientX; touchStartY = t.clientY;
+}, { passive: true });
+homeStage.addEventListener("touchend", e => {
+  const t = e.changedTouches[0];
+  const dx = t.clientX - touchStartX, dy = t.clientY - touchStartY;
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) stepDayWithEffect(dx < 0 ? 1 : -1);
+}, { passive: true });
+
 document.querySelectorAll("[data-home]").forEach(b => b.addEventListener("click", () => openView("home")));
 document.querySelectorAll("#bottomNav .nav-btn").forEach(b => b.addEventListener("click", () => openView(b.dataset.view)));
 btnNotesTop.addEventListener("click", () => openView("notes"));
 monthPill.addEventListener("click", () => openView("month"));
 btnWeatherTop.addEventListener("click", () => openView("weather"));
+btnPrevDayHome.addEventListener("click", () => stepDayWithEffect(-1));
+btnNextDayHome.addEventListener("click", () => stepDayWithEffect(1));
+btnPrevDay.addEventListener("click", () => stepDayWithEffect(-1));
+btnNextDay.addEventListener("click", () => stepDayWithEffect(1));
 btnHomeToday.addEventListener("click", () => { const n = new Date(); currentDate = new Date(n.getFullYear(), n.getMonth(), n.getDate()); monthCursor = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1); selectedCalDate = new Date(currentDate); renderHome(); showToast("Đã về hôm nay"); });
 btnOpenExitModal.addEventListener("click", () => exitModal.classList.add("show"));
 btnCancelExit.addEventListener("click", () => exitModal.classList.remove("show"));
@@ -771,18 +1036,25 @@ btnRateApp.addEventListener("click", () => { exitModal.classList.remove("show");
 btnPrevMonth.addEventListener("click", () => { monthCursor = new Date(monthCursor.getFullYear(), monthCursor.getMonth()-1, 1); renderMonth(); });
 btnNextMonth.addEventListener("click", () => { monthCursor = new Date(monthCursor.getFullYear(), monthCursor.getMonth()+1, 1); renderMonth(); });
 btnSaveNote.addEventListener("click", () => { const t = noteText.value.trim(); if(!t) return; const a = loadNotes(); a.unshift({ id:Date.now(), day:+noteDay.value||1, month:+noteMonth.value||1, text:t }); saveNotesArr(a); noteText.value=""; renderNotes(); renderHome(); });
+btnSearchWeather.addEventListener("click", () => { const c = cityInput.value.trim() || "Hà Nội"; hdrCity.textContent = c; weatherResult.innerHTML = `<strong>${c}</strong>: 19°C, trời quang mây.`; });
+citySelect.addEventListener("change", () => { cityInput.value = citySelect.value; hdrCity.textContent = citySelect.value; weatherResult.innerHTML = `<strong>${citySelect.value}</strong>: 19°C, trời quang mây.`; });
+btnToLunar.addEventListener("click", () => { const [ld,lm,ly] = convertSolar2Lunar(+convDay.value||1,+convMonth.value||1,+convYear.value||2027,7); convertResult.innerHTML = `Âm lịch: <strong>${ld}/${lm}/${ly}</strong>`; });
+btnToSolar.addEventListener("click", () => { const [d,m,y] = convertLunar2Solar(+convLDay.value||1,+convLMonth.value||1,+convLYear.value||2026,convLLeap.checked?1:0,7); convertResult.innerHTML = `Dương lịch: <strong>${d}/${m}/${y}</strong>`; });
+btnJumpToday.addEventListener("click", () => { const n = new Date(); convDay.value=n.getDate(); convMonth.value=n.getMonth()+1; convYear.value=n.getFullYear(); });
+vkSearch.addEventListener("input", renderVanKhan);
+
+zodiacActionPop.addEventListener("click", e => { if (e.target === zodiacActionPop) zodiacActionPop.classList.remove("show"); });
+btnZodiacOpenTraits.addEventListener("click", () => { zodiacActionPop.classList.remove("show"); openZodiacEssay(zodiacPendingId, "traits"); });
+btnZodiacOpenLove.addEventListener("click", () => { zodiacActionPop.classList.remove("show"); openZodiacEssay(zodiacPendingId, "love"); });
+btnEssayBack.addEventListener("click", () => zodiacEssayModal.classList.remove("show"));
+btnEssaySwitch.addEventListener("click", () => openZodiacEssay(selectedZodiacId, zodiacEssayMode === "love" ? "traits" : "love"));
 
 history.pushState({ app: "lich" }, "");
 window.addEventListener("popstate", () => {
   if (!prefs.doubleBackExit) return;
   const now = Date.now();
-  if (now - lastBackPress < 1800) {
-    if (prefs.showRateOnExit) exitModal.classList.add("show");
-  } else {
-    lastBackPress = now;
-    history.pushState({ app: "lich" }, "");
-    showToast("Nhấn 'back' thêm 1 lần nữa để thoát.");
-  }
+  if (now - lastBackPress < 1800) { if (prefs.showRateOnExit) exitModal.classList.add("show"); }
+  else { lastBackPress = now; history.pushState({ app: "lich" }, ""); showToast("Nhấn 'back' thêm 1 lần nữa để thoát."); }
 });
 
 function tickClock() { const n = new Date(), p = x => String(x).padStart(2,"0"); liveClock.textContent = `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`; }
