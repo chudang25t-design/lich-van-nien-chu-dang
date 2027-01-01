@@ -13,7 +13,7 @@
     --gold: #f5df96;
     --text: #f3f6f4;
     --muted: #b4bfb8;
-    --card: rgba(10, 14, 12, 0.84);
+    --card: rgba(10, 14, 12, 0.86);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -173,6 +173,47 @@
   .menu-item span.badge { color: var(--green); font-size: 12px; flex-shrink: 0; }
   .logo-box { text-align: center; padding: 10px 0 14px; }
   .logo-box img { max-width: 170px; width: 52%; height: auto; border-radius: 8px; }
+
+  /* 12 Cung Hoàng Đạo */
+  .zodiac-header { text-align: center; margin-bottom: 10px; }
+  .zodiac-sub { color: var(--gold); font-size: 15px; font-weight: 700; margin-top: 4px; }
+  .zodiac-wheel {
+    position: relative; width: 100%; max-width: 340px; height: 340px;
+    margin: 8px auto 14px;
+  }
+  .zodiac-node {
+    position: absolute; left: 50%; top: 50%;
+    width: 62px; height: 62px; margin: -31px 0 0 -31px;
+    border-radius: 50%; border: 2px solid rgba(255,255,255,0.45);
+    background: #f5f8f6; color: #111; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,0.65);
+    transition: transform 0.18s ease, border-color 0.18s ease;
+    padding: 2px;
+  }
+  .zodiac-node .sym { font-size: 20px; line-height: 1.05; }
+  .zodiac-node .abbr { font-size: 9.5px; letter-spacing: 0.2px; }
+  .zodiac-node.active {
+    transform: scale(1.14); border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(22,224,91,0.35), 0 6px 18px rgba(0,0,0,0.85);
+  }
+  .zodiac-center-callout {
+    position: absolute; left: 50%; top: 56%; transform: translate(-50%, -50%);
+    background: #ffffff; color: #0b2458; border-radius: 14px;
+    padding: 10px 16px; min-width: 158px; text-align: center;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.75); border: 2px solid #cbd7ea;
+    z-index: 2;
+  }
+  .zodiac-center-callout::before {
+    content: ""; position: absolute; left: 50%; top: -11px; transform: translateX(-50%);
+    border-left: 10px solid transparent; border-right: 10px solid transparent;
+    border-bottom: 11px solid #ffffff;
+  }
+  .zodiac-center-callout .z-name { font-size: 19px; font-weight: 800; line-height: 1.15; }
+  .zodiac-center-callout .z-date { font-size: 13px; font-weight: 700; color: #36507d; margin-top: 2px; }
+  .zodiac-trait-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .zodiac-pill { background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 8px 10px; font-size: 13px; }
+  .zodiac-pill strong { color: var(--cyan); display: block; font-size: 11.5px; margin-bottom: 2px; }
 
   .bottom-nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
@@ -566,9 +607,49 @@ const VAN_KHAN_GROUPS = [
   ]}
 ];
 
+const ZODIAC_12 = [
+  { id: "cancer", name: "Cự Giải", dates: "23/6 - 23/7", sym: "♋", abbr: "CG", color: "#e5484d", element: "Nước", ruler: "Mặt Trăng",
+    traits: "Nhạy cảm, giàu lòng trắc ẩn, đặt gia đình lên hàng đầu, trực giác mạnh nhưng dễ tự thu mình khi bị tổn thương.",
+    strengths: "Chăm sóc chu đáo, trung thành, giữ lời.", weaknesses: "Hay lo xa, dễ nhạy cảm quá mức.", love: "Sâu sắc, cần cảm giác an toàn.", career: "Hợp giáo dục, ẩm thực, tâm lý, quản trị nhân sự." },
+  { id: "leo", name: "Sư Tử", dates: "24/7 - 22/8", sym: "♌", abbr: "ST", color: "#e6a817", element: "Lửa", ruler: "Mặt Trời",
+    traits: "Tự tin, hào phóng, có tố chất lãnh đạo, thích tỏa sáng và bảo vệ những người mình yêu quý.",
+    strengths: "Bản lĩnh, truyền cảm hứng, thẳng thắn.", weaknesses: "Cái tôi cao, đôi khi bảo thủ.", love: "Nồng nhiệt, thích được trân trọng.", career: "Hợp lãnh đạo, sáng tạo, nghệ thuật, kinh doanh." },
+  { id: "virgo", name: "Xử Nữ", dates: "23/8 - 22/9", sym: "♍", abbr: "XN", color: "#e056a0", element: "Đất", ruler: "Sao Thủy",
+    traits: "Tỉ mỉ, thực tế, tư duy phân tích tốt, luôn muốn hoàn thiện mọi việc theo chuẩn mực rõ ràng.",
+    strengths: "Kỷ luật, đáng tin cậy, giải quyết vấn đề giỏi.", weaknesses: "Cầu toàn, dễ tự tạo áp lực.", love: "Kín đáo, thể hiện qua hành động.", career: "Hợp tài chính, kỹ thuật, y tế, biên tập." },
+  { id: "libra", name: "Thiên Bình", dates: "23/9 - 23/10", sym: "♎", abbr: "TB", color: "#38a169", element: "Khí", ruler: "Sao Kim",
+    traits: "Ưa hài hòa, tinh tế, có gu thẩm mỹ, giỏi dung hòa các mối quan hệ và lắng nghe đa chiều.",
+    strengths: "Khéo léo, công bằng, dễ tạo thiện cảm.", weaknesses: "Hay do dự khi chốt quyết định.", love: "Lãng mạn, coi trọng sự đồng điệu.", career: "Hợp ngoại giao, thiết kế, luật, truyền thông." },
+  { id: "scorpio", name: "Bọ Cạp", dates: "24/10 - 22/11", sym: "♏", abbr: "BC", color: "#3182ce", element: "Nước", ruler: "Sao Diêm Vương",
+    traits: "Sâu sắc, quyết liệt, ý chí mạnh, nhìn thấu bản chất vấn đề nhưng giữ kín tâm tư.",
+    strengths: "Kiên định, bản lĩnh, tập trung cao.", weaknesses: "Đa nghi, khó buông bỏ.", love: "Đam mê, đòi hỏi sự tuyệt đối.", career: "Hợp nghiên cứu, điều tra, đầu tư, chiến lược." },
+  { id: "sagittarius", name: "Nhân Mã", dates: "23/11 - 21/12", sym: "♐", abbr: "NM", color: "#68b838", element: "Lửa", ruler: "Sao Mộc",
+    traits: "Lạc quan, ham học hỏi, yêu tự do và trải nghiệm, nói thẳng nhưng không để bụng lâu.",
+    strengths: "Nhiệt huyết, cởi mở, tầm nhìn rộng.", weaknesses: "Thiếu kiên nhẫn với chi tiết nhỏ.", love: "Vui vẻ, cần không gian riêng.", career: "Hợp du lịch, báo chí, đào tạo, khởi nghiệp." },
+  { id: "capricorn", name: "Ma Kết", dates: "22/12 - 19/1", sym: "♑", abbr: "MK", color: "#e87a1e", element: "Đất", ruler: "Sao Thổ",
+    traits: "Chín chắn, bền bỉ, có trách nhiệm cao, đi từng bước chắc chắn để chạm mục tiêu dài hạn.",
+    strengths: "Kiên trì, thực tế, quản trị tốt.", weaknesses: "Khô khan, ít bộc lộ cảm xúc.", love: "Chung thủy, hướng tới cam kết bền vững.", career: "Hợp quản lý, kiến trúc, ngân hàng, vận hành." },
+  { id: "aquarius", name: "Bảo Bình", dates: "20/1 - 18/2", sym: "♒", abbr: "BB", color: "#2b6cb0", element: "Khí", ruler: "Sao Thiên Vương",
+    traits: "Độc lập, giàu ý tưởng mới, tư duy khác biệt, quan tâm cộng đồng nhưng khó bị gò ép.",
+    strengths: "Sáng tạo, khách quan, thích đổi mới.", weaknesses: "Xa cách cảm xúc, khó đoán.", love: "Cần sự tôn trọng trí tuệ và tự do.", career: "Hợp công nghệ, khoa học, thiết kế hệ thống." },
+  { id: "pisces", name: "Song Ngư", dates: "19/2 - 20/3", sym: "♓", abbr: "SN", color: "#1e4e9c", element: "Nước", ruler: "Sao Hải Vương",
+    traits: "Giàu tưởng tượng, đồng cảm sâu, mềm mại và dễ thích nghi với môi trường xung quanh.",
+    strengths: "Nhân hậu, sáng tạo, linh hoạt.", weaknesses: "Dễ bị chi phối tâm trạng.", love: "Dịu dàng, giàu sự hy sinh.", career: "Hợp nghệ thuật, âm nhạc, trị liệu, sáng tác." },
+  { id: "aries", name: "Bạch Dương", dates: "21/3 - 19/4", sym: "♈", abbr: "BD", color: "#c53030", element: "Lửa", ruler: "Sao Hỏa",
+    traits: "Tiên phong, mạnh mẽ, phản xạ nhanh, dám xông pha vào thử thách mới mà không chần chừ.",
+    strengths: "Dũng cảm, quyết đoán, năng lượng cao.", weaknesses: "Nóng vội, dễ cả thèm chóng chán.", love: "Chủ động, thẳng thắn.", career: "Hợp thể thao, kinh doanh, điều hành dự án." },
+  { id: "taurus", name: "Kim Ngưu", dates: "20/4 - 20/5", sym: "♉", abbr: "KN", color: "#dd6b20", element: "Đất", ruler: "Sao Kim",
+    traits: "Điềm đạm, thực tế, trân trọng sự ổn định và chất lượng sống, một khi đã tin thì rất bền lòng.",
+    strengths: "Đáng tin cậy, nhẫn nại, gu tốt.", weaknesses: "Cố chấp, chậm thay đổi.", love: "Ấm áp, bảo vệ người thương.", career: "Hợp bất động sản, nông nghiệp, tài chính, thủ công." },
+  { id: "gemini", name: "Song Tử", dates: "21/5 - 22/6", sym: "♊", abbr: "ST", color: "#2f855a", element: "Khí", ruler: "Sao Thủy",
+    traits: "Hoạt ngôn, nhanh nhạy, tò mò nhiều lĩnh vực, kết nối giỏi và thích ứng rất nhanh.",
+    strengths: "Linh hoạt, giao tiếp tốt, bắt trend nhanh.", weaknesses: "Dễ phân tán, thiếu bền bỉ.", love: "Hóm hỉnh, cần sự trò chuyện.", career: "Hợp marketing, MC, thương mại, công nghệ." }
+];
+
 const MENU_ITEMS = [
   { id: "tuvinam", title: "Tử vi Vận mệnh 2027", badge: "Mới", desc: "Tra cứu vận trình năm theo tuổi nạp âm." },
   { id: "xuathanh", title: "Lịch xuất hành", badge: "", desc: "Hướng Hỷ Thần, Tài Thần theo ngày." },
+  { id: "zodiac", title: "12 Cung Hoàng Đạo", badge: "Mới", desc: "Xem tính cách 12 cung hoàng đạo." },
   { id: "weather", title: "Thời tiết", badge: "", desc: "Mở trang dự báo thời tiết." },
   { id: "info", title: "Thông tin", badge: "V_1", desc: "INFO_LOGO" }
 ];
@@ -591,6 +672,23 @@ let currentDate = new Date(2027, 0, 1);
 let monthCursor = new Date(2027, 0, 1);
 let selectedCalDate = new Date(2027, 0, 1);
 let activeVkGroup = "Tất cả";
+let selectedZodiacId = "cancer";
+
+function getZodiacByDayMonth(day, month) {
+  const m = Number(month) || 1, d = Number(day) || 1;
+  if ((m === 6 && d >= 23) || (m === 7 && d <= 23)) return "cancer";
+  if ((m === 7 && d >= 24) || (m === 8 && d <= 22)) return "leo";
+  if ((m === 8 && d >= 23) || (m === 9 && d <= 22)) return "virgo";
+  if ((m === 9 && d >= 23) || (m === 10 && d <= 23)) return "libra";
+  if ((m === 10 && d >= 24) || (m === 11 && d <= 22)) return "scorpio";
+  if ((m === 11 && d >= 23) || (m === 12 && d <= 21)) return "sagittarius";
+  if ((m === 12 && d >= 22) || (m === 1 && d <= 19)) return "capricorn";
+  if ((m === 1 && d >= 20) || (m === 2 && d <= 18)) return "aquarius";
+  if ((m === 2 && d >= 19) || (m === 3 && d <= 20)) return "pisces";
+  if ((m === 3 && d >= 21) || (m === 4 && d <= 19)) return "aries";
+  if ((m === 4 && d >= 20) || (m === 5 && d <= 20)) return "taurus";
+  return "gemini";
+}
 
 function getCanChi(d, m, y) {
   const jd = jdFromDate(d, m, y);
@@ -784,12 +882,80 @@ function renderTuViResult(target, info) {
     </details>`;
 }
 
+function renderZodiacView() {
+  const z = ZODIAC_12.find(x => x.id === selectedZodiacId) || ZODIAC_12[0];
+  const radius = 132;
+  const nodesHtml = ZODIAC_12.map((item, idx) => {
+    const angle = (-90 + idx * 30) * (Math.PI / 180);
+    const x = Math.round(Math.cos(angle) * radius);
+    const y = Math.round(Math.sin(angle) * radius);
+    return `<button class="zodiac-node ${item.id === z.id ? 'active' : ''}" type="button" data-zid="${item.id}" style="transform:translate(${x}px,${y}px) ${item.id === z.id ? 'scale(1.12)' : ''};color:${item.color};" title="${item.name} (${item.dates})">
+      <span class="sym">${item.sym}</span>
+      <span class="abbr">${item.abbr}</span>
+    </button>`;
+  }).join("");
+
+  menuSubBox.innerHTML = `
+    <div class="zodiac-header">
+      <div class="muted" style="letter-spacing:1px;font-weight:700;">XEM TÍNH CÁCH</div>
+      <div class="zodiac-sub">Theo 12 Cung Hoàng Đạo</div>
+    </div>
+    <div class="row-flex" style="margin-bottom:10px;">
+      <select id="zodiacSelect" class="inline">
+        ${ZODIAC_12.map(item => `<option value="${item.id}" ${item.id === z.id ? 'selected' : ''}>${item.name} (${item.dates})</option>`).join("")}
+      </select>
+      <input id="zodiacDay" type="number" min="1" max="31" placeholder="Ngày" class="inline" style="max-width:78px;" />
+      <input id="zodiacMonth" type="number" min="1" max="12" placeholder="Tháng" class="inline" style="max-width:78px;" />
+      <button class="btn" id="btnFindZodiac" type="button">Tìm cung</button>
+    </div>
+    <div class="zodiac-wheel">
+      ${nodesHtml}
+      <div class="zodiac-center-callout">
+        <div class="z-name">${z.sym} ${z.name}</div>
+        <div class="z-date">(${z.dates})</div>
+      </div>
+    </div>
+    <div class="zodiac-trait-grid">
+      <div class="zodiac-pill"><strong>Nguyên tố</strong>${z.element}</div>
+      <div class="zodiac-pill"><strong>Sao chiếu</strong>${z.ruler}</div>
+    </div>
+    <p style="margin:10px 0 6px;line-height:1.55;"><strong>Tính cách:</strong> ${z.traits}</p>
+    <p style="margin:4px 0;line-height:1.5;"><strong>Ưu điểm:</strong> ${z.strengths}</p>
+    <p style="margin:4px 0;line-height:1.5;"><strong>Điểm cần lưu ý:</strong> ${z.weaknesses}</p>
+    <p style="margin:4px 0;line-height:1.5;"><strong>Tình cảm:</strong> ${z.love}</p>
+    <p style="margin:4px 0;line-height:1.5;"><strong>Sự nghiệp:</strong> ${z.career}</p>
+  `;
+
+  menuSubBox.querySelectorAll("[data-zid]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      selectedZodiacId = btn.dataset.zid;
+      renderZodiacView();
+    });
+  });
+  document.getElementById("zodiacSelect").addEventListener("change", e => {
+    selectedZodiacId = e.target.value;
+    renderZodiacView();
+  });
+  document.getElementById("btnFindZodiac").addEventListener("click", () => {
+    const d = document.getElementById("zodiacDay").value;
+    const m = document.getElementById("zodiacMonth").value;
+    if (!m) return;
+    selectedZodiacId = getZodiacByDayMonth(d, m);
+    renderZodiacView();
+  });
+}
+
 function renderMenu() {
   menuList.innerHTML = MENU_ITEMS.map((m,i) => `<div class="menu-item" data-mi="${i}"><span>${m.title}</span><span class="badge">${m.badge||"›"}</span></div>`).join("");
   menuList.querySelectorAll("[data-mi]").forEach(el => el.addEventListener("click", () => {
     const m = MENU_ITEMS[+el.dataset.mi];
     if (m.id === "weather") { openView("weather"); return; }
     menuSubBox.style.display = "block";
+    if (m.id === "zodiac") {
+      renderZodiacView();
+      menuSubBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      return;
+    }
     if (m.id === "tuvinam") {
       menuSubBox.innerHTML = `
         <div id="tvForm">
@@ -847,7 +1013,7 @@ citySelect.addEventListener("change", () => searchWeather(citySelect.value));
 vkSearch.addEventListener("input", renderVanKhan);
 
 (function refreshDrumPhoto() {
-  const BG_VER = "20";
+  const BG_VER = "21";
   drumPhoto.src = `trong-dong.jpg?v=${BG_VER}`;
 })();
 
