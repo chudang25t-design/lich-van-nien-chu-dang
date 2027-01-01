@@ -94,14 +94,14 @@
   }
   .weekday {
     font-family: Georgia, "Times New Roman", serif; font-size: clamp(48px, 13.5vw, 70px);
-    font-weight: 700; color: var(--cyan); letter-spacing: 1px; margin: 4px 0 8px;
+    font-weight: 700; color: #ffffff; letter-spacing: 1px; margin: 4px 0 8px;
     text-shadow: 0 3px 16px rgba(0,0,0,0.92);
   }
   .quote {
-    font-size: 16.5px; line-height: 1.42; color: #f4f7f5; max-width: 98%;
+    font-size: 16.5px; line-height: 1.42; color: var(--green); max-width: 98%;
     margin: 0 auto 10px; font-weight: 600; text-shadow: 0 2px 12px rgba(0,0,0,0.95);
   }
-  .quote em { color: #d8e2dc; font-style: italic; font-weight: 500; }
+  .quote em { color: var(--green); font-style: italic; font-weight: 500; }
   .canchi-grid {
     width: 100%; display: grid; grid-template-columns: 1fr 112px 1fr;
     align-items: center; gap: 4px; margin-top: 2px;
@@ -111,10 +111,10 @@
   .canchi-side .sub { font-size: 21px; font-weight: 700; color: #fff; margin-top: 2px; }
   .lunar-center .day {
     font-family: Georgia, "Times New Roman", serif; font-size: 56px; font-weight: 700;
-    color: var(--cyan); line-height: 1; border-bottom: 2.5px solid var(--cyan);
+    color: var(--green); line-height: 1; border-bottom: 2.5px solid var(--green);
     padding-bottom: 4px; display: inline-block; min-width: 76px;
   }
-  .lunar-center .month { font-size: 28px; font-weight: 700; color: var(--cyan); margin-top: 5px; }
+  .lunar-center .month { font-size: 28px; font-weight: 700; color: var(--green); margin-top: 5px; }
   .gio-hd {
     width: 100%; margin-top: 10px; padding: 6px 4px 10px;
     font-size: 15.5px; font-weight: 700; color: var(--green);
@@ -214,18 +214,6 @@
   }
 
   .zodiac-header { text-align: center; margin-bottom: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-  .zodiac-mode-wrap { position: relative; display: inline-flex; align-items: center; }
-  .zodiac-mode-select {
-    appearance: none; -webkit-appearance: none;
-    background: linear-gradient(180deg, #4b5518 0%, #2c3410 100%);
-    color: #ffffff; border: 1.5px solid rgba(22, 224, 91, 0.55); border-radius: 10px;
-    padding: 9px 40px 9px 18px; font-size: 16px; font-weight: 800; letter-spacing: 0.5px;
-    cursor: pointer; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.55);
-  }
-  .zodiac-mode-arrow {
-    pointer-events: none; position: absolute; right: 13px; top: 50%; transform: translateY(-50%);
-    color: #ffffff; font-size: 13px; line-height: 1;
-  }
   .zodiac-sub { color: var(--gold); font-size: 14px; font-weight: 700; margin-top: 2px; }
   .zodiac-wheel { position: relative; width: 100%; max-width: 356px; height: 356px; margin: 10px auto 16px; }
   .zodiac-node {
@@ -1089,13 +1077,6 @@ function renderZodiacView() {
   }).join("");
   box.innerHTML = `
     <div class="zodiac-header">
-      <div class="zodiac-mode-wrap">
-        <select class="zodiac-mode-select" id="zodiacModeSelect">
-          <option value="traits" ${zodiacEssayMode==='traits'?'selected':''}>XEM TÍNH CÁCH</option>
-          <option value="love" ${zodiacEssayMode==='love'?'selected':''}>XEM TÌNH YÊU</option>
-        </select>
-        <span class="zodiac-mode-arrow">▼</span>
-      </div>
       <div class="zodiac-sub">Chạm từng cung để xem trước • Bấm ô giữa để mở</div>
     </div>
     <div class="zodiac-wheel">${nodesHtml}<button class="zodiac-center-callout" id="btnCenterZodiacMenu" type="button"><div class="z-name">${ZODIAC_SVG[z.id]} ${z.name}</div><div class="z-date">(${z.dates})</div></button></div>
@@ -1104,7 +1085,6 @@ function renderZodiacView() {
       <button class="zodiac-action-btn ${zodiacEssayMode==='love'?'primary':''}" id="btnOpenLove" type="button">Xem tình yêu</button>
     </div>
     <div class="zodiac-trait-grid"><div class="zodiac-pill"><strong>Nguyên tố</strong>${z.element}</div><div class="zodiac-pill"><strong>Sao chiếu</strong>${z.ruler}</div></div>`;
-  $("zodiacModeSelect")?.addEventListener("change", e => { zodiacEssayMode = e.target.value; renderZodiacView(); });
   box.querySelectorAll("[data-zid]").forEach(btn => btn.addEventListener("click", () => { selectedZodiacId = btn.dataset.zid; renderZodiacView(); }));
   $("btnCenterZodiacMenu")?.addEventListener("click", () => openZodiacEssay(z.id, zodiacEssayMode));
   $("btnOpenTraits")?.addEventListener("click", () => openZodiacEssay(z.id, "traits"));
