@@ -895,7 +895,7 @@ const MENU_ITEMS = [
   { id:"weather", title:"Thời tiết", badge:"" },
   { id:"settings", title:"Tùy chỉnh", badge:"Lưu" },
   { id:"flip", title:"Chọn kiểu lật trang", badge:"" },
-  { id:"info", title:"Thông tin", badge:"V_1" }
+  { id:"info", title:"Thông tin", badge:"Version 1.7" }
 ];
 const VK_DATA = [
   {
@@ -1712,6 +1712,88 @@ function checkReminders(showIfNone = false) {
   else if (showIfNone) showToast("Không có nhắc lịch nào trong ngưỡng đã chọn.");
 }
 
+function renderTuVi2027View() {
+  const box = $("menuSubBox");
+  if (!box) return;
+  const SAO_NAM = ["La Hầu","Thổ Tú","Thủy Diệu","Thái Bạch","Thái Dương","Vân Hớn","Kế Đô","Thái Âm","Mộc Đức"];
+  const SAO_NU  = ["Kế Đô","Vân Hớn","Mộc Đức","Thái Âm","Thổ Tú","La Hầu","Thái Dương","Thái Bạch","Thủy Diệu"];
+  const HAN_NAM = ["Huỳnh Tuyền","Tam Kheo","Ngũ Mộ","Thiên Tinh","Toán Tận","Thiên La","Địa Võng","Diêm Vương"];
+  const HAN_NU  = ["Toán Tận","Thiên Tinh","Ngũ Mộ","Tam Kheo","Huỳnh Tuyền","Diêm Vương","Địa Võng","Thiên La"];
+  const MENH_60 = [
+    "Kim","Kim","Hỏa","Hỏa","Mộc","Mộc","Thổ","Thổ","Kim","Kim",
+    "Hỏa","Hỏa","Thủy","Thủy","Thổ","Thổ","Kim","Kim","Mộc","Mộc",
+    "Thủy","Thủy","Thổ","Thổ","Hỏa","Hỏa","Mộc","Mộc","Thủy","Thủy"
+  ];
+  const TEN_MENH = { Kim:"Kim", Mộc:"Mộc", Thủy:"Thủy", Hỏa:"Hỏa", Thổ:"Thổ" };
+
+  box.innerHTML = `
+    <h3>Tử vi Vận mệnh 2027 (Đinh Mùi)</h3>
+    <p class="muted" style="margin:0 0 10px;">Năm 2027: <strong>Đinh Mùi</strong> • Mệnh: <strong>Thiên Hà Thủy</strong></p>
+    <div class="two-col" style="margin-bottom:8px;">
+      <div>
+        <label class="muted">Năm sinh (Dương lịch)</label>
+        <input type="number" id="tvYear" min="1940" max="2026" value="1990" />
+      </div>
+      <div>
+        <label class="muted">Giới tính</label>
+        <select id="tvGender">
+          <option value="nam">Nam mạng</option>
+          <option value="nu">Nữ mạng</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" id="btnCalcTuVi" type="button" style="width:100%;margin-bottom:10px;">Xem tử vi 2027</button>
+    <div id="tvResult"></div>
+  `;
+
+  function calc() {
+    const y = Math.min(2026, Math.max(1940, +($("tvYear")?.value || 1990)));
+    const isNam = ($("tvGender")?.value || "nam") === "nam";
+    const tuoiMu = 2027 - y + 1;
+    const canY = CAN[(y + 6) % 10];
+    const chiY = CHI[(y + 8) % 12];
+    const menhIdx = ((y - 1924) % 60 + 60) % 60;
+    const menh = MENH_60[Math.floor(menhIdx / 2)];
+    const saoList = isNam ? SAO_NAM : SAO_NU;
+    const hanList = isNam ? HAN_NAM : HAN_NU;
+    const sao = saoList[(tuoiMu - 1) % 9];
+    const han = hanList[(tuoiMu - 1) % 8];
+
+    const saoTot = ["Thái Dương","Thái Âm","Mộc Đức"].includes(sao);
+    const saoXau = ["La Hầu","Kế Đô","Thái Bạch"].includes(sao);
+    const saoDanhGia = saoTot ? "Tốt (Cát tinh)" : saoXau ? "Cần lưu ý (Hung tinh)" : "Trung bình";
+
+    let quanHeMenh = "Bình hòa";
+    if (menh === "Mộc") quanHeMenh = "Tương sinh (Thủy sinh Mộc — thuận lợi)";
+    else if (menh === "Kim") quanHeMenh = "Tương sinh (Kim sinh Thủy — hao lực nhẹ nhưng hanh thông)";
+    else if (menh === "Hỏa") quanHeMenh = "Tương khắc (Thủy khắc Hỏa — nên cẩn trọng tài chính)";
+    else if (menh === "Thổ") quanHeMenh = "Tương khắc (Thổ khắc Thủy — giữ ổn định, tránh nóng vội)";
+
+    const chiIdx = (y + 8) % 12;
+    const tamTai = [5, 9, 1].includes(chiIdx) ? "Phạm Tam Tai (năm Tỵ - Ngọ - Mùi)" : "Không phạm";
+    const kimLauDu = tuoiMu % 9;
+    const kimLau = [1, 3, 6, 8].includes(kimLauDu) ? `Phạm Kim Lâu (${kimLauDu===1?'Thân':kimLauDu===3?'Thê':kimLauDu===6?'Tử':'Lục súc'})` : "Không phạm";
+    const hoangOcArr = ["Nhất Cát","Nhì Nghi","Tam Địa Sát","Tứ Tấn Tài","Ngũ Thọ Tử","Lục Hoang Ốc"];
+    const hoangOc = hoangOcArr[(tuoiMu - 1) % 6];
+
+    $("tvResult").innerHTML = `
+      <div class="vk-meta-box">
+        <strong>Tuổi:</strong> ${canY} ${chiY} (${y}) — <strong>${tuoiMu} tuổi mụ</strong><br/>
+        <strong>Mệnh ngũ hành:</strong> ${TEN_MENH[menh]} • ${quanHeMenh}<br/>
+        <strong>Sao chiếu mệnh 2027:</strong> ${sao} — <em>${saoDanhGia}</em><br/>
+        <strong>Hạn năm 2027:</strong> ${han}<br/>
+        <strong>Tam Tai:</strong> ${tamTai}<br/>
+        <strong>Kim Lâu:</strong> ${kimLau}<br/>
+        <strong>Hoang Ốc:</strong> ${hoangOc}
+      </div>
+      <p class="muted" style="margin:6px 0 0;">* Lời khuyên 2027: ${saoXau ? "Ưu tiên an toàn vốn, hạn chế đầu tư mạo hiểm và giữ gìn sức khỏe." : "Có thể chủ động nắm bắt cơ hội công việc, nhưng vẫn giữ kỷ luật tài chính."}</p>
+    `;
+  }
+
+  $("btnCalcTuVi")?.addEventListener("click", calc);
+  calc();
+}
+
 function renderMenu() {
   const list = $("menuList"), box = $("menuSubBox");
   if (!list) return;
@@ -1724,9 +1806,9 @@ function renderMenu() {
     if (m.id === "zodiac") { renderZodiacView(); return; }
     if (m.id === "flip") { renderFlipPickerView(); return; }
     if (m.id === "settings") { renderSettingsView(); return; }
-    if (m.id === "tuvinam") { box.innerHTML = `<h3>Tử vi Vận mệnh 2027</h3><p class="muted">Đinh Mùi (Thiên Hà Thủy) — Ưu tiên an toàn vốn, tránh mở rộng nóng.</p>`; return; }
+    if (m.id === "tuvinam") { renderTuVi2027View(); return; }
     if (m.id === "xuathanh") { const i = getCanChi(currentDate.getDate(), currentDate.getMonth()+1, currentDate.getFullYear()); box.innerHTML = `<h3>Lịch xuất hành</h3><p>Giờ Hoàng Đạo: <strong>${i.gioHD}</strong></p>`; return; }
-    box.innerHTML = `<div class="logo-box"><img src="logo-chu-dang.jpg" alt="Logo Chú Đăng" onerror="this.style.display='none'" /></div><p><strong>Phiên bản:</strong> V_1 • 0939.680.685</p>`;
+    box.innerHTML = `<div class="logo-box"><img src="logo-chu-dang.jpg" alt="Logo Chú Đăng" onerror="this.style.display='none'" /></div><p><strong>Phiên bản:</strong> Version 1.7 • 0939.680.685</p>`;
   }));
 }
 
