@@ -120,7 +120,7 @@
     border: 1px solid rgba(255,255,255,0.16); border-radius: 10px;
     padding: 10px 12px; font-size: 14.5px; outline: none;
   }
-  input.inline { width: auto; flex: 1; min-width: 72px; }
+  input.inline, select.inline { width: auto; flex: 1; min-width: 72px; }
   .btn {
     background: var(--green); color: #000; border: none; border-radius: 10px;
     padding: 10px 14px; font-size: 14px; font-weight: 700; cursor: pointer;
@@ -221,7 +221,7 @@
   <main class="home-view" id="view-home">
     <div class="big-day" id="homeDay">1</div>
     <div class="weekday" id="homeWeekday">THỨ SÁU</div>
-    <p class="quote" id="homeQuote">“Đừng dời công việc của ngày hôm nay sang ngày mai.” <em>(Sukhomlinsky - Ý)</em></p>
+    <p class="quote" id="homeQuote">“Đừng dời công việc của ngày hôm nay sang ngày mai.” <em>(Sukhomlinsky)</em></p>
     <div class="canchi-grid">
       <div class="canchi-side">
         <div class="lbl">Ngày</div>
@@ -438,6 +438,19 @@ const TU_LIST = [
   { name: "Phòng Nhật Thố", rating: "Cát", doing: "Cưới gả, nhận chức, mở hàng.", avoid: "Kiện tụng, phá dỡ.", ex: "Tốt tại Hợi, Mão, Mùi.", poem: "Phòng tinh cát khánh vượng điền viên,\nHôn nhân hòa hợp phúc miên miên." }
 ];
 
+const QUOTES = [
+  ["Đừng dời công việc của ngày hôm nay sang ngày mai.", "Sukhomlinsky"],
+  ["Học mà không nghĩ thì mơ hồ; nghĩ mà không học thì hiểm nghèo.", "Khổng Tử"],
+  ["Biết đủ là đủ, người tự biết đủ thì luôn giàu có.", "Lão Tử"],
+  ["Không phải sự việc làm ta khổ, mà là cách ta nhìn nhận sự việc.", "Seneca"],
+  ["Hành trình vạn dặm nào cũng bắt đầu từ một bước chân.", "Lão Tử"],
+  ["Kiên nhẫn là chìa khóa mở mọi cánh cửa khó.", "Tục ngữ Việt"],
+  ["Tâm có bình an thì bốn mùa đều là mùa xuân.", "Thiền ngữ"],
+  ["Khởi đầu tốt là một nửa thành công.", "Aristotle"],
+  ["Người biết quản lý thời gian là người làm chủ cuộc đời.", "Peter Drucker"],
+  ["Chữ tâm kia mới bằng ba chữ tài.", "Nguyễn Du"]
+];
+
 function makePrayer(title, altar, wish) {
   return `Nam mô A di Đà Phật! (3 lần)\nKính lạy chư Phật, chư vị Tôn thần, ${altar}.\nHôm nay tín chủ thành tâm dâng lễ: ${title}.\n${wish}\nNam mô A di Đà Phật! (3 lần)`;
 }
@@ -559,7 +572,20 @@ const MENU_ITEMS = [
   { id: "weather", title: "Thời tiết", badge: "", desc: "Mở trang dự báo thời tiết." },
   { id: "info", title: "Thông tin", badge: "V_1", desc: "INFO_LOGO" }
 ];
-const QUOTES = [["Đừng dời công việc của ngày hôm nay sang ngày mai.", "Sukhomlinsky - Ý"], ["Giữ tâm an nhiên giữa biến động là gốc của phúc lộc.", "Chú Đăng"]];
+
+const CAN_TV = ["Canh","Tân","Nhâm","Quý","Giáp","Ất","Bính","Đinh","Mậu","Kỷ"];
+const CHI_TV = ["Thân","Dậu","Tuất","Hợi","Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi"];
+const NAP_AM_60 = [
+  "Thạch Lựu Mộc","Đại Lâm Mộc","Lộ Bàng Thổ","Kiếm Phong Kim","Sơn Đầu Hỏa","Giản Hạ Thủy",
+  "Thành Đầu Thổ","Bạch Lạp Kim","Dương Liễu Mộc","Tuyền Trung Thủy","Ốc Thượng Thổ","Tích Lịch Hỏa",
+  "Tùng Bách Mộc","Trường Lưu Thủy","Sa Trung Kim","Sơn Hạ Hỏa","Bình Địa Mộc","Bích Thượng Thổ",
+  "Kim Bạch Kim","Phúc Đăng Hỏa","Thiên Hà Thủy","Đại Trạch Thổ","Thoa Xuyến Kim","Tang Đố Mộc",
+  "Đại Khê Thủy","Sa Trung Thổ","Thiên Thượng Hỏa","Thạch Lựu Mộc","Đại Hải Thủy","Hải Trung Kim"
+];
+const SAO_NAM_2027 = ["La Hầu","Thổ Tú","Thủy Diệu","Thái Bạch","Thái Dương","Vân Hán","Kế Đô","Thái Âm","Mộc Đức"];
+const SAO_NU_2027  = ["Kế Đô","Vân Hán","Mộc Đức","Thái Âm","Thổ Tú","La Hầu","Thái Dương","Thái Bạch","Thủy Diệu"];
+const HAN_2027     = ["Tam Kheo","Ngũ Mộ","Thiên Tinh","Tán Tận","Thiên La","Địa Võng","Diêm Vương","Hạn Huỳnh Tuyền","Toán Tận"];
+const NGU_HANH_CAN = ["Kim","Kim","Thủy","Thủy","Mộc","Mộc","Hỏa","Hỏa","Thổ","Thổ"];
 
 let currentDate = new Date(2027, 0, 1);
 let monthCursor = new Date(2027, 0, 1);
@@ -601,7 +627,8 @@ function openView(name) {
 function renderHome() {
   const d = currentDate.getDate(), m = currentDate.getMonth() + 1, y = currentDate.getFullYear();
   const weekdays = ["CHỦ NHẬT","THỨ HAI","THỨ BA","THỨ TƯ","THỨ NĂM","THỨ SÁU","THỨ BẢY"];
-  const info = getCanChi(d, m, y), q = QUOTES[info.jd % QUOTES.length];
+  const info = getCanChi(d, m, y);
+  const q = QUOTES[(info.jd + d * 3) % QUOTES.length];
   monthPill.textContent = `${m}/${y}`;
   homeDay.textContent = d;
   homeWeekday.textContent = weekdays[currentDate.getDay()];
@@ -723,15 +750,68 @@ function renderVanKhan() {
   }));
 }
 
+function getTuoiInfo(year, gender) {
+  const y = Math.min(2025, Math.max(1940, Number(year) || 1989));
+  const can = CAN_TV[y % 10], chi = CHI_TV[y % 12];
+  const napAm = NAP_AM_60[Math.abs(y) % NAP_AM_60.length];
+  const hanhTuoi = NGU_HANH_CAN[y % 10];
+  const age2027 = 2027 - y + 1;
+  const mod9 = ((2027 - y) % 9 + 9) % 9;
+  const sao = gender === "nu" ? SAO_NU_2027[mod9] : SAO_NAM_2027[mod9];
+  const han = HAN_2027[mod9];
+  const cung = gender === "nu" ? (y % 2 === 0 ? "Cấn" : "Đoài") : (y % 2 === 0 ? "Khôn" : "Tốn");
+  return { y, can, chi, napAm, hanhTuoi, age2027, sao, han, cung, gender };
+}
+
+function renderTuViResult(target, info) {
+  const sexLbl = info.gender === "nu" ? "nữ mạng" : "nam mạng";
+  const monthsHtml = Array.from({ length: 12 }, (_, i) => {
+    const m = i + 1;
+    const tone = (m + info.y) % 3 === 0 ? "Tài lộc hanh thông, có quý nhân hỗ trợ." : (m + info.y) % 3 === 1 ? "Công việc ổn định, cần giữ chi tiêu." : "Chú ý sức khỏe và nghỉ ngơi.";
+    return `<div style="margin-bottom:8px;"><strong>Tháng ${m}/2027 (ÂL):</strong> ${tone}</div>`;
+  }).join("");
+  target.innerHTML = `
+    <div style="border-left:3px solid var(--green);padding-left:10px;margin-bottom:10px;">
+      <h3 style="margin:0 0 4px;">Tử vi tuổi ${info.can} ${info.chi} năm 2027 ${sexLbl}</h3>
+      <div class="muted">Sinh năm: ${info.y} • Tuổi mụ: ${info.age2027} • Nạp âm: ${info.napAm} (${info.hanhTuoi})</div>
+      <div class="muted">Cung phi: ${info.cung} • Năm 2027: Đinh Mùi</div>
+    </div>
+    <p style="margin:4px 0;"><strong>Sao chiếu mệnh:</strong> ${info.sao} • <strong>Hạn:</strong> ${info.han}</p>
+    <p style="margin:4px 0;"><strong>Tổng quan:</strong> Ưu tiên an toàn vốn, tránh mở rộng nóng giữa năm.</p>
+    <details style="margin-top:8px;">
+      <summary style="cursor:pointer;color:var(--cyan);font-weight:700;">Xem tử vi 12 tháng âm lịch</summary>
+      <div style="margin-top:8px;font-size:13.5px;line-height:1.5;">${monthsHtml}</div>
+    </details>`;
+}
+
 function renderMenu() {
   menuList.innerHTML = MENU_ITEMS.map((m,i) => `<div class="menu-item" data-mi="${i}"><span>${m.title}</span><span class="badge">${m.badge||"›"}</span></div>`).join("");
   menuList.querySelectorAll("[data-mi]").forEach(el => el.addEventListener("click", () => {
     const m = MENU_ITEMS[+el.dataset.mi];
     if (m.id === "weather") { openView("weather"); return; }
     menuSubBox.style.display = "block";
-    menuSubBox.innerHTML = m.desc === "INFO_LOGO"
-      ? `<div class="logo-box"><img src="logo-chu-dang.jpg" alt="Logo Chú Đăng" onerror="this.style.display='none'" /></div><p><strong>Phiên bản:</strong> V_1</p><p><strong>Email:</strong> wolfart.vn@gmail.com</p><p><strong>Liên hệ:</strong> 0939.680.685 (Chú Đăng)</p>`
-      : `<h3>${m.title}</h3><p>${m.desc}</p>`;
+    if (m.id === "tuvinam") {
+      menuSubBox.innerHTML = `
+        <div id="tvForm">
+          <h3>Tử vi Vận mệnh 2027</h3>
+          <div class="row-flex" style="margin-bottom:8px;">
+            <input class="inline" id="tvYear" type="number" min="1940" max="2025" value="1989" />
+            <select id="tvGender" class="inline"><option value="nam">Nam mạng</option><option value="nu">Nữ mạng</option></select>
+            <button class="btn" id="btnXemTuVi" type="button">Xem tử vi</button>
+          </div>
+        </div>
+        <div id="tvResult"></div>`;
+      const run = () => renderTuViResult(document.getElementById("tvResult"), getTuoiInfo(document.getElementById("tvYear").value, document.getElementById("tvGender").value));
+      document.getElementById("btnXemTuVi").addEventListener("click", run);
+      run();
+      return;
+    }
+    if (m.id === "xuathanh") {
+      const info = getCanChi(currentDate.getDate(), currentDate.getMonth() + 1, currentDate.getFullYear());
+      menuSubBox.innerHTML = `<h3>Lịch xuất hành (${currentDate.getDate()}/${currentDate.getMonth()+1}/${currentDate.getFullYear()})</h3><p>Hỷ Thần: <strong>${HY_THAN[info.canDayIdx]}</strong> • Tài Thần: <strong>${TAI_THAN[info.canDayIdx]}</strong></p><p>Giờ Hoàng Đạo: <strong>${info.gioHD}</strong></p>`;
+      return;
+    }
+    menuSubBox.innerHTML = `<div class="logo-box"><img src="logo-chu-dang.jpg" alt="Logo Chú Đăng" onerror="this.style.display='none'" /></div><p><strong>Phiên bản:</strong> V_1</p><p><strong>Email:</strong> wolfart.vn@gmail.com</p><p><strong>Liên hệ:</strong> 0939.680.685 (Chú Đăng)</p>`;
   }));
 }
 
