@@ -582,22 +582,22 @@
 const $ = id => document.getElementById(id);
 
 let lastAutoTodayKey = "";
+window._appReady = false;
 function getTodayKey(d = new Date()) {
   return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 }
 function syncToTodayIfDateChanged(force = false) {
+  if (!window._appReady) return;
   const n = new Date();
   const key = getTodayKey(n);
   if (force || key !== lastAutoTodayKey) {
     lastAutoTodayKey = key;
-    if (typeof currentDate !== "undefined") {
-      currentDate = new Date(n.getFullYear(), n.getMonth(), n.getDate());
-      monthCursor = new Date(n.getFullYear(), n.getMonth(), 1);
-      selectedCalDate = new Date(n.getFullYear(), n.getMonth(), n.getDate());
-      if (typeof renderHome === "function") renderHome();
-      if (typeof renderDetail === "function") renderDetail();
-      if (typeof renderMonth === "function") renderMonth();
-    }
+    currentDate = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    monthCursor = new Date(n.getFullYear(), n.getMonth(), 1);
+    selectedCalDate = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    if (typeof renderHome === "function") renderHome();
+    if (typeof renderDetail === "function") renderDetail();
+    if (typeof renderMonth === "function") renderMonth();
   }
 }
 
@@ -608,8 +608,6 @@ function tickClock() {
   el.textContent = `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`;
   syncToTodayIfDateChanged(false);
 }
-tickClock();
-setInterval(tickClock, 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) syncToTodayIfDateChanged(false); });
 window.addEventListener("pageshow", () => syncToTodayIfDateChanged(false));
 window.addEventListener("focus", () => syncToTodayIfDateChanged(false));
@@ -1823,6 +1821,9 @@ applyPrefsToUI();
 selectWeatherCity(prefs.weatherCity, false);
 openView(prefs.openMonthOnStart ? "month" : "home");
 checkReminders(false);
+window._appReady = true;
+tickClock();
+setInterval(tickClock, 1000);
 </script>
 </body>
 </html>
