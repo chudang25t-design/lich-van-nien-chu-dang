@@ -581,14 +581,38 @@
 <script>
 const $ = id => document.getElementById(id);
 
+let lastAutoTodayKey = "";
+function getTodayKey(d = new Date()) {
+  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+}
+function syncToTodayIfDateChanged(force = false) {
+  const n = new Date();
+  const key = getTodayKey(n);
+  if (force || key !== lastAutoTodayKey) {
+    lastAutoTodayKey = key;
+    if (typeof currentDate !== "undefined") {
+      currentDate = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+      monthCursor = new Date(n.getFullYear(), n.getMonth(), 1);
+      selectedCalDate = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+      if (typeof renderHome === "function") renderHome();
+      if (typeof renderDetail === "function") renderDetail();
+      if (typeof renderMonth === "function") renderMonth();
+    }
+  }
+}
+
 function tickClock() {
   const el = $("liveClock");
   if (!el) return;
   const n = new Date(), p = x => String(x).padStart(2, "0");
   el.textContent = `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`;
+  syncToTodayIfDateChanged(false);
 }
 tickClock();
 setInterval(tickClock, 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) syncToTodayIfDateChanged(false); });
+window.addEventListener("pageshow", () => syncToTodayIfDateChanged(false));
+window.addEventListener("focus", () => syncToTodayIfDateChanged(false));
 
 const PREF_KEY = "cd_prefs_v1";
 const DEFAULT_PREFS = {
@@ -1189,9 +1213,11 @@ function getMergedVanKhanData() {
   return VK_DATA;
 }
 
-let currentDate = new Date(2027, 0, 1);
-let monthCursor = new Date(2027, 0, 1);
-let selectedCalDate = new Date(2027, 0, 1);
+const todayNow = new Date();
+lastAutoTodayKey = getTodayKey(todayNow);
+let currentDate = new Date(todayNow.getFullYear(), todayNow.getMonth(), todayNow.getDate());
+let monthCursor = new Date(todayNow.getFullYear(), todayNow.getMonth(), 1);
+let selectedCalDate = new Date(todayNow.getFullYear(), todayNow.getMonth(), todayNow.getDate());
 let selectedZodiacId = "cancer";
 let zodiacEssayMode = "traits";
 let isFlippingDay = false;
@@ -1412,7 +1438,7 @@ function getWheelValue(el, fallback = 1) {
   return +(items[idx]?.dataset.val || fallback);
 }
 
-let noteDate = new Date(2027, 0, 1), noteWheelReady = false, syncingNoteWheels = false;
+let noteDate = new Date(todayNow.getFullYear(), todayNow.getMonth(), todayNow.getDate()), noteWheelReady = false, syncingNoteWheels = false;
 function syncNoteWheelsFromSolar(d, m, y, smooth = true) {
   d = Math.min(d, new Date(y, m, 0).getDate());
   noteDate = new Date(y, m - 1, d);
@@ -1454,7 +1480,7 @@ function initNoteWheels() {
   syncNoteWheelsFromSolar(currentDate.getDate(), currentDate.getMonth() + 1, currentDate.getFullYear(), false);
 }
 
-let convDate = new Date(2027, 0, 1), wheelReady = false, syncingWheels = false;
+let convDate = new Date(todayNow.getFullYear(), todayNow.getMonth(), todayNow.getDate()), wheelReady = false, syncingWheels = false;
 function renderConvertDetails(d, m, y) {
   const box = $("convertResult");
   if (!box) return;
