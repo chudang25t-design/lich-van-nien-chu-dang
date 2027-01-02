@@ -854,234 +854,50 @@ const MENU_ITEMS = [
   { id:"info", title:"Thông tin", badge:"Version 1.7" }
 ];
 
-/* ===== BỘ DỮ LIỆU VĂN KHẤN ĐẦY ĐỦ 11 NHÓM - 88 BÀI THEO ĐÚNG MẪU ĐÍNH KÈM ===== */
+/* ===== BỘ DỮ LIỆU VĂN KHẤN ĐẦY ĐỦ 11 NHÓM - 88 BÀI ===== */
 const VK_DATA = [
-  // 1. Nguyên tắc cúng, khấn, vái, lạy (1)
-  {
-    g: "Nguyên tắc cúng, khấn, vái, lạy",
-    t: "Nguyên tắc Cúng, Khấn, Vái, Lạy",
-    yNghia: "Thể hiện lòng thành kính, biết ơn tổ tiên và các bậc thần linh. Tâm an, ý thiện là gốc của mọi nghi lễ truyền thống.",
-    leVat: "Hương hoa, đèn/nến, nước sạch, hoa quả tươi; tùy nghi thức có thể chuẩn bị thêm trầu cau, bánh oản, mâm mặn hoặc chay.",
-    nghiThuc: "Trang phục chỉnh tề, không gian sạch sẽ; thắp hương số lẻ (1 hoặc 3 nén), vái 3 vái trước và sau khi khấn.",
-    b: "Khi hành lễ cần giữ tâm thanh tịnh, đọc rõ ràng, chậm rãi, hướng lòng biết ơn và cầu chúc bình an cho gia đạo.\n\n• Cúng: là bày tỏ lòng thành kính qua lễ vật.\n• Khấn: là lời cầu nguyện, trình báo với thần linh và gia tiên.\n• Vái: chắp tay ngang ngực, cúi đầu thành kính.\n• Lạy: quỳ lạy sát đất biểu thị sự tôn kính cao nhất (thông thường lạy Phật 3 lạy, lạy gia tiên 3 hoặc 4 lạy)."
-  },
-
-  // 2. Văn khấn tết Nguyên Đán (8)
-  {
-    g: "Văn khấn tết Nguyên Đán",
-    t: "Văn khấn ông Táo lên chầu Trời (23 tháng chạp)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.\nCon kính lạy ngài Đông Trù Tư Mệnh Táo Phủ Thần Quân.\n\nTín chủ con là: ..., ngụ tại: ...\nHôm nay ngày 23 tháng Chạp, tín chủ thành tâm sắm sửa hương hoa, lễ vật, xiêm hài áo mũ kính dâng lên Tôn thần, kính tiễn Tôn thần lên chầu Ngọc Hoàng Thượng Đế.\nCúi xin Tôn thần tâu trình điều tốt đẹp, phù hộ gia đạo năm mới bình an, ấm no, hạnh phúc.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn tết Nguyên Đán",
-    t: "Văn khấn lễ Chạp",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Thổ địa, Long mạch, Thần linh cai quản xứ này.\nCon kính lạy Tổ tiên nội ngoại họ ...\n\nHôm nay ngày ... tháng Chạp, tín chủ con là: ..., ngụ tại: ...\nNhân dịp lễ Chạp cuối năm, chúng con thành tâm tảo mộ, sửa sang hương khói, dâng lễ vật kính mời gia tiên về đón Tết cùng con cháu.\nCầu xin phù hộ cho toàn gia mạnh khỏe, bình an, vạn sự cát tường.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn tết Nguyên Đán",
-    t: "Văn khấn lễ Tất Niên",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân.\nCon kính lạy Tổ tiên nội ngoại họ ...\n\nHôm nay là ngày Tất niên, năm cũ sắp qua, năm mới sắp sang.\nTín chủ con là: ..., ngụ tại: ...\nThành tâm sắm sửa mâm cơm tất niên dâng lên trước án, tạ ơn chư vị Tôn thần và gia tiên đã phù hộ độ trì suốt năm qua. Kính mời chư vị giáng lâm thụ hưởng lễ vật.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn tết Nguyên Đán",
-    t: "Giao thừa ngoài trời",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.\nCon kính lạy Đức Đương lai hạ sinh Di Lặc Tôn Phật.\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Cựu niên Đương cai Hành khiển, ngài Tân niên Đương cai Hành khiển.\n\nNay là phút Giao thừa, tín chủ con là: ..., ngụ tại: ...\nThành tâm sắm sửa hương hoa lễ vật, dâng lên trước án, kính cẩn tiễn đưa vị Hành khiển năm cũ, đón chào vị Hành khiển năm mới. Cầu xin năm mới an khang thịnh vượng, vạn sự cát tường.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn tết Nguyên Đán",
-    t: "Giao thừa trong nhà",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chín phương trời, mười phương chư Phật.\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Bản gia Táo quân, Thổ địa, Long mạch.\nCon kính lạy Tổ tiên nội ngoại họ ...\n\nNay là phút Giao thừa năm cũ qua đi, năm mới vừa đến. Tín chủ con là: ..., ngụ tại: ...\nThành tâm dâng lễ trước án, kính mời chư vị Tôn thần và gia tiên giáng lâm thụ hưởng. Cầu xin năm mới gia đạo bình an, con cháu hiếu thuận, công việc hanh thông.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn tết Nguyên Đán",
-    t: "Thần linh trong nhà (ngày mồng Một Tết)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chín phương trời, mười phương chư Phật.\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Bản gia Thổ công, Táo quân, Long mạch, Tài thần.\n\nHôm nay ngày mồng Một tháng Giêng năm mới.\nTín chủ con là: ..., ngụ tại: ...\nThành tâm sắm sửa hương hoa lễ vật dâng lên trước án, kính chúc tân niên và cầu xin chư vị Tôn thần phù hộ cho gia đình cả năm an khang, thịnh vượng, bình an.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn tết Nguyên Đán",
-    t: "Khấn Tổ Tiên (ngày mồng Một Tết)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Tổ tiên nội ngoại họ ...\nHôm nay ngày mồng Một Tết Nguyên Đán, tín chủ con là: ... cùng toàn thể gia quyến ngụ tại: ...\nThành tâm dâng hương hoa, lễ vật, mâm cơm đầu năm kính mời ông bà tổ tiên nội ngoại giáng lâm về nhà hưởng lễ, chứng giám lòng thành.\nCầu xin tổ tiên phù hộ độ trì cho con cháu năm mới sức khỏe dồi dào, học hành tiến tới, làm ăn phát đạt.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn tết Nguyên Đán",
-    t: "Văn khấn tạ năm mới (hóa vàng)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chín phương trời, mười phương chư Phật.\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy Tổ tiên nội ngoại họ ...\n\nHôm nay ngày mùng ... tháng Giêng, tín chủ con là: ..., ngụ tại: ...\nLễ Tết Nguyên Đán đã trọn, chúng con thành tâm làm lễ hóa vàng tạ năm mới, kính tiễn chư vị Tôn thần và gia tiên nội ngoại. Cầu xin phù hộ năm mới vạn sự bình an, hanh thông.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-
-  // 3. Văn khấn các tiết trong năm (12)
-  {
-    g: "Văn khấn các tiết trong năm",
-    t: "Văn khấn tết Nguyên Tiêu (Lễ thượng nguyên)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chín phương trời, mười phương chư Phật.\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy Tổ tiên nội ngoại họ ...\n\nHôm nay ngày Rằm tháng Giêng (Tết Nguyên Tiêu), tín chủ con là: ..., ngụ tại: ...\nThành tâm sắm sửa hương hoa, lễ vật dâng lên trước án. Cầu xin một năm mới bình an, sức khỏe, tài lộc, vạn sự cát tường.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn các tiết trong năm",
-    t: "Văn khấn cúng sao giải hạn (Rằm tháng giêng)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chư Phật mười phương, chư vị Tinh tú.\nHôm nay ngày Rằm tháng Giêng, tín chủ con là: ..., sinh năm: ..., ngụ tại: ...\nThành tâm thiết lễ dâng sao giải hạn, kính xin chư vị Tinh quân từ bi gia hộ cho bản mệnh tai qua nạn khỏi, bệnh tật tiêu trừ, bình an thịnh vượng.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn các tiết trong năm",
-    t: "Tiết Thanh Minh (Văn khấn lễ âm phần Long Mạch, Sơn Thần Thổ phủ nơi mộ)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chư vị Long mạch, Sơn thần, Thổ phủ cai quản khu mộ phần này.\nHôm nay nhân tiết Thanh Minh, tín chủ con là: ... đại diện gia đình họ ...\nThành tâm dâng hương hoa lễ vật xin phép được sửa sang, tảo mộ phần tổ tiên. Kính mong chư vị thần linh che chở cho nơi an nghỉ được yên ổn, vượng khí.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn các tiết trong năm",
-    t: "Tiết Thanh Minh (Văn khấn lễ vong linh ngoài mộ)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy hương linh ... (tên người quá cố).\nHôm nay nhân tiết Thanh Minh, con cháu trong gia đình thành tâm đến viếng mộ, dâng hương hoa lễ vật, tưởng nhớ công ơn người đã khuất.\nCầu mong hương linh an nghỉ nơi cõi vĩnh hằng, phù hộ cho con cháu bình an mạnh khỏe.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn các tiết trong năm",
-    t: "Văn khấn tết Hàn Thực (ngày 3 tháng 3)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy Tổ tiên nội ngoại họ ...\nHôm nay ngày mùng 3 tháng 3 âm lịch (Tết Hàn Thực), tín chủ con là: ..., ngụ tại: ...\nThành tâm dâng bánh trôi, bánh chay cùng hương hoa lễ vật kính mời gia tiên về chứng giám và thụ hưởng lễ vật.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn các tiết trong năm",
-    t: "Văn khấn tết Đoan Ngọ (ngày 5 tháng 5)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy Tổ tiên nội ngoại họ ...\nHôm nay ngày mùng 5 tháng 5 âm lịch (Tết Đoan Ngọ), tín chủ con là: ..., ngụ tại: ...\nThành tâm dâng cơm rượu, hoa quả, bánh tro, hương hoa lễ vật cầu xin gia đạo bình an, sâu bọ tiêu trừ, mùa màng tươi tốt.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn các tiết trong năm",
-    t: "Tiết Trung Nguyên 15 tháng 7 (Khấn Thần linh tại nhà)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Bản gia Thổ công, Táo quân, Long mạch.\nHôm nay ngày Rằm tháng 7 (tiết Trung Nguyên), tín chủ con là: ..., ngụ tại: ...\nThành tâm dâng lễ vật trước án, kính xin chư vị Tôn thần chứng giám lòng thành, phù hộ gia đạo bình an.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn các tiết trong năm",
-    t: "Tiết Trung Nguyên 15 tháng 7 (Khấn tổ tiên tại nhà)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Tổ tiên nội ngoại họ ...\nHôm nay ngày Rằm tháng 7, mùa Vu Lan báo hiếu, tín chủ con là: ..., ngụ tại: ...\nThành tâm sắm sửa lễ vật dâng lên trước án, tưởng nhớ công ơn sinh thành dưỡng dục. Kính mời gia tiên giáng lâm thụ hưởng.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn các tiết trong năm",
-    t: "Tiết Trung Nguyên 15 tháng 7 (Khấn chúng sinh ngoài trời)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đức Địa Tạng Vương Bồ Tát, Đức Tiêu Diện Đại Sĩ.\nHôm nay ngày Rằm tháng 7, xá tội vong nhân.\nTín chủ con là: ..., ngụ tại: ... thành tâm bày mâm lễ chay (cháo loãng, bỏng, bánh kẹo, hoa quả) thí thực cho các cô hồn, vong linh không nơi nương tựa. Nguyện cầu các hương linh được no đủ, siêu sinh tịnh độ.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn các tiết trong năm",
-    t: "Tiết Trung Nguyên 15 tháng 7 (cúng phóng sinh)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chư Phật mười phương, chư vị Bồ Tát.\nHôm nay ngày Rằm tháng 7, tín chủ con là: ... thành tâm làm lễ phóng sinh, hồi hướng công đức cho cửu huyền thất tổ, cha mẹ hiện tiền tăng long phước thọ, chúng sinh an lạc.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn các tiết trong năm",
-    t: "Tết Trung Thu 15 tháng 8 AL (Cúng tổ tiên tết Trung Thu)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy Tổ tiên nội ngoại họ ...\nHôm nay ngày Rằm tháng 8 (Tết Trung Thu), tín chủ con là: ..., ngụ tại: ...\nThành tâm dâng bánh Trung Thu, ngũ quả, trà hoa kính mời tổ tiên về sum họp cùng con cháu.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn các tiết trong năm",
-    t: "Tết Hạ Nguyên (Văn khấn tổ tiên - Tết cơm mới)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy Tổ tiên nội ngoại họ ...\nHôm nay ngày Rằm tháng 10 (Tết Hạ Nguyên - Tết cơm mới), tín chủ con là: ..., ngụ tại: ...\nThành tâm dâng cơm gạo mới, lễ vật tạ ơn trời đất và tổ tiên đã phù hộ mùa màng bội thu, gia đình no ấm.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-
-  // 4. Văn khấn Mồng Một và Mười Rằm (2)
-  {
-    g: "Văn khấn Mồng Một và Mười Rằm",
-    t: "Văn khấn Tổ công và các vị thần",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Bản gia Thổ công, Táo quân, Long mạch.\nHôm nay ngày ... tháng ... năm ...\nTín chủ con là: ..., ngụ tại: ...\nThành tâm sắm sửa hương hoa, lễ vật dâng lên trước án. Kính xin chư vị Tôn thần chứng giám, phù hộ cho gia đình bình an, sức khỏe, tài lộc.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn Mồng Một và Mười Rằm",
-    t: "Văn Khấn Gia tiên",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Tổ tiên nội ngoại họ ...\nHôm nay ngày ... tháng ... năm ...\nTín chủ con là: ..., ngụ tại: ...\nThành tâm dâng hương hoa, quả tươi, trà nước trước án. Kính mời ông bà tổ tiên giáng lâm thụ hưởng, phù hộ cho con cháu khỏe mạnh, bình an, thuận hòa.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-
-  // 5. Văn khấn nghi lễ của Lễ tục vòng đời (10)
-  {
-    g: "Văn khấn nghi lễ của Lễ tục vòng đời",
-    t: "Lễ cúng mụ (Văn khấn cúng Mụ)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đệ nhất Thiên tỷ Đại tiên chúa, 12 Bà Mụ và các Đức Thầy.\nHôm nay cháu ... (tên bé) tròn đầy tháng.\nVợ chồng con là: ..., ngụ tại: ... thành tâm sắm sửa lễ vật xôi chè kính dâng tạ ơn các ngài đã nặn hình, che chở cho cháu. Cầu xin cháu hay ăn chóng lớn, bình an.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn nghi lễ của Lễ tục vòng đời",
-    t: "Lễ cúng mụ (Đầy năm)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy 12 Bà Mụ, 3 Đức Thầy, chư vị Tôn thần và Tổ tiên nội ngoại.\nHôm nay cháu ... tròn 1 tuổi (thôi nôi). Gia đình chúng con thành tâm dâng xôi chè, hoa quả tạ ơn và cầu xin cho cháu thông minh, khỏe mạnh, hiếu thảo.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn nghi lễ của Lễ tục vòng đời",
-    t: "Cưới gả (Văn khấn yết cáo Gia thần, Gia Tiên)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy Tổ tiên nội ngoại họ ...\nHôm nay ngày lành tháng tốt, gia đình chúng con tổ chức lễ cưới/hỏi cho hai cháu ... và ...\nThành tâm yết cáo thần linh và gia tiên chứng giám, phù hộ cho đôi vợ chồng trẻ trăm năm hạnh phúc, hòa thuận.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn nghi lễ của Lễ tục vòng đời",
-    t: "Văn khấn lễ động thổ",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Long mạch, Thổ công.\nHôm nay ngày lành tháng tốt, tín chủ con là: ... xin làm lễ Động thổ khởi công xây dựng tại: ...\nKính xin chư vị cho phép, phù hộ công trình thi công an toàn, thuận lợi, bền vững.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn nghi lễ của Lễ tục vòng đời",
-    t: "Lễ nhập trạch (Văn khấn thần linh)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần cai quản xứ này.\nHôm nay ngày lành tháng tốt, tín chủ con là: ... dọn về nhà mới tại: ...\nThành tâm làm lễ Nhập trạch, kính xin chư vị Tôn thần chứng giám và phù hộ cho gia đạo bình an, thịnh vượng.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn nghi lễ của Lễ tục vòng đời",
-    t: "Lễ nhập trạch (Văn khấn cáo yết Gia Tiên)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Tổ tiên nội ngoại họ ...\nHôm nay ngày lành tháng tốt, chúng con làm lễ Nhập trạch về nhà mới tại: ...\nKính mời ông bà tổ tiên về an vị tại nơi ở mới, phù hộ cho con cháu ấm êm, khỏe mạnh, làm ăn phát đạt.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn nghi lễ của Lễ tục vòng đời",
-    t: "Lễ tân gia (VK Yết cáo Táo quân Thổ thần)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy ngài Đông Trù Tư Mệnh Táo Phủ Thần Quân, ngài Bản xứ Thổ địa.\nHôm nay gia đình con tổ chức lễ Tân gia tại: ... Thành tâm dâng lễ tạ ơn và cầu xin che chở cho ngôi nhà mới luôn ấm no, bình an.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn nghi lễ của Lễ tục vòng đời",
-    t: "Lễ tân gia (Văn cúng Gia tiên)",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Tổ tiên nội ngoại họ ...\nHôm nay nhân lễ Tân gia nhà mới, con cháu thành tâm dâng lễ kính mời gia tiên về chứng giám, phù hộ gia đạo an khang, con cháu đoàn kết.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn nghi lễ của Lễ tục vòng đời",
-    t: "Văn khấn lễ khai trương cửa hàng",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chư vị Tôn thần, Thành hoàng, Thổ địa, Thần tài.\nHôm nay ngày lành tháng tốt, tín chủ con là: ... khai trương cửa hàng tại: ...\nThành tâm dâng lễ vật, cầu xin kinh doanh thuận buồm xuôi gió, buôn may bán đắt, tài lộc vượng tiến.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn nghi lễ của Lễ tục vòng đời",
-    t: "Văn khấn Bồi hoàn địa mạch",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Long mạch, Sơn thần.\nNay việc xây dựng/sửa sang tại: ... đã hoàn tất. Tín chủ con thành tâm làm lễ Bồi hoàn địa mạch, tạ lỗi nếu có mạo phạm long mạch đất đai, cầu xin đất lành chim đậu, gia đạo hưng thịnh.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-
-  // 6. Văn khấn dâng sao giải hạn (9)
-  {
-    g: "Văn khấn dâng sao giải hạn",
-    t: "Văn khấn giải hạn sao Thái Dương",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đức Nhật Cung Thái Dương Thiên Tử Tinh Quân.\nHôm nay ngày ... tháng ..., tín chủ con là: ..., sinh năm: ..., ngụ tại: ...\nThành tâm dâng lễ cúng sao Thái Dương. Kính xin Tinh quân phù hộ sức khỏe dồi dào, công danh rạng rỡ, tránh mọi thị phi, bình an cát tường.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn dâng sao giải hạn",
-    t: "Văn khấn giải hạn sao Thái Âm",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đức Nguyệt Cung Thái Âm Hoàng Hậu Tinh Quân.\nTín chủ con là: ..., sinh năm: ..., ngụ tại: ...\nThành tâm dâng lễ cúng sao Thái Âm. Cầu xin Tinh quân che chở bình an, tài lộc thuận lợi, sức khỏe dồi dào.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn dâng sao giải hạn",
-    t: "Văn khấn giải hạn sao Mộc Đức",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đức Đông Phương Giáp Ất Mộc Đức Tinh Quân.\nTín chủ con là: ..., sinh năm: ..., ngụ tại: ...\nThành tâm dâng lễ cúng sao Mộc Đức. Cầu xin một năm an hòa, gặp nhiều quý nhân phù trợ.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn dâng sao giải hạn",
-    t: "Văn khấn giải hạn sao Vân Hán",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đức Nam Phương Bính Đinh Hỏa Đức Tinh Quân.\nTín chủ con là: ..., sinh năm: ..., ngụ tại: ...\nThành tâm dâng lễ giải hạn sao Vân Hán. Kính xin Tinh quân gia hộ giải trừ điều không may, giữ tâm bình an, mọi việc suôn sẻ.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn dâng sao giải hạn",
-    t: "Văn khấn giải hạn sao Thổ Tú",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đức Trung Ương Mậu Kỷ Thổ Đức Tinh Quân.\nTín chủ con là: ..., sinh năm: ..., ngụ tại: ...\nThành tâm dâng lễ giải hạn sao Thổ Tú. Cầu xin tránh điều xui rủi, gia đạo yên ấm, sức khỏe bền lâu.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn dâng sao giải hạn",
-    t: "Văn khấn giải hạn sao Thái Bạch",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đức Tây Phương Canh Tân Kim Đức Tinh Quân.\nTín chủ con là: ..., sinh năm: ..., ngụ tại: ...\nThành tâm dâng lễ giải hạn sao Thái Bạch. Kính xin Tinh quân từ bi hóa giải hao tài, thị phi, phù hộ bình an.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn dâng sao giải hạn",
-    t: "Văn khấn giải hạn sao Thủy Diệu",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đức Bắc Phương Nhâm Quý Thủy Đức Tinh Quân.\nTín chủ con là: ..., sinh năm: ..., ngụ tại: ...\nThành tâm dâng lễ giải hạn sao Thủy Diệu. Cầu xin tài lộc hanh thông, tránh điều khẩu thiệt, bình an.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn dâng sao giải hạn",
-    t: "Văn khấn giải hạn sao La Hầu",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đức Thiên Cung Thần Thủ La Hầu Tinh Quân.\nTín chủ con là: ..., sinh năm: ..., ngụ tại: ...\nThành tâm dâng lễ giải hạn sao La Hầu. Kính xin Tinh quân giải trừ tai ách, giữ gìn sức khỏe và bình an cho gia đạo.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-  {
-    g: "Văn khấn dâng sao giải hạn",
-    t: "Văn khấn giải hạn sao Kế Đô",
-    b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đức Thiên Vĩ Cung Phân Kế Đô Tinh Quân.\nTín chủ con là: ..., sinh năm: ..., ngụ tại: ...\nThành tâm dâng lễ giải hạn sao Kế Đô. Kính xin hóa giải muộn phiền, tai ương, cầu chúc sức khỏe và bình an.\n\nNam mô A Di Đà Phật! (3 lần)"
-  },
-
-  // 7. Văn khấn trong tang lễ (17)
+  { g: "Nguyên tắc cúng, khấn, vái, lạy", t: "Nguyên tắc Cúng, Khấn, Vái, Lạy", yNghia: "Thể hiện lòng thành kính, biết ơn tổ tiên và các bậc thần linh. Tâm an, ý thiện là gốc của mọi nghi lễ truyền thống.", leVat: "Hương hoa, đèn/nến, nước sạch, hoa quả tươi; tùy nghi thức có thể chuẩn bị thêm trầu cau, bánh oản, mâm mặn hoặc chay.", nghiThuc: "Trang phục chỉnh tề, không gian sạch sẽ; thắp hương số lẻ (1 hoặc 3 nén), vái 3 vái trước và sau khi khấn.", b: "Khi hành lễ cần giữ tâm thanh tịnh, đọc rõ ràng, chậm rãi, hướng lòng biết ơn và cầu chúc bình an cho gia đạo.\n\n• Cúng: là bày tỏ lòng thành kính qua lễ vật.\n• Khấn: là lời cầu nguyện, trình báo với thần linh và gia tiên.\n• Vái: chắp tay ngang ngực, cúi đầu thành kính.\n• Lạy: quỳ lạy sát đất biểu thị sự tôn kính cao nhất (thông thường lạy Phật 3 lạy, lạy gia tiên 3 hoặc 4 lạy)." },
+  { g: "Văn khấn tết Nguyên Đán", t: "Văn khấn ông Táo lên chầu Trời (23 tháng chạp)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.\nCon kính lạy ngài Đông Trù Tư Mệnh Táo Phủ Thần Quân.\n\nTín chủ con là: ..., ngụ tại: ...\nHôm nay ngày 23 tháng Chạp, tín chủ thành tâm sắm sửa hương hoa, lễ vật, xiêm hài áo mũ kính dâng lên Tôn thần, kính tiễn Tôn thần lên chầu Ngọc Hoàng Thượng Đế.\nCúi xin Tôn thần tâu trình điều tốt đẹp, phù hộ gia đạo năm mới bình an, ấm no, hạnh phúc.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn tết Nguyên Đán", t: "Văn khấn lễ Chạp", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Thổ địa, Long mạch, Thần linh cai quản xứ này.\nCon kính lạy Tổ tiên nội ngoại họ ...\n\nHôm nay ngày ... tháng Chạp, tín chủ con là: ..., ngụ tại: ...\nNhân dịp lễ Chạp cuối năm, chúng con thành tâm tảo mộ, sửa sang hương khói, dâng lễ vật kính mời gia tiên về đón Tết cùng con cháu.\nCầu xin phù hộ cho toàn gia mạnh khỏe, bình an, vạn sự cát tường.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn tết Nguyên Đán", t: "Văn khấn lễ Tất Niên", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân.\nCon kính lạy Tổ tiên nội ngoại họ ...\n\nHôm nay là ngày Tất niên, năm cũ sắp qua, năm mới sắp sang.\nTín chủ con là: ..., ngụ tại: ...\nThành tâm sắm sửa mâm cơm tất niên dâng lên trước án, tạ ơn chư vị Tôn thần và gia tiên đã phù hộ độ trì suốt năm qua. Kính mời chư vị giáng lâm thụ hưởng lễ vật.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn tết Nguyên Đán", t: "Giao thừa ngoài trời", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.\nCon kính lạy Đức Đương lai hạ sinh Di Lặc Tôn Phật.\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Cựu niên Đương cai Hành khiển, ngài Tân niên Đương cai Hành khiển.\n\nNay là phút Giao thừa, tín chủ con là: ..., ngụ tại: ...\nThành tâm sắm sửa hương hoa lễ vật, dâng lên trước án, kính cẩn tiễn đưa vị Hành khiển năm cũ, đón chào vị Hành khiển năm mới. Cầu xin năm mới an khang thịnh vượng, vạn sự cát tường.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn tết Nguyên Đán", t: "Giao thừa trong nhà", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chín phương trời, mười phương chư Phật.\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Bản gia Táo quân, Thổ địa, Long mạch.\nCon kính lạy Tổ tiên nội ngoại họ ...\n\nNay là phút Giao thừa năm cũ qua đi, năm mới vừa đến. Tín chủ con là: ..., ngụ tại: ...\nThành tâm dâng lễ trước án, kính mời chư vị Tôn thần và gia tiên giáng lâm thụ hưởng. Cầu xin năm mới gia đạo bình an, con cháu hiếu thuận, công việc hanh thông.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn tết Nguyên Đán", t: "Thần linh trong nhà (ngày mồng Một Tết)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chín phương trời, mười phương chư Phật.\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Bản gia Thổ công, Táo quân, Long mạch, Tài thần.\n\nHôm nay ngày mồng Một tháng Giêng năm mới.\nTín chủ con là: ..., ngụ tại: ...\nThành tâm sắm sửa hương hoa lễ vật dâng lên trước án, kính chúc tân niên và cầu xin chư vị Tôn thần phù hộ cho gia đình cả năm an khang, thịnh vượng, bình an.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn tết Nguyên Đán", t: "Khấn Tổ Tiên (ngày mồng Một Tết)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Tổ tiên nội ngoại họ ...\nHôm nay ngày mồng Một Tết Nguyên Đán, tín chủ con là: ... cùng toàn thể gia quyến ngụ tại: ...\nThành tâm dâng hương hoa, lễ vật, mâm cơm đầu năm kính mời ông bà tổ tiên nội ngoại giáng lâm về nhà hưởng lễ, chứng giám lòng thành.\nCầu xin tổ tiên phù hộ độ trì cho con cháu năm mới sức khỏe dồi dào, học hành tiến tới, làm ăn phát đạt.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn tết Nguyên Đán", t: "Văn khấn tạ năm mới (hóa vàng)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chín phương trời, mười phương chư Phật.\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy Tổ tiên nội ngoại họ ...\n\nHôm nay ngày mùng ... tháng Giêng, tín chủ con là: ..., ngụ tại: ...\nLễ Tết Nguyên Đán đã trọn, chúng con thành tâm làm lễ hóa vàng tạ năm mới, kính tiễn chư vị Tôn thần và gia tiên nội ngoại. Cầu xin phù hộ năm mới vạn sự bình an, hanh thông.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn các tiết trong năm", t: "Văn khấn tết Nguyên Tiêu (Lễ thượng nguyên)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chín phương trời, mười phương chư Phật.\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy Tổ tiên nội ngoại họ ...\n\nHôm nay ngày Rằm tháng Giêng (Tết Nguyên Tiêu), tín chủ con là: ..., ngụ tại: ...\nThành tâm sắm sửa hương hoa, lễ vật dâng lên trước án. Cầu xin một năm mới bình an, sức khỏe, tài lộc, vạn sự cát tường.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn các tiết trong năm", t: "Văn khấn cúng sao giải hạn (Rằm tháng giêng)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chư Phật mười phương, chư vị Tinh tú.\nHôm nay ngày Rằm tháng Giêng, tín chủ con là: ..., sinh năm: ..., ngụ tại: ...\nThành tâm thiết lễ dâng sao giải hạn, kính xin chư vị Tinh quân từ bi gia hộ cho bản mệnh tai qua nạn khỏi, bệnh tật tiêu trừ, bình an thịnh vượng.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn các tiết trong năm", t: "Tiết Thanh Minh (Văn khấn lễ âm phần Long Mạch, Sơn Thần Thổ phủ nơi mộ)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chư vị Long mạch, Sơn thần, Thổ phủ cai quản khu mộ phần này.\nHôm nay nhân tiết Thanh Minh, tín chủ con là: ... đại diện gia đình họ ...\nThành tâm dâng hương hoa lễ vật xin phép được sửa sang, tảo mộ phần tổ tiên. Kính mong chư vị thần linh che chở cho nơi an nghỉ được yên ổn, vượng khí.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn các tiết trong năm", t: "Tiết Thanh Minh (Văn khấn lễ vong linh ngoài mộ)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy hương linh ... (tên người quá cố).\nHôm nay nhân tiết Thanh Minh, con cháu trong gia đình thành tâm đến viếng mộ, dâng hương hoa lễ vật, tưởng nhớ công ơn người đã khuất.\nCầu mong hương linh an nghỉ nơi cõi vĩnh hằng, phù hộ cho con cháu bình an mạnh khỏe.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn các tiết trong năm", t: "Văn khấn tết Hàn Thực (ngày 3 tháng 3)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy Tổ tiên nội ngoại họ ...\nHôm nay ngày mùng 3 tháng 3 âm lịch (Tết Hàn Thực), tín chủ con là: ..., ngụ tại: ...\nThành tâm dâng bánh trôi, bánh chay cùng hương hoa lễ vật kính mời gia tiên về chứng giám và thụ hưởng lễ vật.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn các tiết trong năm", t: "Văn khấn tết Đoan Ngọ (ngày 5 tháng 5)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy Tổ tiên nội ngoại họ ...\nHôm nay ngày mùng 5 tháng 5 âm lịch (Tết Đoan Ngọ), tín chủ con là: ..., ngụ tại: ...\nThành tâm dâng cơm rượu, hoa quả, bánh tro, hương hoa lễ vật cầu xin gia đạo bình an, sâu bọ tiêu trừ, mùa màng tươi tốt.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn các tiết trong năm", t: "Tiết Trung Nguyên 15 tháng 7 (Khấn Thần linh tại nhà)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Bản gia Thổ công, Táo quân, Long mạch.\nHôm nay ngày Rằm tháng 7 (tiết Trung Nguyên), tín chủ con là: ..., ngụ tại: ...\nThành tâm dâng lễ vật trước án, kính xin chư vị Tôn thần chứng giám lòng thành, phù hộ gia đạo bình an.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn các tiết trong năm", t: "Tiết Trung Nguyên 15 tháng 7 (Khấn tổ tiên tại nhà)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Tổ tiên nội ngoại họ ...\nHôm nay ngày Rằm tháng 7, mùa Vu Lan báo hiếu, tín chủ con là: ..., ngụ tại: ...\nThành tâm sắm sửa lễ vật dâng lên trước án, tưởng nhớ công ơn sinh thành dưỡng dục. Kính mời gia tiên giáng lâm thụ hưởng.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn các tiết trong năm", t: "Tiết Trung Nguyên 15 tháng 7 (Khấn chúng sinh ngoài trời)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đức Địa Tạng Vương Bồ Tát, Đức Tiêu Diện Đại Sĩ.\nHôm nay ngày Rằm tháng 7, xá tội vong nhân.\nTín chủ con là: ..., ngụ tại: ... thành tâm bày mâm lễ chay (cháo loãng, bỏng, bánh kẹo, hoa quả) thí thực cho các cô hồn, vong linh không nơi nương tựa. Nguyện cầu các hương linh được no đủ, siêu sinh tịnh độ.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn các tiết trong năm", t: "Tiết Trung Nguyên 15 tháng 7 (cúng phóng sinh)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chư Phật mười phương, chư vị Bồ Tát.\nHôm nay ngày Rằm tháng 7, tín chủ con là: ... thành tâm làm lễ phóng sinh, hồi hướng công đức cho cửu huyền thất tổ, cha mẹ hiện tiền tăng long phước thọ, chúng sinh an lạc.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn các tiết trong năm", t: "Tết Trung Thu 15 tháng 8 AL (Cúng tổ tiên tết Trung Thu)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy Tổ tiên nội ngoại họ ...\nHôm nay ngày Rằm tháng 8 (Tết Trung Thu), tín chủ con là: ..., ngụ tại: ...\nThành tâm dâng bánh Trung Thu, ngũ quả, trà hoa kính mời tổ tiên về sum họp cùng con cháu.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn các tiết trong năm", t: "Tết Hạ Nguyên (Văn khấn tổ tiên - Tết cơm mới)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy Tổ tiên nội ngoại họ ...\nHôm nay ngày Rằm tháng 10 (Tết Hạ Nguyên - Tết cơm mới), tín chủ con là: ..., ngụ tại: ...\nThành tâm dâng cơm gạo mới, lễ vật tạ ơn trời đất và tổ tiên đã phù hộ mùa màng bội thu, gia đình no ấm.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn Mồng Một và Mười Rằm", t: "Văn khấn Tổ công và các vị thần", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Bản gia Thổ công, Táo quân, Long mạch.\nHôm nay ngày ... tháng ... năm ...\nTín chủ con là: ..., ngụ tại: ...\nThành tâm sắm sửa hương hoa, lễ vật dâng lên trước án. Kính xin chư vị Tôn thần chứng giám, phù hộ cho gia đình bình an, sức khỏe, tài lộc.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn Mồng Một và Mười Rằm", t: "Văn Khấn Gia tiên", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Tổ tiên nội ngoại họ ...\nHôm nay ngày ... tháng ... năm ...\nTín chủ con là: ..., ngụ tại: ...\nThành tâm dâng hương hoa, quả tươi, trà nước trước án. Kính mời ông bà tổ tiên giáng lâm thụ hưởng, phù hộ cho con cháu khỏe mạnh, bình an, thuận hòa.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Lễ cúng mụ (Văn khấn cúng Mụ)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đệ nhất Thiên tỷ Đại tiên chúa, 12 Bà Mụ và các Đức Thầy.\nHôm nay cháu ... (tên bé) tròn đầy tháng.\nVợ chồng con là: ..., ngụ tại: ... thành tâm sắm sửa lễ vật xôi chè kính dâng tạ ơn các ngài đã nặn hình, che chở cho cháu. Cầu xin cháu hay ăn chóng lớn, bình an.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Lễ cúng mụ (Đầy năm)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy 12 Bà Mụ, 3 Đức Thầy, chư vị Tôn thần và Tổ tiên nội ngoại.\nHôm nay cháu ... tròn 1 tuổi (thôi nôi). Gia đình chúng con thành tâm dâng xôi chè, hoa quả tạ ơn và cầu xin cho cháu thông minh, khỏe mạnh, hiếu thảo.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Cưới gả (Văn khấn yết cáo Gia thần, Gia Tiên)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.\nCon kính lạy Tổ tiên nội ngoại họ ...\nHôm nay ngày lành tháng tốt, gia đình chúng con tổ chức lễ cưới/hỏi cho hai cháu ... và ...\nThành tâm yết cáo thần linh và gia tiên chứng giám, phù hộ cho đôi vợ chồng trẻ trăm năm hạnh phúc, hòa thuận.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Văn khấn lễ động thổ", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Long mạch, Thổ công.\nHôm nay ngày lành tháng tốt, tín chủ con là: ... xin làm lễ Động thổ khởi công xây dựng tại: ...\nKính xin chư vị cho phép, phù hộ công trình thi công an toàn, thuận lợi, bền vững.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Lễ nhập trạch (Văn khấn thần linh)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần cai quản xứ này.\nHôm nay ngày lành tháng tốt, tín chủ con là: ... dọn về nhà mới tại: ...\nThành tâm làm lễ Nhập trạch, kính xin chư vị Tôn thần chứng giám và phù hộ cho gia đạo bình an, thịnh vượng.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Lễ nhập trạch (Văn khấn cáo yết Gia Tiên)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Tổ tiên nội ngoại họ ...\nHôm nay ngày lành tháng tốt, chúng con làm lễ Nhập trạch về nhà mới tại: ...\nKính mời ông bà tổ tiên về an vị tại nơi ở mới, phù hộ cho con cháu ấm êm, khỏe mạnh, làm ăn phát đạt.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Lễ tân gia (VK Yết cáo Táo quân Thổ thần)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy ngài Đông Trù Tư Mệnh Táo Phủ Thần Quân, ngài Bản xứ Thổ địa.\nHôm nay gia đình con tổ chức lễ Tân gia tại: ... Thành tâm dâng lễ tạ ơn và cầu xin che chở cho ngôi nhà mới luôn ấm no, bình an.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Lễ tân gia (Văn cúng Gia tiên)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Tổ tiên nội ngoại họ ...\nHôm nay nhân lễ Tân gia nhà mới, con cháu thành tâm dâng lễ kính mời gia tiên về chứng giám, phù hộ gia đạo an khang, con cháu đoàn kết.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Văn khấn lễ khai trương cửa hàng", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chư vị Tôn thần, Thành hoàng, Thổ địa, Thần tài.\nHôm nay ngày lành tháng tốt, tín chủ con là: ... khai trương cửa hàng tại: ...\nThành tâm dâng lễ vật, cầu xin kinh doanh thuận buồm xuôi gió, buôn may bán đắt, tài lộc vượng tiến.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn nghi lễ của Lễ tục vòng đời", t: "Văn khấn Bồi hoàn địa mạch", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị Long mạch, Sơn thần.\nNay việc xây dựng/sửa sang tại: ... đã hoàn tất. Tín chủ con thành tâm làm lễ Bồi hoàn địa mạch, tạ lỗi nếu có mạo phạm long mạch đất đai, cầu xin đất lành chim đậu, gia đạo hưng thịnh.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Thái Dương", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đức Nhật Cung Thái Dương Thiên Tử Tinh Quân.\nHôm nay ngày ... tháng ..., tín chủ con là: ..., sinh năm: ..., ngụ tại: ...\nThành tâm dâng lễ cúng sao Thái Dương. Kính xin Tinh quân phù hộ sức khỏe dồi dào, công danh rạng rỡ, tránh mọi thị phi, bình an cát tường.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Thái Âm", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đức Nguyệt Cung Thái Âm Hoàng Hậu Tinh Quân.\nTín chủ con là: ..., sinh năm: ..., ngụ tại: ...\nThành tâm dâng lễ cúng sao Thái Âm. Cầu xin Tinh quân che chở bình an, tài lộc thuận lợi, sức khỏe dồi dào.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Mộc Đức", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đức Đông Phương Giáp Ất Mộc Đức Tinh Quân.\nTín chủ con là: ..., sinh năm: ..., ngụ tại: ...\nThành tâm dâng lễ cúng sao Mộc Đức. Cầu xin một năm an hòa, gặp nhiều quý nhân phù trợ.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Vân Hán", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đức Nam Phương Bính Đinh Hỏa Đức Tinh Quân.\nTín chủ con là: ..., sinh năm: ..., ngụ tại: ...\nThành tâm dâng lễ giải hạn sao Vân Hán. Kính xin Tinh quân gia hộ giải trừ điều không may, giữ tâm bình an, mọi việc suôn sẻ.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Thổ Tú", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đức Trung Ương Mậu Kỷ Thổ Đức Tinh Quân.\nTín chủ con là: ..., sinh năm: ..., ngụ tại: ...\nThành tâm dâng lễ giải hạn sao Thổ Tú. Cầu xin tránh điều xui rủi, gia đạo yên ấm, sức khỏe bền lâu.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Thái Bạch", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đức Tây Phương Canh Tân Kim Đức Tinh Quân.\nTín chủ con là: ..., sinh năm: ..., ngụ tại: ...\nThành tâm dâng lễ giải hạn sao Thái Bạch. Kính xin Tinh quân từ bi hóa giải hao tài, thị phi, phù hộ bình an.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Thủy Diệu", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đức Bắc Phương Nhâm Quý Thủy Đức Tinh Quân.\nTín chủ con là: ..., sinh năm: ..., ngụ tại: ...\nThành tâm dâng lễ giải hạn sao Thủy Diệu. Cầu xin tài lộc hanh thông, tránh điều khẩu thiệt, bình an.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao La Hầu", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đức Thiên Cung Thần Thủ La Hầu Tinh Quân.\nTín chủ con là: ..., sinh năm: ..., ngụ tại: ...\nThành tâm dâng lễ giải hạn sao La Hầu. Kính xin Tinh quân giải trừ tai ách, giữ gìn sức khỏe và bình an cho gia đạo.\n\nNam mô A Di Đà Phật! (3 lần)" },
+  { g: "Văn khấn dâng sao giải hạn", t: "Văn khấn giải hạn sao Kế Đô", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đức Thiên Vĩ Cung Phân Kế Đô Tinh Quân.\nTín chủ con là: ..., sinh năm: ..., ngụ tại: ...\nThành tâm dâng lễ giải hạn sao Kế Đô. Kính xin hóa giải muộn phiền, tai ương, cầu chúc sức khỏe và bình an.\n\nNam mô A Di Đà Phật! (3 lần)" },
   { g: "Văn khấn trong tang lễ", t: "Ý nghĩa các văn khấn", b: "Các nghi lễ và bài văn khấn trong tang lễ thể hiện lòng hiếu kính, tiễn đưa người thân quá cố về nơi an nghỉ cuối cùng một cách trang nghiêm, trọn vẹn đạo nghĩa." },
   { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Thiết Linh", b: "Nam mô A Di Đà Phật! (3 lần)\n\nGia đình chúng con thành tâm làm lễ Thiết Linh (lập bàn thờ linh vị) cho hương linh ... Kính mong hương linh an vị, chứng giám lòng hiếu kính của con cháu." },
   { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Thành Phục", b: "Nam mô A Di Đà Phật! (3 lần)\n\nToàn thể con cháu thành tâm mặc tang phục làm lễ Thành Phục, bày tỏ lòng thương tiếc vô hạn trước hương linh ..." },
@@ -1099,8 +915,6 @@ const VK_DATA = [
   { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Cải Cát", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chư vị Sơn thần, Long mạch, Thổ địa. Gia đình xin làm lễ Cải cát (sang cát, bốc mộ) cho hương linh ..., kính mong mọi việc thuận lợi, bình an." },
   { g: "Văn khấn trong tang lễ", t: "Văn Khấn cách miền trần thế", b: "Nam mô A Di Đà Phật! (3 lần)\n\nHương linh đã rời cõi trần thế, nguyện cầu hương linh buông bỏ muộn phiền, thanh thản về nơi an lành." },
   { g: "Văn khấn trong tang lễ", t: "Văn khấn lễ Long Mạch Sơn Thần và Thổ Thần", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Long Mạch, Sơn Thần, Thổ Thần cai quản khu đất mộ phần. Xin chứng giám lòng thành và che chở cho phần mộ tổ tiên." },
-
-  // 8. Văn Khấn khi cúng giỗ (9)
   { g: "Văn Khấn khi cúng giỗ", t: "Ý nghĩa khi cúng giỗ", b: "Cúng giỗ là truyền thống hiếu nghĩa 'uống nước nhớ nguồn' của người Việt, giúp con cháu tưởng nhớ công ơn ông bà cha mẹ và gắn kết tình thân gia đình." },
   { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn Thổ Thần, Táo Quân, Long Mạch, và các vị Thần Linh trước khi giỗ đầu", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Thổ Thần, Táo Quân, Long Mạch và chư vị Tôn thần. Ngày mai là giỗ đầu của ..., gia đình xin báo cáo và kính mời hương linh về hưởng lễ." },
   { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn ngày giỗ đầu", b: "Nam mô A Di Đà Phật! (3 lần)\n\nHôm nay ngày giỗ đầu (Tiểu tường) của ..., con cháu thành tâm dâng mâm cơm lễ vật, kính mời hương linh giáng lâm thụ hưởng." },
@@ -1110,14 +924,10 @@ const VK_DATA = [
   { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn Gia tiên ngày giỗ Tiên Thường (Cát Kỵ)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Tổ tiên nội ngoại. Hôm nay lễ Tiên Thường trước ngày chính giỗ ..., kính mời gia tiên về chứng giám." },
   { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn Thổ Thần, Táo Quân, Long Mạch, và các vị Thần Linh vào chính ngày giỗ Thường (Cát Kỵ)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chư vị Tôn thần. Hôm nay chính ngày giỗ của ..., gia đình thành tâm sắm sửa lễ vật kính cáo." },
   { g: "Văn Khấn khi cúng giỗ", t: "Văn khấn Gia tiên ngày giỗ Thường (Cát Kỵ)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Tổ tiên nội ngoại. Hôm nay chính ngày giỗ của ..., con cháu kính mời hương linh cùng chư vị gia tiên về hưởng lễ, phù hộ độ trì." },
-
-  // 9. Văn khấn Thần Linh tại gia (4)
   { g: "Văn khấn Thần Linh tại gia", t: "Văn khấn Thổ công", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy ngài Bản gia Thổ công, Đông Trù Tư Mệnh Táo Phủ Thần Quân. Tín chủ thành tâm dâng hương cầu xin gia đạo bình an, thuận hòa." },
   { g: "Văn khấn Thần Linh tại gia", t: "Văn khấn Thần Tài", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Thần Tài vị tiền, Thổ Địa cai quản khu vực này. Tín chủ thành tâm dâng lễ cầu xin buôn bán hanh thông, tài lộc vượng tiến." },
   { g: "Văn khấn Thần Linh tại gia", t: "Văn khấn Thánh Sư", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Tổ sư nghề nghiệp, chư vị Thánh Sư. Tín chủ thành tâm tri ân công đức truyền nghề, cầu xin công việc thuận lợi, sáng suốt." },
   { g: "Văn khấn Thần Linh tại gia", t: "Văn khấn Tiền Chủ", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy ngài Tiền Chủ cai quản trong nhà này. Tín chủ thành tâm dâng lễ vật, kính xin phù hộ cho người đang ở được bình an, mạnh khỏe." },
-
-  // 10. Văn khấn tại Chùa (8)
   { g: "Văn khấn tại Chùa", t: "Văn khấn tại chùa", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy chư Phật mười phương, chư vị Bồ Tát, Hiền Thánh Tăng. Hôm nay tín chủ đến chùa lễ Phật, cầu xin tâm an, gia đạo bình an, phước lành." },
   { g: "Văn khấn tại Chùa", t: "Văn khấn lễ Phật", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đức Phật Thích Ca Mâu Ni, Đức Phật A Di Đà. Nguyện cầu thế giới hòa bình, gia đình an lạc, thân tâm thanh tịnh." },
   { g: "Văn khấn tại Chùa", t: "Văn khấn lễ Đức Ông", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đức Ông Tu Đạt Đa, Hộ Pháp thiện thần. Cầu xin gia hộ cho gia đình mạnh khỏe, công việc hanh thông." },
@@ -1126,8 +936,6 @@ const VK_DATA = [
   { g: "Văn khấn tại Chùa", t: "Văn khấn lễ Đức địa Tạng Vương Bồ Tát (U Minh giáo chủ)", b: "Nam mô Đại Nguyện Địa Tạng Vương Bồ Tát! (3 lần)\n\nKính xin Bồ Tát từ bi cứu độ cho gia tiên nội ngoại và chúng sinh được siêu sinh tịnh độ." },
   { g: "Văn khấn tại Chùa", t: "Văn khấn lễ Đức Quán Thế Âm Bồ Tát (Phật bà Quan Âm)", b: "Nam mô Đại Từ Đại Bi Quán Thế Âm Bồ Tát! (3 lần)\n\nKính xin Bồ Tát soi sáng, cứu khổ cứu nạn, che chở cho gia đình bình an." },
   { g: "Văn khấn tại Chùa", t: "Văn khấn xin giải trừ bệnh tật", b: "Nam mô Dược Sư Lưu Ly Quang Vương Phật! (3 lần)\n\nKính xin chư Phật gia hộ cho bệnh tật tiêu trừ, thân tâm an lạc, sớm ngày bình phục." },
-
-  // 11. Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ (8)
   { g: "Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ", t: "Văn khấn lễ Thành Hoàng ở Đình, Đền, Miếu", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy ngài Đương cảnh Thành Hoàng đại vương. Tín chủ thành tâm dâng lễ cầu xin ngài phù hộ cho dân an vật thịnh, gia đình bình an." },
   { g: "Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ", t: "Văn khấn lễ Tam Tòa Thánh Mẫu", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Tam Tòa Thánh Mẫu, Tứ Phủ Vạn Linh. Thành tâm dâng lễ cầu xin Mẫu thương xót, ban phước bình an." },
   { g: "Văn khấn cúng lễ tại Đình, Đền, Miếu, Phủ", t: "Văn khấn lễ Mẫu Thượng Ngàn (Ban Sơn Trang - chùa Hương)", b: "Nam mô A Di Đà Phật! (3 lần)\n\nCon kính lạy Đệ Nhị Thượng Ngàn Công Chúa. Thành tâm dâng lễ cầu xin bình an, sức khỏe, tài lộc." },
@@ -1145,59 +953,33 @@ function getVanKhanMeta(item) {
   const key = `${item.g || ""} ${item.t || ""}`.toLowerCase();
 
   if (!yNghia) {
-    if (key.includes("giao thừa")) {
-      yNghia = "Giao Thừa là thời khắc Trời Đất giao hòa, âm dương chuyển giao giữa năm cũ và năm mới. Lễ trừ tịch nhằm tiễn đưa vị Hành Khiển năm cũ, đón chào vị Hành Khiển năm mới và cầu bình an, tài lộc, vạn sự tốt lành cho gia đình.";
-    } else if (key.includes("táo quân") || key.includes("ông công") || key.includes("ông táo")) {
-      yNghia = "Ngày 23 tháng Chạp là dịp tiễn Táo Quân về chầu Trời, tâu báo việc thiện ác, nếp ăn ở trong gia đình suốt một năm qua. Nghi lễ nhắc nhở con cháu sống hiếu thuận, giữ gìn bếp lửa gia đạo ấm êm.";
-    } else if (key.includes("tất niên")) {
-      yNghia = "Lễ Tất niên khép lại năm cũ, tạ ơn chư vị thần linh và gia tiên đã phù hộ độ trì suốt năm qua. Đây cũng là dịp con cháu sum họp, đoàn viên và gửi gắm mong ước bình an cho năm mới.";
-    } else if (key.includes("hóa vàng") || key.includes("tiễn")) {
-      yNghia = "Lễ Hóa vàng (lễ tạ năm mới) thể hiện lòng tri ân, kính tiễn ông bà tổ tiên trở về cõi âm sau những ngày Tết sum vầy cùng con cháu, đồng thời cầu mong năm mới hanh thông, làm ăn phát đạt.";
-    } else if (key.includes("mùng 1") || key.includes("mồng một") || key.includes("mùng một") || key.includes("sóc")) {
-      yNghia = "Lễ cúng mùng 1 đầu tháng âm lịch giúp gia đình bày tỏ lòng thành kính với chư Phật, thần linh và tổ tiên, cầu mong một tháng mới thuận lợi, bình an, công việc suôn sẻ.";
-    } else if (key.includes("vu lan") || key.includes("rằm tháng 7") || key.includes("trung nguyên")) {
-      yNghia = "Rằm tháng 7 (lễ Vu Lan báo hiếu và xá tội vong nhân) là dịp con cháu bày tỏ lòng hiếu kính với cha mẹ, tổ tiên và khởi tâm từ bi bố thí, cầu siêu độ cho các hương linh.";
-    } else if (key.includes("rằm") || key.includes("vọng") || key.includes("nguyên tiêu") || key.includes("thượng nguyên")) {
-      yNghia = "Ngày Rằm (ngày Vọng) là thời điểm trăng tròn viên mãn, thuận lợi để tĩnh tâm, hướng thiện, dâng hương tưởng nhớ tổ tiên và cầu nguyện gia đạo an khang, phước lành.";
-    } else if (key.includes("sao") || key.includes("giải hạn")) {
-      yNghia = "Lễ dâng sao giải hạn là nét đẹp tín ngưỡng dân gian giúp người hành lễ giữ tâm an tĩnh, hướng thiện và cầu mong hóa giải những điều không may trong năm.";
-    } else if (key.includes("tang lễ") || key.includes("cải cát") || key.includes("tế ngu")) {
-      yNghia = "Nghi lễ trong tang lễ thể hiện đạo hiếu, lòng thương tiếc và sự tiễn đưa trang nghiêm đối với người thân đã khuất.";
-    } else if (key.includes("thần tài") || key.includes("thổ địa") || key.includes("thổ công")) {
-      yNghia = "Cúng Thần Linh tại gia nhằm cầu mong sự che chở của vị thần cai quản đất đai và tài lộc, giúp gia đình, cửa hàng buôn may bán đắt, vạn sự hanh thông.";
-    } else if (key.includes("nhập trạch") || key.includes("tân gia")) {
-      yNghia = "Lễ Nhập trạch / Tân gia là nghi thức báo cáo với chư vị Thần linh, Thổ Địa và mời gia tiên về an vị tại ngôi nhà mới, cầu mong cuộc sống mới ổn định, ấm no, bình an.";
-    } else if (key.includes("động thổ") || key.includes("khởi công")) {
-      yNghia = "Lễ Động thổ xin phép Thổ Công, Long Mạch và các vị thần linh cai quản khu đất trước khi xây dựng, sửa chữa, cầu mong quá trình thi công an toàn, thuận lợi.";
-    } else if (key.includes("khai trương") || key.includes("mở hàng")) {
-      yNghia = "Lễ Khai trương báo cáo thần linh khi bắt đầu kinh doanh hoặc mở hàng đầu năm, cầu mong công việc thuận buồm xuôi gió, khách hàng đông đúc, tài lộc dồi dào.";
-    } else if (key.includes("giỗ") || key.includes("kỵ nhật") || key.includes("tiên thường")) {
-      yNghia = "Ngày giỗ là dịp con cháu tưởng nhớ công ơn sinh thành, dưỡng dục của ông bà tổ tiên, giữ gìn truyền thống 'uống nước nhớ nguồn' và thắt chặt tình thân trong dòng tộc.";
-    } else if (key.includes("mụ") || key.includes("đầy năm") || key.includes("thôi nôi")) {
-      yNghia = "Lễ cúng Mụ (đầy tháng, thôi nôi) nhằm tạ ơn 12 Bà Mụ và các Đức Thầy đã nặn hình, che chở cho bé khỏe mạnh, bình an khôn lớn.";
-    } else if (key.includes("chùa") || key.includes("phật") || key.includes("bồ tát")) {
-      yNghia = "Đi lễ chùa giúp tâm hồn thanh tịnh, buông bỏ muộn phiền, hướng về điều thiện và cầu chúc bình an, trí tuệ cho bản thân và gia đình.";
-    } else if (key.includes("đình") || key.includes("đền") || key.includes("miếu") || key.includes("phủ")) {
-      yNghia = "Lễ tại Đình, Đền, Miếu, Phủ thể hiện lòng biết ơn với các bậc tiền nhân, thánh thần đã có công bảo hộ quê hương, đất nước và cầu bình an, thuận lợi.";
-    } else {
-      yNghia = `Nghi lễ "${item.t}" thể hiện lòng thành kính, sự biết ơn và truyền thống tâm linh tốt đẹp của người Việt. Người hành lễ giữ tâm thanh tịnh, hướng thiện để cầu mong bình an, thuận lợi cho bản thân và gia đình.`;
-    }
+    if (key.includes("giao thừa")) yNghia = "Giao Thừa là thời khắc Trời Đất giao hòa, âm dương chuyển giao giữa năm cũ và năm mới. Lễ trừ tịch nhằm tiễn đưa vị Hành Khiển năm cũ, đón chào vị Hành Khiển năm mới và cầu bình an, tài lộc, vạn sự tốt lành cho gia đình.";
+    else if (key.includes("táo quân") || key.includes("ông công") || key.includes("ông táo")) yNghia = "Ngày 23 tháng Chạp là dịp tiễn Táo Quân về chầu Trời, tâu báo việc thiện ác, nếp ăn ở trong gia đình suốt một năm qua. Nghi lễ nhắc nhở con cháu sống hiếu thuận, giữ gìn bếp lửa gia đạo ấm êm.";
+    else if (key.includes("tất niên")) yNghia = "Lễ Tất niên khép lại năm cũ, tạ ơn chư vị thần linh và gia tiên đã phù hộ độ trì suốt năm qua. Đây cũng là dịp con cháu sum họp, đoàn viên và gửi gắm mong ước bình an cho năm mới.";
+    else if (key.includes("hóa vàng") || key.includes("tiễn")) yNghia = "Lễ Hóa vàng (lễ tạ năm mới) thể hiện lòng tri ân, kính tiễn ông bà tổ tiên trở về cõi âm sau những ngày Tết sum vầy cùng con cháu, đồng thời cầu mong năm mới hanh thông, làm ăn phát đạt.";
+    else if (key.includes("mùng 1") || key.includes("mồng một") || key.includes("mùng một") || key.includes("sóc")) yNghia = "Lễ cúng mùng 1 đầu tháng âm lịch giúp gia đình bày tỏ lòng thành kính với chư Phật, thần linh và tổ tiên, cầu mong một tháng mới thuận lợi, bình an, công việc suôn sẻ.";
+    else if (key.includes("vu lan") || key.includes("rằm tháng 7") || key.includes("trung nguyên")) yNghia = "Rằm tháng 7 (lễ Vu Lan báo hiếu và xá tội vong nhân) là dịp con cháu bày tỏ lòng hiếu kính với cha mẹ, tổ tiên và khởi tâm từ bi bố thí, cầu siêu độ cho các hương linh.";
+    else if (key.includes("rằm") || key.includes("vọng") || key.includes("nguyên tiêu") || key.includes("thượng nguyên")) yNghia = "Ngày Rằm (ngày Vọng) là thời điểm trăng tròn viên mãn, thuận lợi để tĩnh tâm, hướng thiện, dâng hương tưởng nhớ tổ tiên và cầu nguyện gia đạo an khang, phước lành.";
+    else if (key.includes("sao") || key.includes("giải hạn")) yNghia = "Lễ dâng sao giải hạn là nét đẹp tín ngưỡng dân gian giúp người hành lễ giữ tâm an tĩnh, hướng thiện và cầu mong hóa giải những điều không may trong năm.";
+    else if (key.includes("tang lễ") || key.includes("cải cát") || key.includes("tế ngu")) yNghia = "Nghi lễ trong tang lễ thể hiện đạo hiếu, lòng thương tiếc và sự tiễn đưa trang nghiêm đối với người thân đã khuất.";
+    else if (key.includes("thần tài") || key.includes("thổ địa") || key.includes("thổ công")) yNghia = "Cúng Thần Linh tại gia nhằm cầu mong sự che chở của vị thần cai quản đất đai và tài lộc, giúp gia đình, cửa hàng buôn may bán đắt, vạn sự hanh thông.";
+    else if (key.includes("nhập trạch") || key.includes("tân gia")) yNghia = "Lễ Nhập trạch / Tân gia là nghi thức báo cáo với chư vị Thần linh, Thổ Địa và mời gia tiên về an vị tại ngôi nhà mới, cầu mong cuộc sống mới ổn định, ấm no, bình an.";
+    else if (key.includes("động thổ") || key.includes("khởi công")) yNghia = "Lễ Động thổ xin phép Thổ Công, Long Mạch và các vị thần linh cai quản khu đất trước khi xây dựng, sửa chữa, cầu mong quá trình thi công an toàn, thuận lợi.";
+    else if (key.includes("khai trương") || key.includes("mở hàng")) yNghia = "Lễ Khai trương báo cáo thần linh khi bắt đầu kinh doanh hoặc mở hàng đầu năm, cầu mong công việc thuận buồm xuôi gió, khách hàng đông đúc, tài lộc dồi dào.";
+    else if (key.includes("giỗ") || key.includes("kỵ nhật") || key.includes("tiên thường")) yNghia = "Ngày giỗ là dịp con cháu tưởng nhớ công ơn sinh thành, dưỡng dục của ông bà tổ tiên, giữ gìn truyền thống 'uống nước nhớ nguồn' và thắt chặt tình thân trong dòng tộc.";
+    else if (key.includes("mụ") || key.includes("đầy năm") || key.includes("thôi nôi")) yNghia = "Lễ cúng Mụ (đầy tháng, thôi nôi) nhằm tạ ơn 12 Bà Mụ và các Đức Thầy đã nặn hình, che chở cho bé khỏe mạnh, bình an khôn lớn.";
+    else if (key.includes("chùa") || key.includes("phật") || key.includes("bồ tát")) yNghia = "Đi lễ chùa giúp tâm hồn thanh tịnh, buông bỏ muộn phiền, hướng về điều thiện và cầu chúc bình an, trí tuệ cho bản thân và gia đình.";
+    else if (key.includes("đình") || key.includes("đền") || key.includes("miếu") || key.includes("phủ")) yNghia = "Lễ tại Đình, Đền, Miếu, Phủ thể hiện lòng biết ơn với các bậc tiền nhân, thánh thần đã có công bảo hộ quê hương, đất nước và cầu bình an, thuận lợi.";
+    else yNghia = `Nghi lễ "${item.t}" thể hiện lòng thành kính, sự biết ơn và truyền thống tâm linh tốt đẹp của người Việt. Người hành lễ giữ tâm thanh tịnh, hướng thiện để cầu mong bình an, thuận lợi cho bản thân và gia đình.`;
   }
 
   if (!leVat) {
-    if (key.includes("giao thừa")) {
-      leVat = "Hương, hoa tươi, đèn/nến, trầu cau, rượu sạch, nước lọc, mũ áo giấy dâng Hành Khiển (nếu cúng ngoài trời), xôi, gà trống luộc hoặc mâm lễ mặn/chay tùy điều kiện gia đình.";
-    } else if (key.includes("táo quân") || key.includes("ông táo")) {
-      leVat = "Hương, hoa, đèn/nến, trầu cau, 3 bộ mũ áo Táo Quân, 1–3 con cá chép (sống để phóng sinh hoặc cá chép giấy), mâm cơm mặn hoặc chay.";
-    } else if (key.includes("thần tài") || key.includes("thổ địa")) {
-      leVat = "Hương, hoa tươi, nước sạch, trái cây ngũ quả, trầu cau, trà, rượu; có thể thêm bộ tam sên hoặc cá lóc nướng tùy phong tục.";
-    } else if (key.includes("mụ") || key.includes("đầy năm") || key.includes("thôi nôi")) {
-      leVat = "12 chén chè nhỏ + 1 chén chè lớn, 12 đĩa xôi nhỏ + 1 đĩa xôi lớn, gà luộc (hoặc vịt/heo quay), trầu têm cánh phượng, hoa tươi, trà, rượu, đèn nến.";
-    } else if (key.includes("chùa") || key.includes("phật")) {
-      leVat = "Lễ chay tinh khiết: hương, hoa tươi, trái cây, bánh kẹo, trà nước (không dâng lễ mặn tại ban Phật).";
-    } else {
-      leVat = "Hương, hoa tươi, đèn hoặc nến, nước sạch, đĩa trái cây tươi, trầu cau; tùy điều kiện gia đình có thể chuẩn bị thêm mâm cơm mặn hoặc chay.";
-    }
+    if (key.includes("giao thừa")) leVat = "Hương, hoa tươi, đèn/nến, trầu cau, rượu sạch, nước lọc, mũ áo giấy dâng Hành Khiển (nếu cúng ngoài trời), xôi, gà trống luộc hoặc mâm lễ mặn/chay tùy điều kiện gia đình.";
+    else if (key.includes("táo quân") || key.includes("ông táo")) leVat = "Hương, hoa, đèn/nến, trầu cau, 3 bộ mũ áo Táo Quân, 1–3 con cá chép (sống để phóng sinh hoặc cá chép giấy), mâm cơm mặn hoặc chay.";
+    else if (key.includes("thần tài") || key.includes("thổ địa")) leVat = "Hương, hoa tươi, nước sạch, trái cây ngũ quả, trầu cau, trà, rượu; có thể thêm bộ tam sên hoặc cá lóc nướng tùy phong tục.";
+    else if (key.includes("mụ") || key.includes("đầy năm") || key.includes("thôi nôi")) leVat = "12 chén chè nhỏ + 1 chén chè lớn, 12 đĩa xôi nhỏ + 1 đĩa xôi lớn, gà luộc (hoặc vịt/heo quay), trầu têm cánh phượng, hoa tươi, trà, rượu, đèn nến.";
+    else if (key.includes("chùa") || key.includes("phật")) leVat = "Lễ chay tinh khiết: hương, hoa tươi, trái cây, bánh kẹo, trà nước (không dâng lễ mặn tại ban Phật).";
+    else leVat = "Hương, hoa tươi, đèn hoặc nến, nước sạch, đĩa trái cây tươi, trầu cau; tùy điều kiện gia đình có thể chuẩn bị thêm mâm cơm mặn hoặc chay.";
   }
 
   if (!nghiThuc) {
@@ -1638,7 +1420,6 @@ function renderVanKhan() {
   }));
 }
 
-function openZodiacEssay(id, mode) {
 const ZODIAC_DETAILS = {
   aries: {
     traits: {
@@ -1965,8 +1746,6 @@ function openTuViModal(y, isNam) {
   const sao = (isNam ? SAO_NAM : SAO_NU)[(tuoiMu - 1) % 9];
   const han = (isNam ? HAN_NAM : HAN_NU)[(tuoiMu - 1) % 8];
 
-  // Đánh giá tương quan ngũ hành bản mệnh với năm Đinh Mùi 2027 (Thủy - Thiên Hà Thủy)
-  const nguHanhNam2027 = "Thủy";
   let tuongQuan = "";
   if (menh === "Mộc") tuongQuan = "Năm 2027 (Thủy) tương sinh cho bản mệnh Mộc — rất thuận lợi để phát triển, mở rộng công việc.";
   else if (menh === "Kim") tuongQuan = "Bản mệnh Kim tương sinh cho năm 2027 (Thủy) — cần nỗ lực nhiều nhưng thành quả bền vững.";
@@ -1974,8 +1753,6 @@ function openTuViModal(y, isNam) {
   else if (menh === "Hỏa") tuongQuan = "Năm 2027 (Thủy) khắc Hỏa — nên đi từng bước chắc chắn, tránh nóng vội hay đầu tư lớn.";
   else tuongQuan = "Bản mệnh Thổ khắc Thủy — cần kiên nhẫn, giữ cân bằng tài chính và sức khỏe.";
 
-  // Kiểm tra Tam Tai / Kim Lâu / Hoang Ốc (tính theo tuổi mụ 2027 - Đinh Mùi)
-  const tamTaiChi = [5, 9, 1]; // Tỵ, Dậu, Sửu gặp Hợi-Tý-Sửu; năm Mùi (chi 7) là Tam Tai của tuổi Tỵ-Dậu-Sửu? (Thực tế Hợi-Mão-Mùi tam tai Tỵ-Ngọ-Mùi)
   const isTamTai = (chiIdx === 11 || chiIdx === 3 || chiIdx === 7);
   const duKL = tuoiMu % 9;
   const kimLauText = [1,3,6,8].includes(duKL) ? `Phạm Kim Lâu (${duKL===1?'Thân':duKL===3?'Thê':duKL===6?'Tử':'Súc'})` : "Không phạm Kim Lâu";
