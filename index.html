@@ -1722,11 +1722,126 @@ function openTuViModal(y, isNam) {
   const HAN_NAM = ["Huỳnh Tuyền","Tam Kheo","Ngũ Mộ","Thiên Tinh","Toán Tận","Thiên La","Địa Võng","Diêm Vương"];
   const HAN_NU  = ["Toán Tận","Thiên Tinh","Ngũ Mộ","Tam Kheo","Huỳnh Tuyền","Diêm Vương","Địa Võng","Thiên La"];
   const MENH_60 = ["Kim","Kim","Hỏa","Hỏa","Mộc","Mộc","Thổ","Thổ","Kim","Kim","Hỏa","Hỏa","Thủy","Thủy","Thổ","Thổ","Kim","Kim","Mộc","Mộc","Thủy","Thủy","Thổ","Thổ","Hỏa","Hỏa","Mộc","Mộc","Thủy","Thủy"];
+
+  const SAO_DESC = {
+    "Thái Dương": "Sao tốt (Cát tinh) — chủ về công danh, quý nhân phù trợ, làm ăn phát đạt, đặc biệt vượng vào tháng 6 và tháng 10 âm lịch.",
+    "Thái Âm": "Sao tốt (Cát tinh) — thuận lợi về tài lộc, bất động sản, hôn nhân, gia đạo có tin vui. Tháng 9 âm lịch rất vượng.",
+    "Mộc Đức": "Sao tốt (Cát tinh) — mang lại bình an, hòa thuận, công việc ổn định, gặp nhiều may mắn cuối năm.",
+    "Thổ Tú": "Sao trung tính — dễ có chuyện thị phi, hiểu lầm nhỏ hoặc tâm lý lo lắng. Nên giữ bình tĩnh, tránh tranh cãi tháng 4 và tháng 8 âm lịch.",
+    "Thủy Diệu": "Sao trung tính — có lộc bất ngờ, thuận lợi đi xa nhưng cần giữ lời ăn tiếng nói, tránh thị phi tháng 4 và tháng 8 âm lịch.",
+    "Vân Hớn": "Sao trung tính — dễ nóng nảy, vướng lời qua tiếng lại. Giữ tâm hòa nhã thì mọi việc đều êm đẹp, chú ý tháng 2 và tháng 8 âm lịch.",
+    "Thái Bạch": "Sao xấu (Hung tinh) — đề phòng hao tài tốn của, tranh chấp pháp lý hoặc tiểu nhân. Hạn chế đầu tư mạo hiểm, chú ý tháng 5 âm lịch.",
+    "La Hầu": "Sao xấu (Hung tinh) — dễ gặp thị phi, kiện tụng, căng thẳng tinh thần. Nên giữ sức khỏe và cẩn trọng tháng 1, tháng 7 âm lịch.",
+    "Kế Đô": "Sao xấu (Hung tinh) — dễ buồn phiền, hao tổn sức khỏe hoặc tài lộc. Đi xa và chi tiêu cần cân nhắc kỹ, chú ý tháng 3 và tháng 9 âm lịch."
+  };
+
+  const HAN_DESC = {
+    "Huỳnh Tuyền": "Cẩn trọng sức khỏe, tránh làm việc quá sức, hạn chế đi xa bằng đường sông nước.",
+    "Tam Kheo": "Chú ý bệnh về mắt, xương khớp, tay chân; hạn chế tụ tập chỗ đông người tránh va chạm.",
+    "Ngũ Mộ": "Cẩn thận trong giao dịch tiền bạc, tránh tin người quá mức hoặc mua hàng không rõ nguồn gốc.",
+    "Thiên Tinh": "Đề phòng tranh cãi, rắc rối giấy tờ và chú ý an toàn vệ sinh thực phẩm.",
+    "Toán Tận": "Chú ý an toàn giao thông và quản lý chi tiêu chặt chẽ, tránh mang nhiều tài sản khi ra ngoài.",
+    "Thiên La": "Tâm lý dễ bất an, lo nghĩ nhiều. Nên chia sẻ cùng người thân, giữ tinh thần lạc quan.",
+    "Địa Võng": "Dễ gặp hiểu lầm, thị phi trong quan hệ xã hội. Nên nhường nhịn, tránh tranh luận gay gắt.",
+    "Diêm Vương": "Chú ý sức khỏe người thân và bản thân, nhưng lại khá tốt về đường kinh doanh, buôn bán."
+  };
+
+  const canIdx = (y + 6) % 10;
+  const chiIdx = (y + 8) % 12;
+  const canChi = `${CAN[canIdx]} ${CHI[chiIdx]}`;
   const tuoiMu = 2027 - y + 1;
+  const menh = MENH_60[Math.floor((((y - 1924) % 60 + 60) % 60) / 2)];
+  const sao = (isNam ? SAO_NAM : SAO_NU)[(tuoiMu - 1) % 9];
+  const han = (isNam ? HAN_NAM : HAN_NU)[(tuoiMu - 1) % 8];
+
+  // Đánh giá tương quan ngũ hành bản mệnh với năm Đinh Mùi 2027 (Thủy - Thiên Hà Thủy)
+  const nguHanhNam2027 = "Thủy";
+  let tuongQuan = "";
+  if (menh === "Mộc") tuongQuan = "Năm 2027 (Thủy) tương sinh cho bản mệnh Mộc — rất thuận lợi để phát triển, mở rộng công việc.";
+  else if (menh === "Kim") tuongQuan = "Bản mệnh Kim tương sinh cho năm 2027 (Thủy) — cần nỗ lực nhiều nhưng thành quả bền vững.";
+  else if (menh === "Thủy") tuongQuan = "Bản mệnh Thủy bình hòa với năm 2027 (Thủy) — vận trình ổn định, dễ gặp người cùng chí hướng.";
+  else if (menh === "Hỏa") tuongQuan = "Năm 2027 (Thủy) khắc Hỏa — nên đi từng bước chắc chắn, tránh nóng vội hay đầu tư lớn.";
+  else tuongQuan = "Bản mệnh Thổ khắc Thủy — cần kiên nhẫn, giữ cân bằng tài chính và sức khỏe.";
+
+  // Kiểm tra Tam Tai / Kim Lâu / Hoang Ốc (tính theo tuổi mụ 2027 - Đinh Mùi)
+  const tamTaiChi = [5, 9, 1]; // Tỵ, Dậu, Sửu gặp Hợi-Tý-Sửu; năm Mùi (chi 7) là Tam Tai của tuổi Tỵ-Dậu-Sửu? (Thực tế Hợi-Mão-Mùi tam tai Tỵ-Ngọ-Mùi)
+  const isTamTai = (chiIdx === 11 || chiIdx === 3 || chiIdx === 7);
+  const duKL = tuoiMu % 9;
+  const kimLauText = [1,3,6,8].includes(duKL) ? `Phạm Kim Lâu (${duKL===1?'Thân':duKL===3?'Thê':duKL===6?'Tử':'Súc'})` : "Không phạm Kim Lâu";
+  const tamTaiText = isTamTai ? "Gặp năm Tam Tai (năm cuối)" : "Không phạm Tam Tai";
+
   const modal = $("tuViModal"), content = $("tuViModalContent");
   if (!modal || !content) return;
-  content.innerHTML = `<div class="zodiac-essay-title">Tử Vi 2027</div><div class="zodiac-essay-sub">${CAN[(y+6)%10]} ${CHI[(y+8)%12]} (${y}) • ${isNam?"Nam mạng":"Nữ mạng"} • ${tuoiMu} tuổi mụ</div><div class="tv-section"><h4>Tổng quan</h4><p>Bản mệnh: <strong>${MENH_60[Math.floor((((y-1924)%60+60)%60)/2)]}</strong> • Sao chiếu mệnh: <strong>${(isNam?SAO_NAM:SAO_NU)[(tuoiMu-1)%9]}</strong> • Hạn: <strong>${(isNam?HAN_NAM:HAN_NU)[(tuoiMu-1)%8]}</strong>.</p></div>`;
-  modal.classList.add("show"); modal.setAttribute("aria-hidden", "false");
+
+  content.innerHTML = `
+    <div class="zodiac-essay-title">Tử Vi 2027</div>
+    <div class="zodiac-essay-sub">${canChi} (${y}) • ${isNam ? "Nam mạng" : "Nữ mạng"} • ${tuoiMu} tuổi mụ</div>
+
+    <div class="tv-section">
+      <h4>1. Tổng quan năm Đinh Mùi 2027</h4>
+      <p>
+        • <strong>Bản mệnh:</strong> ${menh} (năm 2027: Thiên Hà Thủy)<br/>
+        • <strong>Đánh giá chung:</strong> ${tuongQuan}<br/>
+        • <strong>Vận hạn tuổi:</strong> ${tamTaiText} • ${kimLauText}
+      </p>
+    </div>
+
+    <div class="tv-section">
+      <h4>2. Sao chiếu mệnh & Hạn</h4>
+      <p>
+        • <strong>Sao ${sao}:</strong> ${SAO_DESC[sao] || ""}<br/><br/>
+        • <strong>Hạn ${han}:</strong> ${HAN_DESC[han] || ""}
+      </p>
+    </div>
+
+    <div class="tv-section">
+      <h4>3. Công danh – Sự nghiệp</h4>
+      <p>${menh === "Mộc" || menh === "Thủy"
+        ? "Công việc có nhiều cơ hội khởi sắc, dễ nhận được sự hỗ trợ từ cấp trên hoặc đối tác. Nên chủ động nắm bắt thời cơ trong nửa đầu năm."
+        : "Nên tập trung củng cố nền tảng hiện có, hoàn thiện kỹ năng và giữ mối quan hệ hài hòa nơi làm việc. Tránh thay đổi lớn khi chưa chuẩn bị kỹ."}</p>
+    </div>
+
+    <div class="tv-section">
+      <h4>4. Tài lộc – Tài chính</h4>
+      <p>${(sao === "Thái Dương" || sao === "Thái Âm" || sao === "Mộc Đức" || sao === "Thủy Diệu")
+        ? "Tài chính có dấu hiệu tích cực, nguồn thu ổn định và dễ có thêm lộc phụ. Tuy nhiên vẫn nên trích một phần tiết kiệm dự phòng."
+        : "Cần quản lý chi tiêu chặt chẽ, hạn chế cho vay mượn hoặc đầu tư mạo hiểm để tránh hao hụt tài sản ngoài ý muốn."}</p>
+    </div>
+
+    <div class="tv-section">
+      <h4>5. Tình cảm – Gia đạo</h4>
+      <p>Gia đạo nhìn chung êm ấm nếu biết lắng nghe và nhường nhịn nhau. Với người độc thân, năm 2027 có cơ hội gặp gỡ người phù hợp qua các mối quan hệ công việc hoặc bạn bè.</p>
+    </div>
+
+    <div class="tv-section">
+      <h4>6. Sức khỏe</h4>
+      <p>Chú ý nghỉ ngơi điều độ, ngủ đủ giấc và hạn chế thức khuya. Nên kiểm tra sức khỏe định kỳ và tập thể dục nhẹ nhàng mỗi ngày để tăng sức đề kháng.</p>
+    </div>
+
+    <div class="tv-section">
+      <h4>7. Lời khuyên cho năm 2027</h4>
+      <p>Giữ tâm bình an, làm việc ngay thẳng, chi tiêu có kế hoạch và trân trọng gia đình. Khi gặp chuyện bất ý, lấy sự điềm tĩnh để hóa giải sẽ giúp cả năm thuận lợi hơn.</p>
+    </div>
+  `;
+
+  const copyBtn = $("btnTuViCopy");
+  if (copyBtn) {
+    copyBtn.onclick = () => {
+      const txt = [
+        `TỬ VI 2027 — ${canChi} (${y}) • ${isNam ? "Nam mạng" : "Nữ mạng"} • ${tuoiMu} tuổi mụ`,
+        `1. Tổng quan: Bản mệnh ${menh}. ${tuongQuan} (${tamTaiText}, ${kimLauText}).`,
+        `2. Sao ${sao}: ${SAO_DESC[sao] || ""}`,
+        `   Hạn ${han}: ${HAN_DESC[han] || ""}`,
+        `3. Lời khuyên: Giữ tâm bình an, quản lý chi tiêu hợp lý và chăm sóc sức khỏe định kỳ.`
+      ].join("\n");
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      showToast("Đã sao chép tử vi 2027");
+    };
+  }
+
+  modal.classList.add("show");
+  modal.setAttribute("aria-hidden", "false");
+  modal.querySelector(".zodiac-essay-sheet")?.scrollTo({ top: 0, behavior: "instant" });
 }
 
 function renderTuVi2027View() {
