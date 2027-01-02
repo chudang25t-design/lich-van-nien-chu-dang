@@ -1639,15 +1639,226 @@ function renderVanKhan() {
 }
 
 function openZodiacEssay(id, mode) {
+const ZODIAC_DETAILS = {
+  aries: {
+    traits: {
+      overview: "Bạch Dương là cung mở đầu của 12 cung hoàng đạo, mang nguồn năng lượng Lửa nguyên bản. Họ sống thẳng thắn, nhiệt huyết, thích đi đầu và hiếm khi ngại thử thách mới.",
+      strengths: "Dũng cảm, quyết đoán, phản xạ nhanh, giàu tinh thần tiên phong. Khi đã đặt mục tiêu, Bạch Dương dốc toàn lực theo đuổi và truyền lửa cho những người xung quanh.",
+      weaknesses: "Dễ nóng vội, thiếu kiên nhẫn với những việc lặp lại chậm chạp. Đôi khi nói thẳng quá mức khiến người khác chạnh lòng dù bản tâm không hề có ác ý.",
+      career: "Hợp với công việc cần sự chủ động, tốc độ và khả năng dẫn dắt như kinh doanh, quản lý dự án, thể thao, sáng tạo nội dung hoặc khởi nghiệp.",
+      advice: "Hãy học cách chậm lại một nhịp trước những quyết định lớn và lắng nghe ý kiến trái chiều nhiều hơn. Sự kiên trì sẽ giúp nguồn năng lượng của bạn tạo nên thành quả bền vững."
+    },
+    love: {
+      overview: "Trong tình yêu, Bạch Dương yêu rất mãnh liệt, rõ ràng và chân thành. Họ không thích vòng vo hay trò chơi tình cảm; thích là nói, yêu là thể hiện hết mình.",
+      style: "Thích chủ động theo đuổi, thích những buổi hẹn hò năng động, mới mẻ và giàu cảm xúc. Khi yêu, họ bảo vệ người thương rất quyết liệt và luôn muốn đối phương tự hào về mình.",
+      match: "Hợp nhất với Sư Tử, Nhân Mã (cùng nhóm Lửa) hoặc Song Tử, Bảo Bình (nhóm Khí biết tạo không gian tự do và mới lạ).",
+      advice: "Tránh nóng nảy khi tranh cãi và đừng vội vàng kết luận lúc đang giận. Hãy cho người ấy cảm giác được lắng nghe chứ không chỉ được dẫn dắt."
+    }
+  },
+  taurus: {
+    traits: {
+      overview: "Kim Ngưu thuộc nhóm Đất, đại diện cho sự vững chãi, thực tế và bền bỉ. Họ không ồn ào phô trương nhưng làm việc gì cũng chắc chắn, có kế hoạch và đáng tin cậy.",
+      strengths: "Kiên nhẫn, chung thủy, có gu thẩm mỹ tinh tế, giỏi quản lý tài chính và giữ lời hứa. Khi gặp khó khăn, Kim Ngưu là chỗ dựa bình tĩnh cho cả tập thể.",
+      weaknesses: "Khá bướng bỉnh, ngại thay đổi thói quen cũ và đôi khi hơi chậm ra quyết định khi đứng trước cơ hội mới.",
+      career: "Phù hợp với tài chính, kế toán, bất động sản, ẩm thực, kiến trúc, thiết kế hoặc các ngành nghề đòi hỏi sự tỉ mỉ và tích lũy lâu dài.",
+      advice: "Đừng quá khép mình trước cái mới. Thỉnh thoảng bước ra khỏi vùng an toàn sẽ mở ra cho bạn những cơ hội bất ngờ mà vẫn giữ được sự ổn định."
+    },
+    love: {
+      overview: "Kim Ngưu yêu chậm mà chắc. Họ không dễ mở lòng nhưng một khi đã chọn ai thì rất chung thủy, sâu sắc và luôn nghĩ đến tương lai lâu dài.",
+      style: "Thể hiện tình yêu qua hành động thực tế hơn là lời nói hoa mỹ: quan tâm bữa ăn, giấc ngủ, sự an toàn và tạo dựng cuộc sống sung túc cho người thương.",
+      match: "Hợp với Xử Nữ, Ma Kết (cùng nhóm Đất đồng điệu lối sống) hoặc Cự Giải, Song Ngư (nhóm Nước ấm áp, tinh tế).",
+      advice: "Học cách chia sẻ cảm xúc bằng lời nói nhiều hơn thay vì giữ trong lòng. Đừng quá cố chấp khi xảy ra bất đồng."
+    }
+  },
+  gemini: {
+    traits: {
+      overview: "Song Tử mang nguyên tố Khí, nhanh nhạy, thông minh và cực kỳ linh hoạt. Trong đầu họ luôn có hàng loạt ý tưởng mới và niềm tò mò không giới hạn với thế giới xung quanh.",
+      strengths: "Hoạt ngôn, giao tiếp khéo léo, tiếp thu kiến thức nhanh, thích nghi tốt với mọi môi trường. Ở đâu có Song Tử, ở đó hiếm khi thiếu tiếng cười và câu chuyện thú vị.",
+      weaknesses: "Dễ phân tâm, cả thèm chóng chán và đôi khi thiếu kiên định khi phải tập trung sâu vào một việc duy nhất trong thời gian dài.",
+      career: "Rất hợp với truyền thông, bán hàng, báo chí, giáo dục, du lịch, công nghệ hoặc các công việc kết nối con người.",
+      advice: "Chọn ra 1–2 mục tiêu quan trọng nhất và đi đến cùng thay vì làm quá nhiều thứ cùng lúc. Sự tập trung sẽ nâng tầm tài năng của bạn."
+    },
+    love: {
+      overview: "Tình yêu với Song Tử bắt đầu từ sự đồng điệu về trí tuệ và những cuộc trò chuyện không dứt. Họ bị thu hút bởi người hài hước, cởi mở và hiểu biết.",
+      style: "Thích sự nhẹ nhàng, tươi mới, hay tạo bất ngờ bằng lời nói hoặc những chuyến đi ngắn. Không thích bị kiểm soát quá chặt hay rơi vào lối mòn nhàm chán.",
+      match: "Hợp với Thiên Bình, Bảo Bình (cùng nhóm Khí) hoặc Bạch Dương, Sư Tử (nhóm Lửa năng động).",
+      advice: "Khi yêu thật lòng, hãy dành thời gian lắng nghe cảm xúc sâu kín của đối phương thay vì chỉ dừng ở những câu chuyện vui vẻ bề ngoài."
+    }
+  },
+  cancer: {
+    traits: {
+      overview: "Cự Giải được Mặt Trăng chiếu mệnh, giàu cảm xúc, trực giác nhạy bén và luôn đặt gia đình lên hàng đầu. Bên ngoài có thể dè dặt, nhưng bên trong lại cực kỳ ấm áp và chu đáo.",
+      strengths: "Tận tâm, giàu lòng trắc ẩn, nhớ dai từng chi tiết nhỏ về người thân, giỏi chăm sóc và có khả năng cảm nhận tâm trạng người khác rất chuẩn.",
+      weaknesses: "Dễ nhạy cảm quá mức, hay suy nghĩ nhiều về chuyện cũ và khi tổn thương thường có xu hướng thu mình vào 'vỏ ốc'.",
+      career: "Hợp với lĩnh vực chăm sóc sức khỏe, giáo dục, ẩm thực, bất động sản, nghệ thuật, nhân sự hoặc công việc gắn với cộng đồng.",
+      advice: "Học cách buông bỏ những chuyện đã qua và đừng ôm hết cảm xúc của người khác vào mình. Nói ra mong muốn của bản thân sẽ giúp bạn nhẹ lòng hơn."
+    },
+    love: {
+      overview: "Trong tình yêu, Cự Giải là người hết lòng vì gia đình và người thương. Họ tìm kiếm sự an toàn, chân thành và một bến đỗ bình yên lâu dài.",
+      style: "Thích quan tâm, chăm sóc, nấu ăn ngon và tạo không gian ấm cúng. Khi yêu, họ rất chung thủy nhưng cũng rất sợ bị lạnh nhạt hay phản bội.",
+      match: "Hợp với Bọ Cạp, Song Ngư (cùng nhóm Nước sâu sắc) hoặc Kim Ngưu, Xử Nữ (nhóm Đất vững chãi).",
+      advice: "Đừng im lặng chờ đối phương tự đoán ý mình. Giao tiếp rõ ràng, nhẹ nhàng sẽ giúp mối quan hệ bền chặt hơn rất nhiều."
+    }
+  },
+  leo: {
+    traits: {
+      overview: "Sư Tử được Mặt Trời chiếu mệnh, mang khí chất rạng rỡ, tự tin và bản lĩnh. Họ thích tạo dấu ấn riêng, sống hào phóng và có tố chất lãnh đạo tự nhiên.",
+      strengths: "Nhiệt tình, trượng nghĩa, dám nghĩ dám làm, biết bảo vệ kẻ yếu và luôn mang lại năng lượng tích cực cho tập thể. Khi đã nhận trách nhiệm, Sư Tử làm rất tới nơi tới chốn.",
+      weaknesses: "Cái tôi khá lớn, dễ tự ái khi bị góp ý trước đám đông và đôi khi hơi thích được khen ngợi hoặc nắm quyền chủ động.",
+      career: "Tỏa sáng ở vị trí quản lý, lãnh đạo, kinh doanh, giải trí, tổ chức sự kiện, thiết kế hoặc những nghề cho phép thể hiện dấu ấn cá nhân.",
+      advice: "Sự khiêm tốn và biết lắng nghe sẽ khiến sức hút của bạn càng lớn hơn. Đừng ngại thừa nhận khi mình cần sự giúp đỡ từ người khác."
+    },
+    love: {
+      overview: "Sư Tử yêu nồng nhiệt, lãng mạn và rất hào phóng. Khi đã thương ai, họ muốn dành cho người đó những điều tốt đẹp nhất và tự hào giới thiệu với cả thế giới.",
+      style: "Thích được trân trọng, khen ngợi và đáp lại tình cảm một cách rõ ràng. Họ rất chung thủy và luôn đóng vai trò che chở cho nửa kia.",
+      match: "Hợp với Bạch Dương, Nhân Mã (cùng nhóm Lửa rực cháy) hoặc Thiên Bình, Song Tử (nhóm Khí tinh tế, biết cổ vũ).",
+      advice: "Trong lúc tranh luận, hãy hạ cái tôi xuống một chút. Một mối quan hệ hạnh phúc cần sự nhường nhịn từ cả hai phía chứ không phải cuộc thi thắng thua."
+    }
+  },
+  virgo: {
+    traits: {
+      overview: "Xử Nữ thuộc nhóm Đất, nổi tiếng với sự chỉn chu, logic và tinh thần trách nhiệm cao. Họ quan sát tinh tế, làm việc có hệ thống và luôn muốn mọi thứ đạt chuẩn tốt nhất.",
+      strengths: "Tỉ mỉ, thực tế, đáng tin cậy, giải quyết vấn đề rất gọn gàng và luôn sẵn lòng giúp đỡ người khác bằng hành động cụ thể.",
+      weaknesses: "Hay cầu toàn quá mức, dễ tự gây áp lực cho bản thân và đôi khi góp ý hơi kỹ khiến người khác cảm thấy bị soi xét.",
+      career: "Xuất sắc trong phân tích dữ liệu, kế toán, y tế, kỹ thuật, kiểm thử, quản lý vận hành, biên tập hoặc thiết kế chi tiết.",
+      advice: "Hãy cho phép bản thân và người khác được không hoàn hảo. Đôi khi 'đủ tốt' đã mang lại hạnh phúc và hiệu quả cao hơn rất nhiều."
+    },
+    love: {
+      overview: "Xử Nữ không yêu vội vàng. Họ quan sát rất kỹ sự chân thành, nếp sống và trách nhiệm của đối phương trước khi mở lòng.",
+      style: "Thể hiện tình yêu qua sự chăm chút lặng lẽ: nhắc nhở sức khỏe, sắp xếp công việc giúp người thương và luôn đồng hành lúc khó khăn.",
+      match: "Hợp với Kim Ngưu, Ma Kết (cùng nhóm Đất thực tế) hoặc Cự Giải, Bọ Cạp (nhóm Nước sâu lắng).",
+      advice: "Đừng quá khắt khe hay soi từng lỗi nhỏ của nửa kia. Hãy bày tỏ sự khen ngợi và dịu dàng nhiều hơn để tình yêu luôn ấm áp."
+    }
+  },
+  libra: {
+    traits: {
+      overview: "Thiên Bình thuộc nhóm Khí, yêu sự hài hòa, công bằng và cái đẹp. Họ có phong thái dễ mến, ngoại giao khéo léo và luôn cố gắng dung hòa mọi mối quan hệ.",
+      strengths: "Tinh tế, lịch thiệp, có gu thẩm mỹ tốt, nhìn nhận vấn đề đa chiều và rất giỏi làm dịu những tình huống căng thẳng.",
+      weaknesses: "Hay do dự, khó đưa ra quyết định dứt khoát và đôi khi quá chiều lòng người khác mà quên mất mong muốn của chính mình.",
+      career: "Hợp với nghệ thuật, thiết kế, truyền thông, luật, nhân sự, chăm sóc khách hàng, kinh doanh làm đẹp hoặc ngoại giao.",
+      advice: "Học cách nói 'không' khi cần thiết và tin tưởng vào trực giác của mình hơn. Không thể làm vừa lòng tất cả mọi người."
+    },
+    love: {
+      overview: "Thiên Bình sinh ra để yêu và được yêu. Họ trân trọng sự lãng mạn, lịch sự và một mối quan hệ bình đẳng, tôn trọng lẫn nhau.",
+      style: "Ngọt ngào, chu đáo, thích những buổi hẹn hò tinh tế và không gian đẹp. Họ rất sợ cãi vã lớn tiếng và luôn muốn giải quyết vấn đề bằng đối thoại nhẹ nhàng.",
+      match: "Hợp với Song Tử, Bảo Bình (cùng nhóm Khí) hoặc Sư Tử, Nhân Mã (nhóm Lửa ấm áp, quyết đoán).",
+      advice: "Đừng né tránh mâu thuẫn bằng cách im lặng hay nhượng bộ mãi. Chia sẻ thẳng thắn sẽ giúp cả hai hiểu nhau sâu sắc hơn."
+    }
+  },
+  scorpio: {
+    traits: {
+      overview: "Bọ Cạp thuộc nhóm Nước, mang nội tâm sâu sắc, ý chí sắt đá và trực giác sắc bén. Họ ít khi bộc lộ hết suy nghĩ nhưng luôn nhìn thấu bản chất vấn đề.",
+      strengths: "Kiên cường, tập trung cao độ, giữ bí mật tốt, trung thành tuyệt đối với người mình tin tưởng và có khả năng tự vực dậy sau vấp ngã rất mạnh.",
+      weaknesses: "Khá đa nghi, khó quên tổn thương cũ và khi giận dữ có xu hướng phản ứng rất quyết liệt hoặc lạnh lùng.",
+      career: "Hợp với nghiên cứu, tài chính, tâm lý học, điều tra, y khoa, công nghệ, quản trị chiến lược hoặc những nghề cần chiều sâu.",
+      advice: "Học cách tha thứ để giải phóng chính mình. Tin tưởng đúng người sẽ giúp bạn nhẹ nhàng và hạnh phúc hơn rất nhiều."
+    },
+    love: {
+      overview: "Tình yêu của Bọ Cạp rất sâu đậm, mãnh liệt và 'tất cả hoặc không có gì'. Họ không thích sự hời hợt mà luôn khao khát sự gắn kết tâm hồn thật sự.",
+      style: "Bảo vệ, chung thủy và cực kỳ tinh tế. Một khi đã yêu, họ nhớ từng thói quen của bạn và sẵn sàng cùng bạn đi qua mọi giông bão.",
+      match: "Hợp với Cự Giải, Song Ngư (cùng nhóm Nước đồng điệu) hoặc Ma Kết, Xử Nữ (nhóm Đất vững vàng).",
+      advice: "Giảm bớt sự kiểm soát và nghi ngờ không cần thiết. Sự tin tưởng và cởi mở sẽ giúp tình yêu của bạn bền vững trọn đời."
+    }
+  },
+  sagittarius: {
+    traits: {
+      overview: "Nhân Mã mang nguyên tố Lửa, đại diện cho tự do, khám phá và tinh thần lạc quan. Họ thích học hỏi điều mới, đi đây đi đó và luôn nhìn về phía trước.",
+      strengths: "Hào sảng, vui vẻ, thật thà, giàu trí tò mò và có khả năng truyền cảm hứng tích cực cho những người xung quanh.",
+      weaknesses: "Đôi khi hơi vô tư, nói thẳng không suy nghĩ kỹ và dễ cảm thấy ngột ngạt khi bị ràng buộc bởi quá nhiều quy tắc cứng nhắc.",
+      career: "Hợp với du lịch, giảng dạy, truyền thông, ngoại thương, kinh doanh mở rộng thị trường, thể thao hoặc sáng tạo nội dung.",
+      advice: "Tự do thực sự đi kèm với trách nhiệm. Giữ lời hứa và chú ý tiểu tiết hơn sẽ giúp bạn đi xa hơn rất nhiều."
+    },
+    love: {
+      overview: "Nhân Mã yêu bằng sự chân thành, vui vẻ và thoải mái. Họ tìm kiếm một người bạn đồng hành cùng khám phá cuộc sống hơn là một mối quan hệ gò bó.",
+      style: "Nhiệt tình, hài hước, thích cùng nhau trải nghiệm những điều mới mẻ. Họ không thích ghen tuông vô cớ hay kiểm tra từng bước chân.",
+      match: "Hợp với Bạch Dương, Sư Tử (cùng nhóm Lửa) hoặc Thiên Bình, Bảo Bình (nhóm Khí tôn trọng tự do).",
+      advice: "Hãy cho đối phương cảm giác an tâm về sự cam kết của bạn, đừng để sự ham vui vô tình làm người thương cảm thấy bị bỏ rơi."
+    }
+  },
+  capricorn: {
+    traits: {
+      overview: "Ma Kết thuộc nhóm Đất, điềm đạm, tham vọng và có tinh thần kỷ luật cao. Họ tin vào nỗ lực thực tế và luôn từng bước xây dựng nền móng vững chắc cho tương lai.",
+      strengths: "Kiên trì, có trách nhiệm, đáng tin cậy, quản lý thời gian và tài chính rất tốt. Càng trưởng thành, Ma Kết càng tỏa sáng và bản lĩnh.",
+      weaknesses: "Đôi khi quá nghiêm túc, ôm đồm công việc mà quên nghỉ ngơi và khó bộc lộ sự yếu mềm hay cảm xúc cá nhân.",
+      career: "Rất hợp với quản lý, điều hành, tài chính, xây dựng, kỹ thuật, pháp lý hoặc tự gầy dựng sự nghiệp riêng.",
+      advice: "Thành công chỉ trọn vẹn khi đi kèm sức khỏe và niềm vui. Hãy dành thời gian thư giãn và tận hưởng những gì mình đã đạt được."
+    },
+    love: {
+      overview: "Ma Kết không thích tình yêu phù phiếm. Họ yêu nghiêm túc, thực tế và hướng đến một mối quan hệ bền vững, có thể cùng nhau gây dựng gia đình.",
+      style: "Ít nói lời ngọt ngào nhưng cực kỳ đáng tin cậy. Họ chăm lo cho người thương bằng hành động cụ thể, sự bảo bọc và trách nhiệm lâu dài.",
+      match: "Hợp với Kim Ngưu, Xử Nữ (cùng nhóm Đất đồng chí hướng) hoặc Bọ Cạp, Cự Giải (nhóm Nước ấm áp).",
+      advice: "Thỉnh thoảng hãy gác công việc sang một bên và dành cho người ấy một buổi tối lãng mạn, lắng nghe trọn vẹn."
+    }
+  },
+  aquarius: {
+    traits: {
+      overview: "Bảo Bình thuộc nhóm Khí, độc lập, sáng tạo và có tư duy khác biệt. Họ không ngại đi ngược số đông nếu thấy điều đó hợp lý và tiến bộ.",
+      strengths: "Thông minh, khách quan, giàu ý tưởng mới lạ, tôn trọng sự khác biệt và luôn quan tâm đến những giá trị chung của cộng đồng.",
+      weaknesses: "Đôi khi hơi lạnh lùng, khó đoán và hay giữ khoảng cách cảm xúc ngay cả với những người thân thiết.",
+      career: "Hợp với công nghệ, khoa học, sáng tạo, thiết kế, nghiên cứu, truyền thông số hoặc các dự án đổi mới.",
+      advice: "Đừng chỉ dùng lý trí để giải quyết mọi chuyện. Lắng nghe và bày tỏ cảm xúc chân thật sẽ giúp các mối quan hệ của bạn ấm áp hơn."
+    },
+    love: {
+      overview: "Tình yêu của Bảo Bình thường bắt đầu từ tình bạn và sự thấu hiểu sâu sắc. Họ cần một người tôn trọng không gian riêng và cá tính độc đáo của mình.",
+      style: "Văn minh, thoải mái, thích chia sẻ những ý tưởng mới và đồng hành như hai người bạn tri kỷ.",
+      match: "Hợp với Song Tử, Thiên Bình (cùng nhóm Khí) hoặc Nhân Mã, Bạch Dương (nhóm Lửa phóng khoáng).",
+      advice: "Đừng ngại thể hiện sự quan tâm và mềm yếu hơn với nửa kia; đôi khi một cái ôm hay lời hỏi thăm nhỏ đã đủ làm họ ấm lòng."
+    }
+  },
+  pisces: {
+    traits: {
+      overview: "Song Ngư thuộc nhóm Nước, giàu trí tưởng tượng, nhạy cảm và có trái tim nhân hậu. Họ dễ đồng cảm với người khác và mang trong mình tâm hồn nghệ sĩ.",
+      strengths: "Ấm áp, vị tha, sáng tạo, trực giác tốt và luôn sẵn lòng sẻ chia, an ủi khi người khác gặp khó khăn.",
+      weaknesses: "Dễ mơ mộng xa thực tế, cả nể khó từ chối và dễ bị ảnh hưởng tâm trạng bởi môi trường xung quanh.",
+      career: "Hợp với nghệ thuật, âm nhạc, thiết kế, viết lách, giáo dục, chăm sóc sức khỏe, tâm lý hoặc các công việc thiện nguyện.",
+      advice: "Giữ đôi chân chạm đất khi đưa ra quyết định tài chính và công việc. Đặt ranh giới rõ ràng để bảo vệ năng lượng tích cực của chính mình."
+    },
+    love: {
+      overview: "Song Ngư là một trong những cung lãng mạn nhất. Họ yêu bằng cả trái tim, giàu sự bao dung và luôn mơ về một tình yêu dịu dàng, gắn bó.",
+      style: "Ngọt ngào, chu đáo, tinh tế và thích tạo ra những khoảnh khắc đầy cảm xúc. Họ rất dễ cảm động trước sự quan tâm chân thành.",
+      match: "Hợp với Cự Giải, Bọ Cạp (cùng nhóm Nước đồng điệu) hoặc Kim Ngưu, Ma Kết (nhóm Đất vững vàng giúp cân bằng).",
+      advice: "Hãy nhìn nhận người ấy một cách thực tế hơn thay vì lý tưởng hóa. Giao tiếp rõ ràng giúp tránh những hiểu lầm không đáng có."
+    }
+  }
+};
+
+function openZodiacEssay(id, mode) {
   const item = ZODIAC_12.find(x => x.id === id) || ZODIAC_12[0];
-  selectedZodiacId = item.id; zodiacEssayMode = mode;
-  const heading = mode === "love" ? `Tình yêu Cung ${item.name}` : `Cung ${item.name}`;
-  const text = mode === "love"
-    ? `Trong tình cảm, ${item.name} đề cao sự chân thành và ổn định gắn với nguyên tố ${item.element}.`
-    : `Người thuộc cung ${item.name} mang nguyên tố ${item.element}, được sao ${item.ruler} chiếu mệnh. ${item.traits}`;
-  if ($("zodiacEssayContent")) $("zodiacEssayContent").innerHTML = `<div class="zodiac-essay-title">${heading}</div><div class="zodiac-essay-sub">(${item.dates})</div><div class="zodiac-essay-body"><p>${text}</p></div>`;
-  if ($("btnEssaySwitch")) $("btnEssaySwitch").textContent = mode === "love" ? "Xem tính cách" : "Xem tình yêu";
-  $("zodiacEssayModal")?.classList.add("show");
+  const detail = ZODIAC_DETAILS[item.id] || ZODIAC_DETAILS.cancer;
+  selectedZodiacId = item.id;
+  zodiacEssayMode = mode;
+
+  const isLove = mode === "love";
+  const heading = isLove ? `Tình yêu Cung ${item.name}` : `Cung ${item.name}`;
+  const contentBox = $("zodiacEssayContent");
+  if (!contentBox) return;
+
+  if (isLove) {
+    contentBox.innerHTML = `
+      <div class="zodiac-essay-title">${heading}</div>
+      <div class="zodiac-essay-sub">(${item.dates}) • Nguyên tố ${item.element} • Sao ${item.ruler}</div>
+      <div class="tv-section"><h4>1. Tổng quan tình cảm</h4><p>${detail.love.overview}</p></div>
+      <div class="tv-section"><h4>2. Phong cách khi yêu</h4><p>${detail.love.style}</p></div>
+      <div class="tv-section"><h4>3. Cung hoàng đạo hợp đôi</h4><p>${detail.love.match}</p></div>
+      <div class="tv-section"><h4>4. Lời khuyên tình yêu</h4><p>${detail.love.advice}</p></div>
+    `;
+  } else {
+    contentBox.innerHTML = `
+      <div class="zodiac-essay-title">${heading}</div>
+      <div class="zodiac-essay-sub">(${item.dates}) • Nguyên tố ${item.element} • Sao ${item.ruler}</div>
+      <div class="tv-section"><h4>1. Tổng quan tính cách</h4><p>${detail.traits.overview}</p></div>
+      <div class="tv-section"><h4>2. Điểm mạnh nổi bật</h4><p>${detail.traits.strengths}</p></div>
+      <div class="tv-section"><h4>3. Điểm cần hoàn thiện</h4><p>${detail.traits.weaknesses}</p></div>
+      <div class="tv-section"><h4>4. Công việc & Định hướng</h4><p>${detail.traits.career}</p></div>
+      <div class="tv-section"><h4>5. Lời khuyên dành cho ${item.name}</h4><p>${detail.traits.advice}</p></div>
+    `;
+  }
+
+  if ($("btnEssaySwitch")) $("btnEssaySwitch").textContent = isLove ? "Xem tính cách" : "Xem tình yêu";
+  const modal = $("zodiacEssayModal");
+  modal?.classList.add("show");
+  modal?.setAttribute("aria-hidden", "false");
+  modal?.querySelector(".zodiac-essay-sheet")?.scrollTo({ top: 0, behavior: "instant" });
   renderZodiacView();
 }
 
